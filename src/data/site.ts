@@ -14,9 +14,14 @@ export const siteConfig: SiteConfig = {
     'We pioneer embodied agricultural intelligence by integrating quadruped harvesting manipulators (ChamDog), autonomous greenhouse UAVs, 3D and generative crop vision, and physics-informed EnergyPlus digital twins.',
   metrics: [
     {
-      value: '44+',
-      label: 'Publications',
-      sublabel: 'Journals & Global Conferences (2022–2026)',
+      value: '15',
+      label: 'Published Papers',
+      sublabel: 'SCIE/Scopus Journals & Indexed Proceedings',
+    },
+    {
+      value: '29',
+      label: 'Oral & Poster Talks',
+      sublabel: 'IEEE ICRA, CIGR, ASABE & KRoC Conferences',
     },
     {
       value: '9',
@@ -27,11 +32,6 @@ export const siteConfig: SiteConfig = {
       value: '4',
       label: 'Patents & Tech Transfer',
       sublabel: 'Quadruped Harvesting & AI Climate Control IP',
-    },
-    {
-      value: '4',
-      label: 'AI Tech Fellowships',
-      sublabel: 'Seoul AI Tech Research Grants (2025–2026)',
     },
   ],
   pillars: [

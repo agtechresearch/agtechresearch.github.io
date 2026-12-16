@@ -733,6 +733,22 @@ const getDomainShortClass = (domain: ResearchDomain): string => {
                           <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white">
                             {pub.year}
                           </span>
+                          <span
+                            class:list={[
+                              'rounded border px-2 py-0.5 font-mono text-[11px] font-semibold',
+                              pub.format === 'oral' || pub.format === 'poster'
+                                ? 'border-teal-200 bg-teal-50 text-teal-800'
+                                : 'border-agri-200 bg-agri-50 text-agri-800',
+                            ]}
+                          >
+                            {pub.format === 'oral'
+                              ? 'Oral Presentation'
+                              : pub.format === 'poster'
+                                ? 'Poster Presentation'
+                                : pub.format === 'proceedings'
+                                  ? 'Full Proceedings'
+                                  : 'Journal Paper'}
+                          </span>
                           {pub.indexing && (
                             <span class="rounded border border-robo-200 bg-robo-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-robo-700">
                               {pub.indexing}

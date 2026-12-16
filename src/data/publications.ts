@@ -8,6 +8,7 @@ export const publications: Publication[] = [
     id: 'lee-2026-tomato-diffusion',
     year: 2026,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Robust greenhouse tomato growth prediction under severe data resolution mismatch using a feedback-guided diffusion approach',
     authors: [
@@ -40,6 +41,7 @@ export const publications: Publication[] = [
     id: 'lee-2026-strawberry-diffusion',
     year: 2026,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Improved strawberry disease classification under class imbalance through in-backbone latent diffusion',
     authors: [
@@ -73,6 +75,7 @@ export const publications: Publication[] = [
     id: 'kim-2026-energyplus-greenhouse',
     year: 2026,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Analyzing Greenhouse Heating and Ventilation Scenarios for Temperature Setpoint Violations and Energy Usage by Means of an EnergyPlus Simulation',
     authors: [
@@ -109,6 +112,7 @@ export const publications: Publication[] = [
     id: 'park-2026-icra-chamdog',
     year: 2026,
     type: 'conf-intl',
+    format: 'poster',
     title:
       'ChamDog: A Legged Mobile Manipulator for Autonomous Korean Melon Harvesting in Vertical Cultivation',
     authors: [
@@ -146,6 +150,7 @@ export const publications: Publication[] = [
     id: 'lee-2026-cigr-dla-multicam',
     year: 2026,
     type: 'conf-intl',
+    format: 'oral',
     title:
       'Evaluating Multi-Camera Perception Pipeline with Deep Learning Accelerators for Quadruped Harvesting Robots on Edge Computing Platforms',
     authors: [
@@ -172,6 +177,7 @@ export const publications: Publication[] = [
     id: 'ha-2026-cigr-behavior-tree',
     year: 2026,
     type: 'conf-intl',
+    format: 'poster',
     title:
       'A Perception-Triggered Behavior Tree Framework for Robust Locomotion-to-Harvesting Transitions in Quadruped Robots',
     authors: [
@@ -198,6 +204,7 @@ export const publications: Publication[] = [
     id: 'jeon-2026-cigr-uav-apriltag',
     year: 2026,
     type: 'conf-intl',
+    format: 'poster',
     title:
       'AprilTag-based Autonomous UAV Alignment in GPS-Denied Greenhouse Environments Using Visual Servoing',
     authors: ['Hyeongseo Jeon', 'SeungUn Ha', 'Hyun Kwon Suh'],
@@ -219,6 +226,7 @@ export const publications: Publication[] = [
     id: 'kim-2026-cigr-energyplus-coupled',
     year: 2026,
     type: 'conf-intl',
+    format: 'poster',
     title:
       'Simulation of an Integrated Crop-Greenhouse Model for Energy Management Optimization Using EnergyPlus',
     authors: ['Yoel Kim', 'Hyun Kwon Suh'],
@@ -240,6 +248,7 @@ export const publications: Publication[] = [
     id: 'park-hj-2026-ksbec-peduncle-workspace',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Peduncle Cutting Workspace Analysis Considering Gripper Reachability for a Korean Melon Harvesting Robot',
     authors: [
@@ -265,6 +274,7 @@ export const publications: Publication[] = [
     id: 'kim-2026-ksbec-sticky-trap-pest',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Development of a Yellow Sticky Trap Imaging Device and Deep Learning Detection System for Automated Pest Scouting in Strawberry Greenhouses',
     authors: ['Yoel Kim', 'DoHyeon Lee', 'DongSeok Shin', 'Hyun Kwon Suh'],
@@ -285,6 +295,7 @@ export const publications: Publication[] = [
     id: 'park-2026-ksbec-integrated-harvesting',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Integrated Harvesting Motion Implementation Using a Quadruped-Mounted Manipulator',
     authors: ['Hyeonji Park', 'Hyun Kwon Suh'],
@@ -305,6 +316,7 @@ export const publications: Publication[] = [
     id: 'ha-2026-ksbec-gazebo-quadruped',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Modular Hardware and Gazebo Locomotion-Harvesting Learning Simulator for a Greenhouse Korean Melon Harvesting Quadruped Robot',
     authors: ['SeungUn Ha', 'Hyun Kwon Suh'],
@@ -325,6 +337,7 @@ export const publications: Publication[] = [
     id: 'shin-2026-ksam-pseudodepth',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'An Empirical Study on Class-Wise Effects of Pseudo-Depth Fusion in Greenhouse Navigation Segmentation',
     authors: [
@@ -362,6 +375,7 @@ export const publications: Publication[] = [
     id: 'kim-2026-ksam-stablediffusion-mildew',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Synthetic Image Generation and Augmentation for Strawberry Powdery Mildew Detection Using Stable Diffusion',
     authors: ['Yoel Kim', 'Dongkyu Lee', 'Hyeongjin Park', 'Hyun Kwon Suh'],
@@ -382,6 +396,7 @@ export const publications: Publication[] = [
     id: 'park-2026-kroc-rl-balance',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Reinforcement Learning-Based Balance Control for a Quadruped Manipulator Robot in Agricultural Harvesting',
     authors: [
@@ -409,6 +424,7 @@ export const publications: Publication[] = [
     id: 'shin-2026-kroc-multitask-depth-seg',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Multi-Task Learning-Based Semantic Segmentation and Depth Estimation for Greenhouse Navigation of Quadruped Robots',
     authors: [
@@ -436,6 +452,7 @@ export const publications: Publication[] = [
     id: 'lee-2026-kroc-multicam-vision',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Multi-Camera Vision System for Autonomous Korean Melon Harvesting on a Quadruped Robot',
     authors: [
@@ -463,6 +480,7 @@ export const publications: Publication[] = [
     id: 'ha-2026-kroc-indoor-drone-strawberry',
     year: 2026,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Integrated Pipeline for Marker-Based Autonomous Drone Flight and Strawberry Detection in Indoor Vertical Farms',
     authors: ['SeungUn Ha', 'Yukyung Choi', 'Juhong Park', 'Hyun Kwon Suh'],
@@ -488,6 +506,7 @@ export const publications: Publication[] = [
     id: 'park-2025-strawberry-jbe',
     year: 2025,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Development and Evaluation of Automated Monitoring Systems for Multi-stage Strawberry Growth Detection Using Advanced Deep Learning Models',
     authors: [
@@ -523,6 +542,7 @@ export const publications: Publication[] = [
     id: 'hoh-2025-wearable-plant-sensors',
     year: 2025,
     type: 'journal-intl',
+    format: 'journal',
     title: "Let's Get Real: Are Wearable Plant Sensors Ready for Crop Monitoring?",
     authors: ['Donghee Hoh', 'Hyun Kwon Suh', 'Elias Kaiser'],
     labAuthors: ['Hyun Kwon Suh'],
@@ -546,6 +566,7 @@ export const publications: Publication[] = [
     id: 'kim-2025-actahortic-rnn',
     year: 2025,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Time-series prediction of greenhouse environmental conditions and plant growth indicators using RNN-based models',
     authors: [
@@ -588,6 +609,7 @@ export const publications: Publication[] = [
     id: 'blok-2025-pointraft',
     year: 2025,
     type: 'preprint',
+    format: 'preprint',
     title:
       'PointRAFT: 3D deep learning for high-throughput prediction of potato tuber weight from partial point clouds',
     authors: [
@@ -617,6 +639,7 @@ export const publications: Publication[] = [
     id: 'lee-2025-asabe-chamoe-yolov11',
     year: 2025,
     type: 'conf-intl',
+    format: 'proceedings',
     title:
       'Instance Segmentation for Korean Melon (Chamoe) Cultivation Using YOLOv11 as a Step Toward Quadruped Robot Harvesting',
     authors: [
@@ -649,6 +672,7 @@ export const publications: Publication[] = [
     id: 'park-2025-asabe-quadruped-bullet',
     year: 2025,
     type: 'conf-intl',
+    format: 'proceedings',
     title:
       'Quadruped Robot Walking Stability and Korean Melon (Chamoe) Damage Risk during Transport in Simulated Greenhouse Environment using Bullet Physics Engine',
     authors: [
@@ -684,6 +708,7 @@ export const publications: Publication[] = [
     id: 'park-2025-ksbec-gripper',
     year: 2025,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Design and Application of a Three-Finger Gripper for Harvesting Vertically Grown Korean Melons in Precision Greenhouses',
     authors: [
@@ -723,6 +748,7 @@ export const publications: Publication[] = [
     id: 'shin-2025-segformer-quadruped',
     year: 2025,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Performance Evaluation of a SegFormer-Based Semantic Segmentation Model for Vision-Based Environment Perception in Quadruped Robot',
     authors: [
@@ -762,6 +788,7 @@ export const publications: Publication[] = [
     id: 'kim-2025-ksbec-greenlight',
     year: 2025,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Analysis of Energy and Tomato Yield in Greenhouses Using the GreenLight Energy Simulation Model',
     authors: [
@@ -796,6 +823,7 @@ export const publications: Publication[] = [
     id: 'park-2025-icros-quadruped-stability',
     year: 2025,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Simulation Evaluation of Walking Stability According to Manipulator Position and Posture of a Quadruped Robot Using a Dedicated Controller',
     authors: ['Hyeonji Park', 'Hyun Kwon Suh'],
@@ -821,6 +849,7 @@ export const publications: Publication[] = [
     id: 'kum-2024-compag-rail-camera',
     year: 2024,
     type: 'journal-intl',
+    format: 'journal',
     title: 'Novel Method for Crop Growth Tracking with Deep Learning Model on an Edge Rail Camera',
     authors: [
       'Seungwoo Kum',
@@ -856,6 +885,7 @@ export const publications: Publication[] = [
     id: 'ahn-2024-agronomy-transformer',
     year: 2024,
     type: 'journal-intl',
+    format: 'journal',
     title:
       'Evaluating Time-Series Prediction of Temperature, Relative Humidity, and CO2 in the Greenhouse with Transformer-Based and RNN-Based Models',
     authors: [
@@ -888,6 +918,7 @@ export const publications: Publication[] = [
     id: 'lee-2024-icarce-yolov10',
     year: 2024,
     type: 'conf-intl',
+    format: 'proceedings',
     title: 'Automated Detection of Korean Melons Based on YOLOv10 for Use in Quadruped Robot',
     authors: [
       'DoHyeon Lee',
@@ -918,6 +949,7 @@ export const publications: Publication[] = [
     id: 'kim-2024-cigr-jeju-energy',
     year: 2024,
     type: 'conf-intl',
+    format: 'poster',
     title: 'Energy Simulation in Greenhouses for Optimal Cultivation Strategies',
     authors: ['Yoel Kim', 'Hyeonji Park', 'Hyun Kwon Suh'],
     labAuthors: ['Yoel Kim', 'Hyeonji Park', 'Hyun Kwon Suh'],
@@ -938,6 +970,7 @@ export const publications: Publication[] = [
     id: 'park-2024-cigr-jeju-transformer-strawberry',
     year: 2024,
     type: 'conf-intl',
+    format: 'poster',
     title:
       'Exploring the Performance of Transformer-Based Models for Strawberry Detection with Different Backbones',
     authors: ['Hyeonji Park', 'Yoel Kim', 'Hyun Kwon Suh'],
@@ -963,6 +996,7 @@ export const publications: Publication[] = [
     id: 'oh-2023-ictc-yield-monitoring',
     year: 2023,
     type: 'conf-intl',
+    format: 'proceedings',
     title: 'Yield Monitoring Service with Time Series Representation of Growth from Crop Images',
     authors: [
       'Seungtaek Oh',
@@ -994,6 +1028,7 @@ export const publications: Publication[] = [
     id: 'park-2023-greensys-yolov8',
     year: 2023,
     type: 'conf-intl',
+    format: 'oral',
     title: 'Exploring the Potential of YOLOv8 for Real-time Strawberry Flower Detection in Greenhouses',
     authors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
     labAuthors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
@@ -1013,6 +1048,7 @@ export const publications: Publication[] = [
     id: 'ahn-2023-greensys-boosting',
     year: 2023,
     type: 'conf-intl',
+    format: 'oral',
     title: 'Assessing Tree-Based Boosting Algorithms for Crop Growth Forecasting in Greenhouse Cultivation',
     authors: ['Ju Yeon Ahn', 'Yoel Kim', 'Hyeonji Park', 'Hyun Kwon Suh'],
     labAuthors: ['Ju Yeon Ahn', 'Yoel Kim', 'Hyeonji Park', 'Hyun Kwon Suh'],
@@ -1032,6 +1068,7 @@ export const publications: Publication[] = [
     id: 'ahn-2023-kshs-rnn',
     year: 2023,
     type: 'conf-dom',
+    format: 'poster',
     title: 'RNN-based Models for Effective Prediction of Crop Growth Based on Environmental Factors',
     authors: [
       'Ju Yeon Ahn',
@@ -1058,6 +1095,7 @@ export const publications: Publication[] = [
     id: 'park-2023-kshs-strawberry-flower',
     year: 2023,
     type: 'conf-dom',
+    format: 'poster',
     title: 'Performance Evaluation of Strawberry Flower Detection by YOLOv5 and YOLOv8',
     authors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Yoel Kim', 'Hyun Kwon Suh'],
     labAuthors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Yoel Kim', 'Hyun Kwon Suh'],
@@ -1077,6 +1115,7 @@ export const publications: Publication[] = [
     id: 'park-2023-ksbec-strawberry-monitoring',
     year: 2023,
     type: 'conf-dom',
+    format: 'poster',
     title: 'Development of an Automated Strawberry Growth Monitoring System Based on YOLOv8',
     authors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Yoel Kim', 'Hyun Kwon Suh'],
     labAuthors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Yoel Kim', 'Hyun Kwon Suh'],
@@ -1100,6 +1139,7 @@ export const publications: Publication[] = [
     id: 'park-2022-cigr-flower-edge',
     year: 2022,
     type: 'conf-intl',
+    format: 'oral',
     title:
       'Applicability Assessment of Flower Detection Performance Using Detectron2 and YOLOv5 for Edge Computing in a Strawberry Greenhouse',
     authors: ['Hyeonji Park', 'Doyeon Kim', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
@@ -1120,6 +1160,7 @@ export const publications: Publication[] = [
     id: 'ahn-2022-cigr-prophet',
     year: 2022,
     type: 'conf-intl',
+    format: 'oral',
     title: 'Time-Series Forecasting of Tomato Greenhouse Environment Using Facebook Prophet',
     authors: ['Ju Yeon Ahn', 'Hyeonji Park', 'Doyeon Kim', 'Hyun Kwon Suh'],
     labAuthors: ['Ju Yeon Ahn', 'Hyeonji Park', 'Doyeon Kim', 'Hyun Kwon Suh'],
@@ -1139,6 +1180,7 @@ export const publications: Publication[] = [
     id: 'kim-2022-kiise-achene',
     year: 2022,
     type: 'conf-dom',
+    format: 'proceedings',
     title:
       'Comparison of Strawberry Achene Counting Performance: Deep Learning Object Detection vs. OpenCV Image Processing',
     authors: ['Doyeon Kim', 'Yoel Kim', 'Hyeonji Park', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
@@ -1161,6 +1203,7 @@ export const publications: Publication[] = [
     id: 'suh-2022-kosbe-leaf-area',
     year: 2022,
     type: 'conf-dom',
+    format: 'proceedings',
     title: 'Plant Leaf Area Estimation Using Synthetic Datasets and Deep Learning Models',
     authors: ['Hyun Kwon Suh', 'Ju Yeon Ahn', 'Hyeonji Park'],
     labAuthors: ['Hyun Kwon Suh', 'Ju Yeon Ahn', 'Hyeonji Park'],
@@ -1182,6 +1225,7 @@ export const publications: Publication[] = [
     id: 'suh-2022-ksbec-temperature-ml',
     year: 2022,
     type: 'conf-dom',
+    format: 'poster',
     title:
       'Comparison of Time-Series Prediction Performance of Machine Learning Algorithms for Greenhouse Temperature',
     authors: ['Hyun Kwon Suh', 'Ju Yeon Ahn', 'Hyeonji Park', 'Doyeon Kim'],

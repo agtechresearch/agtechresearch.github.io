@@ -11,6 +11,13 @@ export type PublicationType =
   | 'conf-dom'
   | 'preprint';
 
+export type PresentationFormat =
+  | 'journal'
+  | 'proceedings'
+  | 'preprint'
+  | 'oral'
+  | 'poster';
+
 export interface SiteMetric {
   label: string;
   value: string;
@@ -144,6 +151,7 @@ export interface Publication {
   id: string;
   year: number;
   type: PublicationType;
+  format?: PresentationFormat;
   title: string;
   authors: string[];
   labAuthors: string[];
