@@ -42,6 +42,7 @@ const isCurrent = (href: string): boolean => {
           alt="AgTech Research Lab"
           width="54"
           height="32"
+          decoding="async"
           class="h-7 sm:h-8 w-auto object-contain"
         />
         <div class="flex flex-col">
@@ -88,7 +89,7 @@ const isCurrent = (href: string): boolean => {
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="inline-flex items-center justify-center rounded p-2 text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
+          class="inline-flex items-center justify-center rounded-sm p-2 text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
@@ -164,6 +165,8 @@ const isCurrent = (href: string): boolean => {
     const iconClose = document.getElementById('icon-menu-close');
 
     if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    if (toggleBtn.dataset.bound === 'true') return;
+    toggleBtn.dataset.bound = 'true';
 
     const setMenuState = (isOpen: boolean) => {
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
@@ -187,6 +190,12 @@ const isCurrent = (href: string): boolean => {
       if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
         setMenuState(false);
         toggleBtn.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
       }
     });
   };

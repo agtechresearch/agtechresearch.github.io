@@ -310,7 +310,7 @@ export const milestones: MilestoneItem[] = [
     badge: 'Smart Farm UAV Trial',
     description:
       'Conducted field validation trials of a vision-based autonomous quadrotor UAV inside NextOn’s commercial multi-tier vertical strawberry farm, evaluating marker-assisted corridor alignment and onboard strawberry growth monitoring in GPS-denied indoor aisles.',
-    image: '/images/gallery/nexton-smartfarm-uav.jpg',
+    image: '/images/home/nexton-smartfarm-uav.jpg',
   },
   {
     id: 'milestone-kisp-2026-byeonsan',
@@ -346,12 +346,12 @@ export const milestones: MilestoneItem[] = [
     date: '2026.02',
     category: 'Domestic Conference',
     title: 'Multi-Task Navigation Segmentation & Depth Estimation Poster at KRoC 2026',
-    subtitle: 'Poster FP1-05 · Greenhouse Quadruped Perception',
+    subtitle: 'Poster FP1-5 · Greenhouse Quadruped Perception',
     organization: 'KRoC 2026 · Alpensia, Pyeongchang',
     people: ['DongSeok Shin'],
-    badge: 'Poster FP1-05',
+    badge: 'Poster FP1-5',
     description:
-      'DongSeok Shin presenting poster FP1-05 to conference attendees in Pyeongchang on multi-task semantic segmentation and monocular depth estimation for greenhouse quadruped navigation.',
+      'DongSeok Shin presenting poster FP1-5 to conference attendees in Pyeongchang on multi-task semantic segmentation and monocular depth estimation for greenhouse quadruped navigation.',
     image: '/images/gallery/kroc-2026-pyeongchang-poster-shin-dongseok.jpg',
   },
   {
@@ -374,12 +374,12 @@ export const milestones: MilestoneItem[] = [
     date: '2026.02',
     category: 'Domestic Conference',
     title: 'Autonomous Indoor UAV & Strawberry Detection Pipeline Poster at KRoC 2026',
-    subtitle: 'Poster FP1-07 · Vertical Farm Drone Automation',
+    subtitle: 'Poster FP1-7 · Vertical Farm Drone Automation',
     organization: 'KRoC 2026 · Alpensia, Pyeongchang',
     people: ['SeungUn Ha'],
-    badge: 'Poster FP1-07',
+    badge: 'Poster FP1-7',
     description:
-      'SeungUn Ha presenting poster FP1-07 in Pyeongchang on an integrated marker-based autonomous drone flight and YOLO11-seg strawberry detection pipeline for indoor vertical farms.',
+      'SeungUn Ha presenting poster FP1-7 in Pyeongchang on an integrated marker-based autonomous drone flight and YOLO11-seg strawberry detection pipeline for indoor vertical farms.',
     image: '/images/gallery/kroc-2026-pyeongchang-poster-ha-seungun.jpg',
   },
   {
@@ -396,35 +396,58 @@ export const milestones: MilestoneItem[] = [
       'DongSeok Shin operating a leader–follower robotic arm teleoperation and imitation learning workstation during the technical workshop at ROSCon KR 2026 in Pangyo, joined by DoHyeon Lee and SeungUn Ha.',
     image: '/images/gallery/roscon-kr-2026-pangyo-workshop.jpg',
   },
-  {
-    id: 'milestone-tech-transfer-2026',
-    year: 2026,
-    date: '2026.01',
-    category: 'Patent & Tech Transfer',
-    title: 'Industry Technology Transfer: Edge BEV Mapping & Object Detection for Quadruped Harvesting',
-    subtitle: 'Know-How Licensing Agreement with TTLT',
-    organization: 'Sejong University Industry-Academy Cooperation Foundation → TTLT',
-    people: ['Prof. Hyun Kwon Suh', 'AgTech Robotics Team'],
-    badge: 'Technology Transfer',
-    description:
-      'Licensed edge-based Bird’s-Eye-View (BEV) spatial mapping and real-time crop detection software for quadruped Korean melon harvesting robots to TTLT via the Sejong University Industry-Academy Cooperation Foundation.',
-  },
 
   // ============================================================================
   // 2025
   // ============================================================================
   {
-    id: 'milestone-patents-2025',
+    id: 'milestone-tech-transfer-tl-2025-052',
     year: 2025,
     date: '2025.12',
     category: 'Patent & Tech Transfer',
-    title: 'Two Korean Patent Applications Filed on Quadruped Stabilization & Greenhouse Climate Control',
-    subtitle: 'Korean Patent Applications 10-2025-0189974 & SP25-0147',
-    organization: 'Korean Intellectual Property Office (KIPO)',
-    people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park'],
-    badge: '2 Patent Filings',
+    title:
+      'Industry Technology Transfer — Edge BEV Mapping & Object Detection for Quadruped Harvesting',
+    subtitle: 'Contract No. TL-2025-052 (Royalty Licensing Agreement)',
+    organization: 'Sejong University IACF & TTLT Co., Ltd.',
+    people: ['Prof. Hyun Kwon Suh', 'AgTech Research Lab'],
+    badge: 'Technology Transfer',
     description:
-      'Filed Korean patent applications covering posture stabilization control for a manipulator-equipped quadruped harvesting robot (10-2025-0189974) and multi-objective integrated climate control for controlled-environment agriculture (SP25-0147).',
+      'Executed a know-how licensing agreement (Contract No. TL-2025-052, Dec 11, 2025) transferring edge-based Bird’s-Eye-View (BEV) mapping and integrated object detection technology for precision quadruped Korean melon harvesting to TTLT Co., Ltd.',
+  },
+  {
+    id: 'milestone-patent-10-2025-0195955',
+    year: 2025,
+    date: '2025.12',
+    category: 'Patent & Tech Transfer',
+    title:
+      'Korean Patent Application — Posture Stabilization Control System and Method for Quadruped Robot',
+    subtitle: 'Application No. 10-2025-0195955 (Filed Dec 11, 2025)',
+    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    people: [
+      'Prof. Hyun Kwon Suh',
+      'Hyeonji Park',
+      'SeungUn Ha',
+      'Yoel Kim',
+      'DongSeok Shin',
+      'DoHyeon Lee',
+    ],
+    badge: 'Patent Application',
+    description:
+      'Filed Korean Patent Application No. 10-2025-0195955 on posture stabilization control systems and methods for quadruped harvesting robots operating under manipulator payload disturbances.',
+  },
+  {
+    id: 'milestone-patent-10-2025-0189974',
+    year: 2025,
+    date: '2025.12',
+    category: 'Patent & Tech Transfer',
+    title:
+      'Korean Patent Application — AI-Based Multi-Objective Integrated Control System for Controlled-Environment Agriculture',
+    subtitle: 'Application No. 10-2025-0189974 (Filed Dec 4, 2025)',
+    organization: 'Sejong University IACF',
+    people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'Yoel Kim', 'SoonDuk Kwon'],
+    badge: 'Patent Application',
+    description:
+      'Filed Korean Patent Application No. 10-2025-0189974 on artificial intelligence-based multi-objective integrated environmental control methods and systems for controlled-environment agriculture facilities.',
   },
   {
     id: 'milestone-naju-agri-expo-2025',
@@ -452,6 +475,49 @@ export const milestones: MilestoneItem[] = [
     badge: 'AI Seoul Tech Scholarship',
     description:
       'Five graduate researchers (Hyeonji Park, Yoel Kim, SeungUn Ha, DongSeok Shin, and DoHyeon Lee) received the 2025 AI Seoul Tech Graduate Scholarship for research in agricultural robotics and greenhouse vision, with DongSeok Shin delivering the representative scholar address.',
+  },
+  {
+    id: 'milestone-patent-10-2025-0121816',
+    year: 2025,
+    date: '2025.08',
+    category: 'Patent & Tech Transfer',
+    title:
+      'Korean Patent Application — Crop Harvesting Quadruped Walking Robot Control System and Method',
+    subtitle: 'Application No. 10-2025-0121816 (Filed Aug 29, 2025)',
+    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    people: [
+      'Prof. Hyun Kwon Suh',
+      'SoonDuk Kwon',
+      'Hyeonji Park',
+      'SeungUn Ha',
+      'Yoel Kim',
+      'DongSeok Shin',
+      'DoHyeon Lee',
+    ],
+    badge: 'Patent Application',
+    description:
+      'Filed Korean Patent Application No. 10-2025-0121816 covering integrated locomotion and harvesting control architectures for quadruped crop-harvesting robots.',
+  },
+  {
+    id: 'milestone-patent-10-2025-0092921',
+    year: 2025,
+    date: '2025.07',
+    category: 'Patent & Tech Transfer',
+    title: 'Korean Patent Application — Intelligent Greenhouse Control System',
+    subtitle: 'Application No. 10-2025-0092921 (Filed Jul 10, 2025)',
+    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    people: [
+      'Prof. Hyun Kwon Suh',
+      'SoonDuk Kwon',
+      'Hyeonji Park',
+      'SeungUn Ha',
+      'Yoel Kim',
+      'DongSeok Shin',
+      'DoHyeon Lee',
+    ],
+    badge: 'Patent Application',
+    description:
+      'Filed Korean Patent Application No. 10-2025-0092921 on intelligent closed-loop greenhouse climate control systems.',
   },
   {
     id: 'milestone-asabe-2025-oral',
@@ -533,7 +599,7 @@ export const milestones: MilestoneItem[] = [
     badge: 'Field Trial Team',
     description:
       'Research team with the Vision 60 quadruped platform inside the vertical Korean melon greenhouse at GBARES Seongju Korean Melon & Vegetable Research Institute during April 2025 field locomotion and perception trials.',
-    image: '/images/gallery/chamoe-robot-lab.jpg',
+    image: '/images/home/seongju-greenhouse-group.jpg',
   },
 
   // ============================================================================

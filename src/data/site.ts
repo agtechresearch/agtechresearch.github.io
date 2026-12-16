@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
       src: '/images/home/chamdog-hero-cutout.jpg',
       alt: 'ChamDog autonomous quadruped mobile manipulator with 6-DoF arm and 3-finger peduncle cutter-gripper',
       caption:
-        'ChamDog integrated legged mobile manipulator combining Ghost Robotics Vision 60, Kinova 6-DoF arm, tri-fisheye and wrist stereo vision, and custom 3-finger cutter-gripper.',
+        'ChamDog integrated legged mobile manipulator combining a Ghost Robotics Vision 60 base, a Kinova 6-DoF arm, tri-fisheye and wrist stereo vision, and a custom 3-finger cutter-gripper.',
     },
     {
       src: '/images/home/nexton-smartfarm-uav.jpg',
@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
       src: '/images/home/seongju-greenhouse-group.jpg',
       alt: 'Field trial with Prof. Hyun Kwon Suh, lab researchers, GBARES collaborator, and Vision 60 quadruped at Seongju Korean Melon & Vegetable Research Institute',
       caption:
-        'Field trial at GBARES Seongju Korean Melon & Vegetable Research Institute with PI Prof. Hyun Kwon Suh, lab researchers, collaborating researcher, and Vision 60 platform.',
+        'Field trial at the GBARES Seongju Korean Melon & Vegetable Research Institute with PI Prof. Hyun Kwon Suh, lab researchers, a GBARES collaborating researcher, and the Vision 60 platform.',
     },
     {
       src: '/images/home/lab-members-group.jpg',
@@ -65,7 +65,7 @@ export const siteConfig: SiteConfig = {
       sublabel: 'National & Regional R&D Programs',
     },
     {
-      value: '3',
+      value: '5',
       label: 'Patents & Transfers',
       sublabel: 'Patent Filings & Industry Licensing',
     },
@@ -101,7 +101,7 @@ export const siteConfig: SiteConfig = {
         'Jetson DLA On-Device Inference',
         'Diffusion Crop & Disease Synthesis',
       ],
-      figure: '/images/figures/area-02-multicam-bev.png',
+      figure: '/images/figures/area-02-multicam-bev.jpg',
       figureCaption:
         'Fig. 2. Three-camera fisheye Double-Sphere geometric projection and BEV free-space segmentation architecture for greenhouse navigation.',
     },
@@ -135,7 +135,7 @@ export const siteConfig: SiteConfig = {
         'Rail-Camera Growth Tracking',
         'Horticultural Phenotyping (Sprout-AI)',
       ],
-      figure: '/images/figures/area-04-pest-trap-system.png',
+      figure: '/images/figures/area-04-pest-trap-system.jpg',
       figureCaption:
         'Fig. 4. Solar-powered off-grid sticky-trap pest monitoring unit: (a) 3D CAD assembly and (b) scheduled power and edge-compute cutaway (KSBEC 2026).',
     },

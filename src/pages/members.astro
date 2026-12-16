@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { siteConfig } from '@/data/site';
 import { piProfile, members, alumni } from '@/data/members';
+import { getPublicImageDimensions } from '@/utils/imageMeta';
 import type { Member, MemberGroup } from '@/types/content';
 
 const groupConfigs: {
@@ -22,8 +23,8 @@ const groupConfigs: {
   },
   {
     id: 'undergrad',
-    navLabel: 'Undergraduate Interns',
-    title: 'Undergraduate Interns',
+    navLabel: 'Undergraduate Researchers',
+    title: 'Undergraduate Researchers',
   },
   {
     id: 'staff',
@@ -59,6 +60,10 @@ const piInitials = piProfile.name
   .slice(0, 2)
   .map((part) => part[0]?.toUpperCase() || '')
   .join('');
+
+const piPhotoDims = piProfile.photo
+  ? getPublicImageDimensions(piProfile.photo)
+  : undefined;
 
 function getMemberLinkEntries(links?: Member['links']): {
   label: string;
@@ -139,7 +144,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               class="inline-flex shrink-0 items-baseline gap-1.5 py-3 text-xs font-medium text-ink-600 transition-colors hover:text-ink-950"
             >
               <span>{item.label}</span>
-              <span class="font-mono text-xs tabular-nums text-ink-400">
+              <span class="font-mono text-xs tabular-nums text-ink-500">
                 {item.count}
               </span>
             </a>
@@ -158,7 +163,7 @@ function getMemberLinkEntries(links?: Member['links']): {
           <h2 class="text-lg font-semibold tracking-tight text-ink-950">
             Faculty
           </h2>
-          <span class="font-mono text-xs text-ink-400">
+          <span class="font-mono text-xs text-ink-500">
             Principal Investigator
           </span>
         </div>
@@ -168,7 +173,7 @@ function getMemberLinkEntries(links?: Member['links']): {
           <div>
             <div class="relative aspect-[4/5] w-full max-w-[240px] overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100">
               <div class="absolute inset-0 flex items-center justify-center">
-                <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
                   {piInitials}
                 </span>
               </div>
@@ -177,6 +182,9 @@ function getMemberLinkEntries(links?: Member['links']): {
                   <img
                     src={piProfile.photo}
                     alt={`${piProfile.name} (${piProfile.koreanName})`}
+                    width={piPhotoDims?.width}
+                    height={piPhotoDims?.height}
+                    decoding="async"
                     class="relative z-10 h-full w-full object-cover object-top"
                   />
                 )
@@ -188,7 +196,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                 <h3 class="text-base font-semibold tracking-tight text-ink-950">
                   {piProfile.name}
                 </h3>
-                <span class="text-xs text-ink-400">
+                <span class="text-xs text-ink-500">
                   {piProfile.koreanName}
                 </span>
               </div>
@@ -233,7 +241,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                   </a>
                 )}
                 {piScholarUrl && piOrcidUrl && (
-                  <span class="text-ink-300"> &middot; </span>
+                  <span class="text-ink-300" aria-hidden="true"> &middot; </span>
                 )}
                 {piOrcidUrl && (
                   <a
@@ -246,7 +254,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                   </a>
                 )}
                 {(piScholarUrl || piOrcidUrl) && piGithubUrl && (
-                  <span class="text-ink-300"> &middot; </span>
+                  <span class="text-ink-300" aria-hidden="true"> &middot; </span>
                 )}
                 {piGithubUrl && (
                   <a
@@ -285,7 +293,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.education.map((edu) => (
-                    <div class="grid grid-cols-[128px_1fr] gap-x-4 py-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
                       <dt class="font-mono text-xs font-medium text-ink-600">
                         {edu.degree}
                       </dt>
@@ -313,7 +321,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.experience.map((exp) => (
-                    <div class="grid grid-cols-[128px_1fr] gap-x-4 py-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
                       <dt class="font-mono text-[11px] tabular-nums text-ink-500 pt-0.5">
                         {exp.period}
                       </dt>
@@ -346,7 +354,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <h2 class="text-lg font-semibold tracking-tight text-ink-950">
                 {group.title}
               </h2>
-              <span class="font-mono text-xs tabular-nums text-ink-400">
+              <span class="font-mono text-xs tabular-nums text-ink-500">
                 {group.items.length}
               </span>
             </div>
@@ -355,6 +363,9 @@ function getMemberLinkEntries(links?: Member['links']): {
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
                 {group.items.map((member) => {
                   const linkEntries = getMemberLinkEntries(member.links);
+                  const photoDims = member.photo
+                    ? getPublicImageDimensions(member.photo)
+                    : undefined;
                   return (
                     <article id={member.id}>
                       <!-- Clean 4:5 Portrait or Muted Neutral Initials -->
@@ -366,28 +377,34 @@ function getMemberLinkEntries(links?: Member['links']): {
                           aria-label={`Visit ${member.name}'s personal website`}
                           class="group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center transition-colors hover:border-ink-500"
                         >
-                          <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                          <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
                             {member.initials}
                           </span>
                           {member.photo && (
                             <img
                               src={member.photo}
                               alt={`${member.name} (${member.koreanName})`}
+                              width={photoDims?.width}
+                              height={photoDims?.height}
                               loading="lazy"
+                              decoding="async"
                               class="absolute inset-0 z-10 h-full w-full object-cover object-top"
                             />
                           )}
                         </a>
                       ) : (
                         <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
-                          <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                          <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
                             {member.initials}
                           </span>
                           {member.photo && (
                             <img
                               src={member.photo}
                               alt={`${member.name} (${member.koreanName})`}
+                              width={photoDims?.width}
+                              height={photoDims?.height}
                               loading="lazy"
+                              decoding="async"
                               class="absolute inset-0 z-10 h-full w-full object-cover object-top"
                             />
                           )}
@@ -400,7 +417,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                           <h3 class="text-[15px] font-semibold text-ink-950">
                             {member.name}
                           </h3>
-                          <span class="text-xs text-ink-400">
+                          <span class="text-xs text-ink-500">
                             {member.koreanName}
                           </span>
                         </div>
@@ -408,7 +425,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                         <p class="mt-0.5 text-xs text-ink-500">
                           {member.role}
                         </p>
-                        <p class="mt-0.5 font-mono text-[11px] tabular-nums text-ink-400">
+                        <p class="mt-0.5 font-mono text-[11px] tabular-nums text-ink-500">
                           {member.period}
                         </p>
 
@@ -423,7 +440,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                             {linkEntries.map((entry, idx) => (
                               <>
                                 {idx > 0 && (
-                                  <span class="text-ink-300"> &middot; </span>
+                                  <span class="text-ink-300" aria-hidden="true"> &middot; </span>
                                 )}
                                 <a
                                   href={entry.href}
@@ -465,90 +482,98 @@ function getMemberLinkEntries(links?: Member['links']): {
           <h2 class="text-lg font-semibold tracking-tight text-ink-950">
             Alumni
           </h2>
-          <span class="font-mono text-xs tabular-nums text-ink-400">
+          <span class="font-mono text-xs tabular-nums text-ink-500">
             {alumni.length}
           </span>
         </div>
 
         <div class="divide-y divide-ink-200 border-y border-ink-200">
           {
-            alumni.map((alumnus) => (
-              <article
-                id={alumnus.id}
-                class="grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
-              >
-                <!-- 44x44 Square Portrait + Name / Degree / Cohort -->
-                <div class="flex items-center gap-3.5">
-                  <div class="relative h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
-                    <span class="font-mono text-xs tracking-wider text-ink-400">
-                      {alumnus.initials}
-                    </span>
-                    {alumnus.photo && (
-                      <img
-                        src={alumnus.photo}
-                        alt={`${alumnus.name} (${alumnus.koreanName})`}
-                        loading="lazy"
-                        class="absolute inset-0 z-10 h-full w-full object-cover object-top"
-                      />
+            alumni.map((alumnus) => {
+              const photoDims = alumnus.photo
+                ? getPublicImageDimensions(alumnus.photo)
+                : undefined;
+              return (
+                <article
+                  id={alumnus.id}
+                  class="grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
+                >
+                  <!-- 44x44 Square Portrait + Name / Degree / Cohort -->
+                  <div class="flex items-center gap-3.5">
+                    <div class="relative h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
+                      <span class="font-mono text-xs tracking-wider text-ink-600">
+                        {alumnus.initials}
+                      </span>
+                      {alumnus.photo && (
+                        <img
+                          src={alumnus.photo}
+                          alt={`${alumnus.name} (${alumnus.koreanName})`}
+                          width={photoDims?.width}
+                          height={photoDims?.height}
+                          loading="lazy"
+                          decoding="async"
+                          class="absolute inset-0 z-10 h-full w-full object-cover object-top"
+                        />
+                      )}
+                    </div>
+
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-baseline gap-1.5">
+                        <h3 class="text-[15px] font-semibold text-ink-950">
+                          {alumnus.name}
+                        </h3>
+                        <span class="text-xs text-ink-500">
+                          {alumnus.koreanName}
+                        </span>
+                      </div>
+                      <p class="mt-0.5 text-xs text-ink-500">
+                        {alumnus.degree} <span aria-hidden="true">&middot;</span> {alumnus.cohort}{' '}
+                        <span class="font-mono text-[11px] tabular-nums text-ink-500">
+                          ({alumnus.period})
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Research Topic -->
+                  <p class="text-xs leading-relaxed text-ink-600">
+                    {alumnus.researchTopic}
+                  </p>
+
+                  <!-- Current Affiliation -->
+                  <p class="text-xs font-medium leading-relaxed text-ink-900">
+                    {alumnus.currentPosition || ''}
+                  </p>
+
+                  <!-- Inline Profile Links -->
+                  <div class="font-mono text-xs text-ink-500 md:text-right">
+                    {alumnus.links?.github && (
+                      <a
+                        href={alumnus.links.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                      >
+                        GitHub
+                      </a>
+                    )}
+                    {alumnus.links?.github && alumnus.links?.linkedin && (
+                      <span class="text-ink-300" aria-hidden="true"> &middot; </span>
+                    )}
+                    {alumnus.links?.linkedin && (
+                      <a
+                        href={alumnus.links.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                      >
+                        LinkedIn
+                      </a>
                     )}
                   </div>
-
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-baseline gap-1.5">
-                      <h3 class="text-[15px] font-semibold text-ink-950">
-                        {alumnus.name}
-                      </h3>
-                      <span class="text-xs text-ink-400">
-                        {alumnus.koreanName}
-                      </span>
-                    </div>
-                    <p class="mt-0.5 text-xs text-ink-500">
-                      {alumnus.degree} &middot; {alumnus.cohort}{' '}
-                      <span class="font-mono text-[11px] tabular-nums text-ink-400">
-                        ({alumnus.period})
-                      </span>
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Research Topic -->
-                <p class="text-xs leading-relaxed text-ink-600">
-                  {alumnus.researchTopic}
-                </p>
-
-                <!-- Current Affiliation -->
-                <p class="text-xs font-medium leading-relaxed text-ink-900">
-                  {alumnus.currentPosition || ''}
-                </p>
-
-                <!-- Inline Profile Links -->
-                <div class="font-mono text-xs text-ink-500 md:text-right">
-                  {alumnus.links?.github && (
-                    <a
-                      href={alumnus.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
-                    >
-                      GitHub
-                    </a>
-                  )}
-                  {alumnus.links?.github && alumnus.links?.linkedin && (
-                    <span class="text-ink-300"> &middot; </span>
-                  )}
-                  {alumnus.links?.linkedin && (
-                    <a
-                      href={alumnus.links.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
-                    >
-                      LinkedIn
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))
+                </article>
+              );
+            })
           }
         </div>
       </section>
