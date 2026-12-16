@@ -37,9 +37,9 @@ export const siteConfig: SiteConfig = {
     },
     {
       src: '/images/home/lab-members-group.jpg',
-      alt: 'AgTech Research Lab faculty and graduate researchers',
+      alt: 'Researchers of the AgTech Research Lab, Sejong University',
       caption:
-        'Prof. Hyun Kwon Suh and graduate researchers of the AgTech Research Lab, Sejong University.',
+        'Researchers of the AgTech Research Lab, Sejong University.',
     },
   ],
   metrics: [
