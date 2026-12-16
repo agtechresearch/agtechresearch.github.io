@@ -602,8 +602,11 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         }
 
         window.requestAnimationFrame(() => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
           milestoneEl.scrollIntoView({
-            behavior: isInitialLoad ? 'auto' : 'smooth',
+            behavior: isInitialLoad || prefersReducedMotion ? 'auto' : 'smooth',
             block: 'start',
           });
         });
