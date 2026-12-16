@@ -3,910 +3,255 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { siteConfig } from '@/data/site';
 import { projects } from '@/data/projects';
-import { publications } from '@/data/publications';
-import type { Project, ResearchDomain, ResearchPillar } from '@/types/content';
+
+const fieldPlatforms = siteConfig.platforms.filter((p) => Boolean(p.image));
+const simPlatforms = siteConfig.platforms.filter((p) => !p.image);
 
 const ongoingProjects = projects.filter((p) => p.status === 'ongoing');
 const completedProjects = projects.filter((p) => p.status === 'completed');
-
-const domainFilters: ('all' | ResearchDomain)[] = [
-  'all',
-  'Robotics & Harvesting',
-  'Computer Vision',
-  'Greenhouse & Energy',
-  'Sensing & AI',
-];
-
-const getDoiUrl = (doi: string): string =>
-  doi.startsWith('http://') || doi.startsWith('https://')
-    ? doi
-    : `https://doi.org/${doi.replace(/^doi:\s*/i, '')}`;
-
-const accentMap: Record<
-  ResearchPillar['accent'],
-  {
-    border: string;
-    codeBg: string;
-    domainBadge: string;
-    linkText: string;
-  }
-> = {
-  green: {
-    border: 'border-l-agri-600',
-    codeBg: 'bg-agri-50 text-agri-800 border-agri-200',
-    domainBadge: 'bg-agri-50/80 text-agri-800 border-agri-200',
-    linkText: 'text-agri-700 hover:text-agri-800',
-  },
-  blue: {
-    border: 'border-l-robo-600',
-    codeBg: 'bg-robo-50 text-robo-700 border-robo-200',
-    domainBadge: 'bg-robo-50/80 text-robo-700 border-robo-200',
-    linkText: 'text-robo-600 hover:text-robo-700',
-  },
-  teal: {
-    border: 'border-l-teal-600',
-    codeBg: 'bg-teal-50 text-teal-800 border-teal-200',
-    domainBadge: 'bg-teal-50/80 text-teal-800 border-teal-200',
-    linkText: 'text-teal-700 hover:text-teal-800',
-  },
-  amber: {
-    border: 'border-l-amber-500',
-    codeBg: 'bg-amber-50 text-amber-800 border-amber-200',
-    domainBadge: 'bg-amber-50/80 text-amber-800 border-amber-200',
-    linkText: 'text-amber-700 hover:text-amber-800',
-  },
-};
-
-const getDomainBadgeClass = (domain: ResearchDomain): string => {
-  switch (domain) {
-    case 'Robotics & Harvesting':
-      return 'bg-agri-50 text-agri-800 border-agri-200';
-    case 'Computer Vision':
-      return 'bg-robo-50 text-robo-700 border-robo-200';
-    case 'Greenhouse & Energy':
-      return 'bg-teal-50 text-teal-800 border-teal-200';
-    case 'Sensing & AI':
-      return 'bg-amber-50 text-amber-800 border-amber-200';
-  }
-};
-
-const fallbackPlatformImages = [
-  '/images/gallery/chamoe-robot-lab.jpg',
-  '/images/gallery/pest-monitoring.jpg',
-  '/images/gallery/chamoe-greenhouse-field.jpg',
-  '/images/research/lab-overview.jpg',
-];
-
-const getRelatedPublications = (projectId: string) =>
-  publications
-    .filter((pub) => pub.projectId === projectId)
-    .sort((a, b) => b.year - a.year);
-
-const projectGroups: {
-  key: 'ongoing' | 'completed';
-  title: string;
-  subtitle: string;
-  items: Project[];
-}[] = [
-  {
-    key: 'ongoing',
-    title: 'Ongoing R&D Projects',
-    subtitle: 'Active national, regional, and industry-funded research programs currently underway.',
-    items: ongoingProjects,
-  },
-  {
-    key: 'completed',
-    title: 'Completed R&D Projects',
-    subtitle: 'Successfully delivered research grants and field-validated smart agriculture systems.',
-    items: completedProjects,
-  },
-];
 ---
 
 <BaseLayout
-  title="Research & Platforms"
-  description="Explore AgTech Research Lab's core research domains, autonomous harvesting robotic platforms, greenhouse digital twins, and funded R&D projects at Sejong University."
+  title="Research Areas & Platforms — AgTech Research Lab"
+  description="Core research themes, field robotics hardware, simulation frameworks, and sponsored R&D grants at AgTech Research Lab, Sejong University."
   currentPath="/research/"
 >
-  <!-- 1. PAGE HEADER -->
   <PageHeader
-    badge="RESEARCH & PLATFORMS"
-    title="Agricultural Robotics, Vision & Smart Farming"
-    subtitle="We engineer embodied robotic systems, multimodal crop perception models, and physics-informed greenhouse digital twins that bridge laboratory robotics and commercial cultivation."
+    badge="Research"
+    title="Research Areas & Platforms"
+    subtitle="Core research themes, field robotics hardware, simulation frameworks, and sponsored R&D grants."
   />
 
-  <!-- Quick Section Anchor Bar -->
-  <div class="border-b border-slate-200/80 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-        <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">
-          On this page:
-        </span>
-        <a
-          href="#domains"
-          class="rounded-md bg-slate-100 hover:bg-agri-50 hover:text-agri-800 px-2.5 py-1 transition-colors"
-        >
-          01. Research Domains ({siteConfig.pillars.length})
-        </a>
-        <a
-          href="#platforms"
-          class="rounded-md bg-slate-100 hover:bg-robo-50 hover:text-robo-700 px-2.5 py-1 transition-colors"
-        >
-          02. Hardware &amp; Testbeds ({siteConfig.platforms.length})
-        </a>
-        <a
-          href="#projects"
-          class="rounded-md bg-slate-100 hover:bg-agri-50 hover:text-agri-800 px-2.5 py-1 transition-colors"
-        >
-          03. Funded R&amp;D Projects ({projects.length})
-        </a>
-      </div>
-
-      <div class="font-mono text-xs text-slate-500">
-        <span class="inline-flex items-center gap-1.5 text-agri-700 font-semibold">
-          <span class="h-2 w-2 rounded-full bg-agri-600" aria-hidden="true"></span>
-          {ongoingProjects.length} Ongoing
-        </span>
-        <span class="mx-1.5 text-slate-300">&middot;</span>
-        <span>{completedProjects.length} Completed</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. CORE RESEARCH DOMAINS -->
-  <section id="domains" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-agri-700">
-          01 // Research Architecture
-        </span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Core Research Domains
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Our research integrates four complementary pillars—from physical manipulation and real-time crop perception to microclimate energy simulation and AI biosensing.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {
-          siteConfig.pillars.map((pillar) => {
-            const style = accentMap[pillar.accent];
-            const domainProjectCount = projects.filter(
-              (p) => p.domain === pillar.domain
-            ).length;
-
-            return (
-              <article
-                class:list={[
-                  'flex flex-col justify-between rounded-2xl border border-slate-200/90 border-l-4 bg-white p-6 sm:p-7 shadow-card hover:shadow-card-hover transition-all duration-200',
-                  style.border,
-                ]}
-              >
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div class="flex items-center gap-2">
-                      <span
-                        class:list={[
-                          'rounded-md border px-2.5 py-0.5 font-mono text-xs font-bold',
-                          style.codeBg,
-                        ]}
-                      >
-                        DOMAIN {pillar.code}
-                      </span>
-                      <span
-                        class:list={[
-                          'rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold',
-                          style.domainBadge,
-                        ]}
-                      >
-                        {pillar.domain}
-                      </span>
-                    </div>
-
-                    <span class="font-mono text-[11px] text-slate-400">
-                      {domainProjectCount} R&amp;D {domainProjectCount === 1 ? 'Project' : 'Projects'}
-                    </span>
-                  </div>
-
-                  <h3 class="text-xl font-bold text-slate-900 leading-snug">
-                    {pillar.title}
-                  </h3>
-                  <p class="mt-1 font-mono text-xs font-medium text-slate-500">
-                    {pillar.subtitle}
-                  </p>
-                  <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </div>
-
-                <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex flex-wrap gap-1.5">
-                    {pillar.keywords.map((kw) => (
-                      <span class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-[11px] text-slate-700">
-                        {kw}
-                      </span>
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    data-jump-domain={pillar.domain}
-                    class:list={[
-                      'pillar-domain-jump inline-flex items-center gap-1 font-mono text-xs font-semibold shrink-0 cursor-pointer transition-colors',
-                      style.linkText,
-                    ]}
-                  >
-                    <span>View Projects</span>
-                    <span aria-hidden="true">&darr;</span>
-                  </button>
-                </div>
-              </article>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. HARDWARE PLATFORMS & SIMULATION TESTBEDS -->
-  <section id="platforms" class="py-16 sm:py-20 bg-slate-50/80 border-b border-slate-200/80">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-robo-600">
-          02 // Experimental Infrastructure
-        </span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Hardware Platforms &amp; Simulation Testbeds
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-          Custom robotic manipulators, mobile greenhouse robots, edge-AI sensor networks, and coupled EnergyPlus/CFD digital twins deployed across laboratory and commercial farm sites.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
-        {
-          siteConfig.platforms.map((platform, idx) => {
-            const imgSrc =
-              platform.image || fallbackPlatformImages[idx % fallbackPlatformImages.length];
-
-            return (
-              <article
-                id={platform.id}
-                class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card hover:shadow-card-hover transition-all duration-200"
-              >
-                <div class="relative h-56 sm:h-64 w-full overflow-hidden bg-slate-950">
-                  <img
-                    src={imgSrc}
-                    alt={platform.name}
-                    class="h-full w-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  <div
-                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"
-                    aria-hidden="true"
-                  />
-
-                  <!-- Top Left Category HUD Tag -->
-                  <div class="absolute top-3.5 left-3.5">
-                    <span class="inline-flex items-center gap-1.5 rounded-md border border-robo-500/40 bg-slate-950/85 backdrop-blur-md px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-robo-200">
-                      <span class="h-1.5 w-1.5 rounded-full bg-robo-500" aria-hidden="true" />
-                      {platform.category}
-                    </span>
-                  </div>
-
-                  <!-- Bottom Right Platform Index -->
-                  <div class="absolute bottom-3 right-3.5">
-                    <span class="rounded bg-slate-950/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">
-                      PLATFORM 0{idx + 1}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <h3 class="text-xl font-bold text-slate-900">
-                      {platform.name}
-                    </h3>
-                    <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                      {platform.description}
-                    </p>
-                  </div>
-
-                  <div class="mt-6 pt-4 border-t border-slate-100">
-                    <span class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">
-                      Key Technical Specifications
-                    </span>
-                    <div class="flex flex-wrap gap-1.5">
-                      {platform.specs.map((spec) => (
-                        <span class="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium text-slate-700">
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. GROUPED R&D PROJECTS -->
-  <section id="projects" class="py-16 sm:py-20 bg-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mb-8">
-        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-agri-700">
-          03 // Sponsored Research Portfolio
-        </span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-          Funded R&amp;D Projects
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
-          National and industry-sponsored research grants organized by project status and technical domain, directly linked to resulting peer-reviewed publications.
-        </p>
-      </div>
-
-      <!-- Interactive Filter Bar -->
-      <div class="rounded-2xl border border-slate-200/90 bg-sage-50/70 p-4 sm:p-5 mb-10 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <!-- Status Tabs -->
-          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter projects by status">
-            <button
-              type="button"
-              data-status-filter="all"
-              aria-pressed="true"
-              class="status-tab inline-flex items-center gap-2 rounded-lg bg-slate-900 text-white px-3.5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition-all"
-            >
-              <span>All Projects</span>
-              <span class="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[11px]">
-                {projects.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              data-status-filter="ongoing"
-              aria-pressed="false"
-              class="status-tab inline-flex items-center gap-2 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/90 px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all"
-            >
-              <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-agri-500 opacity-75" />
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-agri-600" />
-              </span>
-              <span>Ongoing</span>
-              <span class="rounded bg-slate-100 text-slate-700 px-1.5 py-0.5 font-mono text-[11px]">
-                {ongoingProjects.length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              data-status-filter="completed"
-              aria-pressed="false"
-              class="status-tab inline-flex items-center gap-2 rounded-lg bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/90 px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all"
-            >
-              <span>Completed</span>
-              <span class="rounded bg-slate-100 text-slate-700 px-1.5 py-0.5 font-mono text-[11px]">
-                {completedProjects.length}
-              </span>
-            </button>
-          </div>
-
-          <!-- Active Count Readout -->
-          <div class="font-mono text-xs text-slate-500">
-            Showing <span id="projects-visible-count" class="font-bold text-slate-900">{projects.length}</span> of {projects.length} projects
-          </div>
+  <!-- 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID) -->
+  <section id="areas" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-3">
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+            Research Areas
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            Four interconnected research directions spanning field robotics, computer vision, greenhouse physics, and agricultural sensing.
+          </p>
         </div>
 
-        <!-- Domain Filter Chips -->
-        <div class="pt-3 border-t border-slate-200/70 flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 mr-1">
-            Domain:
-          </span>
+        <div class="lg:col-span-9 divide-y divide-ink-200 border-t border-ink-200">
           {
-            domainFilters.map((domain) => {
-              const isAll = domain === 'all';
-              return (
-                <button
-                  type="button"
-                  data-domain-filter={domain}
-                  aria-pressed={isAll ? 'true' : 'false'}
-                  class:list={[
-                    'domain-chip rounded-full border px-3 py-1 text-xs font-semibold transition-all',
-                    isAll
-                      ? 'bg-agri-700 text-white border-agri-700 shadow-sm'
-                      : 'bg-white text-slate-700 border-slate-200 hover:border-agri-600/40 hover:text-agri-800',
-                  ]}
-                >
-                  {isAll ? 'All Domains' : domain}
-                </button>
-              );
-            })
+            siteConfig.pillars.map((pillar) => (
+              <article
+                id={pillar.id}
+                class="py-7 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-2 sm:gap-4"
+              >
+                <span class="font-mono text-xs font-medium text-ink-400 pt-1">
+                  {pillar.code}
+                </span>
+                <div>
+                  <h3 class="text-lg font-semibold tracking-[-0.015em] text-ink-950">
+                    {pillar.title}
+                  </h3>
+                  <p class="mt-0.5 text-xs font-medium text-ink-500">
+                    {pillar.subtitle}
+                  </p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-ink-600">
+                    {pillar.description}
+                  </p>
+                  <p class="mt-3 text-xs text-ink-500">
+                    {pillar.keywords.join(' · ')}
+                  </p>
+                </div>
+              </article>
+            ))
           }
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Empty State (hidden by default) -->
-      <div
-        id="projects-empty-state"
-        class="hidden rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-12 text-center"
-      >
-        <p class="text-base font-bold text-slate-800">
-          No R&amp;D projects match the selected status and domain filters.
-        </p>
-        <p class="mt-1 text-sm text-slate-500">
-          Try selecting another research domain or resetting all filters.
-        </p>
-        <button
-          id="projects-reset-btn"
-          type="button"
-          class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-agri-700 hover:bg-agri-800 px-4 py-2 text-xs font-semibold text-white transition-colors"
-        >
-          Reset Filters
-        </button>
-      </div>
+  <!-- 2. PLATFORMS & SIMULATION FRAMEWORKS -->
+  <section id="platforms" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-3">
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+            Platforms &amp; Simulation
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            Experimental robots and sensing hardware deployed in commercial greenhouses alongside simulation frameworks.
+          </p>
+        </div>
 
-      <!-- Grouped Project Sections -->
-      <div class="space-y-14">
-        {
-          projectGroups.map((group) => (
-            <div
-              data-project-group={group.key}
-              class="project-group-section space-y-6"
-            >
-              <!-- Group Header -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b-2 border-slate-200/90">
-                <div class="flex items-center gap-3">
-                  {group.key === 'ongoing' ? (
-                    <span class="relative flex h-3 w-3" aria-hidden="true">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-agri-500 opacity-75" />
-                      <span class="relative inline-flex rounded-full h-3 w-3 bg-agri-600" />
-                    </span>
-                  ) : (
-                    <span class="h-3 w-3 rounded-full bg-slate-400" aria-hidden="true" />
-                  )}
-                  <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
-                    {group.title}
-                  </h3>
-                  <span
-                    data-group-count={group.key}
-                    class:list={[
-                      'rounded-full px-2.5 py-0.5 font-mono text-xs font-bold',
-                      group.key === 'ongoing'
-                        ? 'bg-agri-100 text-agri-800'
-                        : 'bg-slate-100 text-slate-700',
-                    ]}
-                  >
-                    {group.items.length}
-                  </span>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-500">{group.subtitle}</p>
-              </div>
-
-              <!-- Cards List -->
-              <div class="grid grid-cols-1 gap-6">
-                {group.items.map((project) => {
-                  const relatedPubs = getRelatedPublications(project.id);
-                  const isOngoing = project.status === 'ongoing';
-
-                  return (
+        <div class="lg:col-span-9 space-y-12">
+          <!-- Field Hardware -->
+          {
+            fieldPlatforms.length > 0 && (
+              <div>
+                <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700 mb-4">
+                  Field Hardware
+                </h3>
+                <div class="divide-y divide-ink-200 border-t border-ink-200">
+                  {fieldPlatforms.map((platform) => (
                     <article
-                      id={project.id}
-                      data-project-card
-                      data-status={project.status}
-                      data-domain={project.domain}
-                      class:list={[
-                        'project-card rounded-2xl border bg-white p-6 sm:p-7 shadow-card hover:shadow-card-hover transition-all duration-200',
-                        isOngoing
-                          ? 'border-slate-200/90 border-l-4 border-l-agri-600'
-                          : 'border-slate-200/90 border-l-4 border-l-slate-400',
-                      ]}
+                      id={platform.id}
+                      class="py-7 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 items-start"
                     >
-                      <!-- Top Meta Row: Status, Domain, Period -->
-                      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
-                        <div class="flex flex-wrap items-center gap-2">
-                          {isOngoing ? (
-                            <span class="inline-flex items-center gap-1.5 rounded-full border border-agri-200 bg-agri-50 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-agri-800">
-                              <span class="h-1.5 w-1.5 rounded-full bg-agri-600" aria-hidden="true" />
-                              Ongoing
-                            </span>
-                          ) : (
-                            <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
-                              Completed
-                            </span>
-                          )}
+                      <figure class="w-full max-w-[240px]">
+                        <img
+                          src={platform.image}
+                          alt={platform.name}
+                          class="aspect-[4/5] w-full rounded-sm bg-ink-100 object-cover object-[50%_40%]"
+                          loading="lazy"
+                        />
+                      </figure>
 
-                          <span
-                            class:list={[
-                              'rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-semibold',
-                              getDomainBadgeClass(project.domain),
-                            ]}
-                          >
-                            {project.domain}
-                          </span>
-                        </div>
-
-                        <!-- Monospace Period -->
-                        <div class="inline-flex items-center gap-1.5 rounded-md bg-slate-100/90 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700">
-                          <svg
-                            class="h-3.5 w-3.5 text-slate-500"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                            <line x1="16" x2="16" y1="2" y2="6" />
-                            <line x1="8" x2="8" y1="2" y2="6" />
-                            <line x1="3" x2="21" y1="10" y2="10" />
-                          </svg>
-                          <span>{project.period}</span>
-                        </div>
-                      </div>
-
-                      <!-- Title & Funding Agency -->
-                      <div class="space-y-2">
-                        <h4 class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
-                          {project.title}
+                      <div>
+                        <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                          {platform.category}
+                        </p>
+                        <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
+                          {platform.name}
                         </h4>
-
-                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-                          <span class="inline-flex items-center rounded bg-robo-50 border border-robo-200 px-2 py-0.5 font-mono font-bold text-robo-700">
-                            {project.funder}
-                          </span>
-                          <span class="font-medium text-slate-600">
-                            {project.funderFull}
-                          </span>
-                        </div>
+                        <p class="mt-2 text-sm leading-relaxed text-ink-600">
+                          {platform.description}
+                        </p>
+                        <p class="mt-3 text-xs leading-relaxed text-ink-500">
+                          {platform.specs.join(' · ')}
+                        </p>
                       </div>
-
-                      <!-- Summary -->
-                      <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
-                        {project.summary}
-                      </p>
-
-                      <!-- Key Technical Highlights -->
-                      {project.highlights && project.highlights.length > 0 && (
-                        <div class="mt-5 rounded-xl border border-slate-100 bg-slate-50/80 p-4">
-                          <span class="block font-mono text-[10px] font-semibold uppercase tracking-widest text-slate-500 mb-2.5">
-                            Key Technical Highlights &amp; Deliverables
-                          </span>
-                          <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                            {project.highlights.map((item) => (
-                              <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
-                                <svg
-                                  class="h-4 w-4 mt-0.5 shrink-0 text-agri-600"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2.2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  aria-hidden="true"
-                                >
-                                  <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                                <span class="leading-snug">{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      <!-- Related Publications Accordion -->
-                      {relatedPubs.length > 0 && (
-                        <details class="group/acc mt-5 rounded-xl border border-robo-200/70 bg-robo-50/30 overflow-hidden">
-                          <summary class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm font-semibold text-slate-800 hover:bg-robo-50/60 transition-colors select-none">
-                            <div class="flex items-center gap-2">
-                              <svg
-                                class="h-4 w-4 text-robo-600 shrink-0"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-                              </svg>
-                              <span>Related Publications</span>
-                              <span class="rounded-full bg-robo-100 px-2 py-0.5 font-mono text-[11px] font-bold text-robo-700">
-                                {relatedPubs.length}
-                              </span>
-                            </div>
-
-                            <span class="inline-flex items-center gap-1 font-mono text-[11px] text-robo-700">
-                              <span class="group-open/acc:hidden">Expand</span>
-                              <span class="hidden group-open/acc:inline">Collapse</span>
-                              <svg
-                                class="h-4 w-4 transition-transform duration-200 group-open/acc:rotate-180"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="2"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                aria-hidden="true"
-                              >
-                                <path d="m6 9 6 6 6-6" />
-                              </svg>
-                            </span>
-                          </summary>
-
-                          <div class="border-t border-robo-200/60 bg-white px-4 py-3.5 divide-y divide-slate-100">
-                            {relatedPubs.map((pub) => {
-                              const extUrl = pub.doi
-                                ? getDoiUrl(pub.doi)
-                                : pub.url
-                                  ? pub.url
-                                  : undefined;
-
-                              return (
-                                <div class="py-3 first:pt-0.5 last:pb-0.5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                                  <div class="space-y-1">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                      <span class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white">
-                                        {pub.year}
-                                      </span>
-                                      {pub.indexing && (
-                                        <span class="rounded border border-robo-200 bg-robo-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-robo-700">
-                                          {pub.indexing}
-                                        </span>
-                                      )}
-                                      {pub.award && (
-                                        <span class="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-800">
-                                          ★ {pub.award}
-                                        </span>
-                                      )}
-                                    </div>
-
-                                    <p class="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-                                      {extUrl ? (
-                                        <a
-                                          href={extUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          class="hover:text-robo-700 transition-colors"
-                                        >
-                                          {pub.title}
-                                        </a>
-                                      ) : (
-                                        pub.title
-                                      )}
-                                    </p>
-
-                                    <p class="text-xs text-slate-500">
-                                      <span class="italic font-medium text-slate-700">
-                                        {pub.venue}
-                                      </span>
-                                      {pub.venueDetail ? ` (${pub.venueDetail})` : ''}
-                                    </p>
-                                  </div>
-
-                                  {extUrl && (
-                                    <a
-                                      href={extUrl}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      class="inline-flex items-center gap-1 self-start shrink-0 rounded-md border border-slate-200 bg-slate-50 hover:bg-robo-50 hover:border-robo-200 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 hover:text-robo-700 transition-colors"
-                                    >
-                                      <span>{pub.doi ? 'DOI' : pub.urlLabel || 'Link'}</span>
-                                      <svg
-                                        class="h-3 w-3"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.2"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        aria-hidden="true"
-                                      >
-                                        <path d="M7 17 17 7" />
-                                        <path d="M7 7h10v10" />
-                                      </svg>
-                                    </a>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </details>
-                      )}
                     </article>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
+            )
+          }
+
+          <!-- Simulation & Digital Twin Frameworks -->
+          {
+            simPlatforms.length > 0 && (
+              <div>
+                <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700 mb-4">
+                  Simulation &amp; Digital Twin Frameworks
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {simPlatforms.map((platform) => (
+                    <article id={platform.id} class="border-t border-ink-200 pt-5">
+                      <p class="text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                        {platform.category}
+                      </p>
+                      <h4 class="mt-1 text-base font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
+                        {platform.name}
+                      </h4>
+                      <p class="mt-2 text-sm leading-relaxed text-ink-600">
+                        {platform.description}
+                      </p>
+                      <p class="mt-3 text-xs leading-relaxed text-ink-500">
+                        {platform.specs.join(' · ')}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SPONSORED RESEARCH (SLIM ACADEMIC GRANT LEDGER) -->
+  <section id="projects" class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <div class="lg:col-span-3">
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+            Sponsored Grants
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            National, regional, and collaborative R&amp;D programs supporting our research.
+          </p>
+        </div>
+
+        <div class="lg:col-span-9 space-y-10">
+          <!-- Ongoing Grants -->
+          <div>
+            <div class="flex items-baseline justify-between mb-3">
+              <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
+                Ongoing Grants
+              </h3>
+              <span class="font-mono text-xs text-ink-400">
+                {ongoingProjects.length} active
+              </span>
             </div>
-          ))
-        }
+
+            <div class="divide-y divide-ink-200 border-y border-ink-200">
+              {
+                ongoingProjects.map((project) => (
+                  <div
+                    id={project.id}
+                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[135px_1fr_190px] gap-1 md:gap-4 items-baseline"
+                  >
+                    <div class="font-mono text-xs text-ink-500">
+                      {project.period}
+                    </div>
+                    <div class="text-sm font-medium text-ink-950 leading-snug">
+                      {project.title}
+                    </div>
+                    <div class="md:text-right">
+                      <span class="text-xs font-medium text-ink-700">
+                        {project.funder}
+                      </span>
+                      {project.grantNo && (
+                        <span class="block font-mono text-[11px] text-ink-400">
+                          {project.grantNo}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Completed Grants -->
+          <div>
+            <div class="flex items-baseline justify-between mb-3">
+              <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
+                Completed Grants
+              </h3>
+              <span class="font-mono text-xs text-ink-400">
+                {completedProjects.length} completed
+              </span>
+            </div>
+
+            <div class="divide-y divide-ink-200 border-y border-ink-200">
+              {
+                completedProjects.map((project) => (
+                  <div
+                    id={project.id}
+                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[135px_1fr_190px] gap-1 md:gap-4 items-baseline"
+                  >
+                    <div class="font-mono text-xs text-ink-500">
+                      {project.period}
+                    </div>
+                    <div class="text-sm font-medium text-ink-950 leading-snug">
+                      {project.title}
+                    </div>
+                    <div class="md:text-right">
+                      <span class="text-xs font-medium text-ink-700">
+                        {project.funder}
+                      </span>
+                      {project.grantNo && (
+                        <span class="block font-mono text-[11px] text-ink-400">
+                          {project.grantNo}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  const initResearchFilters = () => {
-    const statusTabs = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('.status-tab')
-    );
-    const domainChips = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('.domain-chip')
-    );
-    const projectCards = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-project-card]')
-    );
-    const groupSections = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-project-group]')
-    );
-    const visibleCountEl = document.getElementById('projects-visible-count');
-    const emptyStateEl = document.getElementById('projects-empty-state');
-    const resetBtn = document.getElementById('projects-reset-btn');
-    const domainJumpButtons = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('.pillar-domain-jump')
-    );
-
-    if (projectCards.length === 0) return;
-
-    let activeStatus = 'all';
-    let activeDomain = 'all';
-
-    const updateTabStyles = () => {
-      statusTabs.forEach((tab) => {
-        const isSelected = tab.dataset.statusFilter === activeStatus;
-        tab.setAttribute('aria-pressed', String(isSelected));
-        if (isSelected) {
-          tab.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
-          tab.classList.remove(
-            'bg-white',
-            'text-slate-700',
-            'hover:bg-slate-100',
-            'border',
-            'border-slate-200/90'
-          );
-        } else {
-          tab.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
-          tab.classList.add(
-            'bg-white',
-            'text-slate-700',
-            'hover:bg-slate-100',
-            'border',
-            'border-slate-200/90'
-          );
-        }
-      });
-
-      domainChips.forEach((chip) => {
-        const isSelected = chip.dataset.domainFilter === activeDomain;
-        chip.setAttribute('aria-pressed', String(isSelected));
-        if (isSelected) {
-          chip.classList.add('bg-agri-700', 'text-white', 'border-agri-700', 'shadow-sm');
-          chip.classList.remove(
-            'bg-white',
-            'text-slate-700',
-            'border-slate-200',
-            'hover:border-agri-600/40',
-            'hover:text-agri-800'
-          );
-        } else {
-          chip.classList.remove('bg-agri-700', 'text-white', 'border-agri-700', 'shadow-sm');
-          chip.classList.add(
-            'bg-white',
-            'text-slate-700',
-            'border-slate-200',
-            'hover:border-agri-600/40',
-            'hover:text-agri-800'
-          );
-        }
-      });
-    };
-
-    const applyFilters = () => {
-      let totalVisible = 0;
-      const groupCounts: Record<string, number> = {
-        ongoing: 0,
-        completed: 0,
-      };
-
-      projectCards.forEach((card) => {
-        const cardStatus = card.dataset.status || '';
-        const cardDomain = card.dataset.domain || '';
-
-        const matchesStatus = activeStatus === 'all' || cardStatus === activeStatus;
-        const matchesDomain = activeDomain === 'all' || cardDomain === activeDomain;
-        const isVisible = matchesStatus && matchesDomain;
-
-        card.classList.toggle('hidden', !isVisible);
-
-        if (isVisible) {
-          totalVisible += 1;
-          if (cardStatus in groupCounts) {
-            groupCounts[cardStatus] = (groupCounts[cardStatus] ?? 0) + 1;
-          }
-        }
-      });
-
-      groupSections.forEach((section) => {
-        const groupKey = section.dataset.projectGroup || '';
-        const count = groupCounts[groupKey] ?? 0;
-        const countBadge = section.querySelector<HTMLElement>(
-          `[data-group-count="${groupKey}"]`
-        );
-        if (countBadge) {
-          countBadge.textContent = String(count);
-        }
-        section.classList.toggle('hidden', count === 0);
-      });
-
-      if (visibleCountEl) {
-        visibleCountEl.textContent = String(totalVisible);
-      }
-
-      if (emptyStateEl) {
-        emptyStateEl.classList.toggle('hidden', totalVisible > 0);
-      }
-
-      updateTabStyles();
-    };
-
-    statusTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        activeStatus = tab.dataset.statusFilter || 'all';
-        applyFilters();
-      });
-    });
-
-    domainChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        activeDomain = chip.dataset.domainFilter || 'all';
-        applyFilters();
-      });
-    });
-
-    resetBtn?.addEventListener('click', () => {
-      activeStatus = 'all';
-      activeDomain = 'all';
-      applyFilters();
-    });
-
-    domainJumpButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetDomain = btn.dataset.jumpDomain || 'all';
-        activeStatus = 'all';
-        activeDomain = targetDomain;
-        applyFilters();
-        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    // Highlight targeted project card when navigated via URL hash (e.g. from Publications page)
-    const highlightHashProject = () => {
-      const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-      if (!hashId) return;
-
-      const targetEl = document.getElementById(hashId);
-      if (targetEl && targetEl.hasAttribute('data-project-card')) {
-        if (targetEl.classList.contains('hidden')) {
-          activeStatus = 'all';
-          activeDomain = 'all';
-          applyFilters();
-        }
-        targetEl.classList.add('ring-2', 'ring-robo-500', 'ring-offset-2');
-        setTimeout(() => {
-          targetEl.classList.remove('ring-2', 'ring-robo-500', 'ring-offset-2');
-        }, 3200);
-      }
-    };
-
-    highlightHashProject();
-    window.addEventListener('hashchange', highlightHashProject);
-  };
-
-  initResearchFilters();
-</script>

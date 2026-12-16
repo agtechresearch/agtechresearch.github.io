@@ -3,11 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { publications } from '@/data/publications';
 import { projects } from '@/data/projects';
-import type {
-  PresentationFormat,
-  Publication,
-  ResearchDomain,
-} from '@/types/content';
+import type { PresentationFormat, Publication } from '@/types/content';
 
 const sortedPublications = [...publications].sort((a, b) => b.year - a.year);
 
@@ -49,28 +45,37 @@ const posterCount = sortedPublications.filter(
 const years = [...new Set(sortedPublications.map((p) => p.year))].sort(
   (a, b) => b - a
 );
+const minYear = years.length > 0 ? years[years.length - 1] : 2022;
+const maxYear = years.length > 0 ? years[0] : 2026;
 
 const publicationsByYear = years.map((year) => {
   const yearItems = sortedPublications.filter((p) => p.year === year);
   return {
     year,
     total: yearItems.length,
-    papers: yearItems.filter((p) => isPaperGroup(p)),
-    presentations: yearItems.filter((p) => !isPaperGroup(p)),
+    subgroups: [
+      {
+        id: 'papers',
+        heading: 'Published Papers & Full Proceedings',
+        headerBorderClass: 'border-b border-ink-300 pb-2',
+        headingColorClass: 'text-brand-700',
+        items: yearItems.filter((p) => isPaperGroup(p)),
+      },
+      {
+        id: 'presentations',
+        heading: 'Conference Presentations — Oral & Poster',
+        headerBorderClass: 'border-b border-ink-200 pb-2',
+        headingColorClass: 'text-ink-500',
+        items: yearItems.filter((p) => !isPaperGroup(p)),
+      },
+    ],
   };
 });
 
 const projectMap = new Map(projects.map((project) => [project.id, project]));
 
-const domains: ResearchDomain[] = [
-  'Robotics & Harvesting',
-  'Computer Vision',
-  'Greenhouse & Energy',
-  'Sensing & AI',
-];
-
 const formatTabs: { id: string; label: string; count: number }[] = [
-  { id: 'all', label: 'All Outputs', count: totalCount },
+  { id: 'all', label: 'All', count: totalCount },
   { id: 'journal', label: 'Journal Papers', count: journalCount },
   { id: 'proceedings', label: 'Full Proceedings', count: proceedingsCount },
   { id: 'oral', label: 'Oral Presentations', count: oralCount },
@@ -78,60 +83,27 @@ const formatTabs: { id: string; label: string; count: number }[] = [
   { id: 'preprint', label: 'Preprints', count: preprintCount },
 ];
 
-function getFormatBadge(pub: Publication): { label: string; classes: string } {
-  const fmt = getFormat(pub);
+const scopeOptions: { id: string; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'international', label: 'International' },
+  { id: 'domestic', label: 'Domestic' },
+];
+
+function getFormatMicroLabel(fmt: PresentationFormat): {
+  text: string;
+  colorClass: string;
+} {
   switch (fmt) {
     case 'journal':
-      return {
-        label: pub.indexing === 'SCIE' ? 'SCIE Journal Paper' : 'Journal Paper',
-        classes: 'bg-agri-50 text-agri-800 ring-1 ring-inset ring-agri-300',
-      };
+      return { text: 'JOURNAL', colorClass: 'text-brand-700' };
     case 'proceedings':
-      return {
-        label: 'Full Proceedings Paper',
-        classes: 'bg-robo-50 text-robo-800 ring-1 ring-inset ring-robo-300',
-      };
+      return { text: 'PROCEEDINGS', colorClass: 'text-ink-600' };
     case 'preprint':
-      return {
-        label: 'Preprint (arXiv)',
-        classes: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-300',
-      };
+      return { text: 'PREPRINT', colorClass: 'text-ink-600' };
     case 'oral':
-      return {
-        label: 'Oral Presentation',
-        classes: 'bg-indigo-50 text-indigo-800 ring-1 ring-inset ring-indigo-300',
-      };
+      return { text: 'ORAL', colorClass: 'text-brand-700' };
     case 'poster':
-      return {
-        label: 'Poster Presentation',
-        classes: 'bg-teal-50 text-teal-800 ring-1 ring-inset ring-teal-300',
-      };
-  }
-}
-
-function getScopeBadge(pub: Publication): { label: string; classes: string } {
-  const scope = getScope(pub);
-  return scope === 'international'
-    ? {
-        label: 'International',
-        classes: 'bg-slate-900/5 text-slate-700 ring-1 ring-inset ring-slate-200',
-      }
-    : {
-        label: 'Domestic',
-        classes: 'bg-sage-50 text-slate-600 ring-1 ring-inset ring-slate-200',
-      };
-}
-
-function getDomainClasses(domain: ResearchDomain): string {
-  switch (domain) {
-    case 'Robotics & Harvesting':
-      return 'bg-agri-50/80 text-agri-800 border-agri-200/80';
-    case 'Computer Vision':
-      return 'bg-robo-50/80 text-robo-700 border-robo-200/80';
-    case 'Greenhouse & Energy':
-      return 'bg-teal-50/80 text-teal-800 border-teal-200/80';
-    case 'Sensing & AI':
-      return 'bg-amber-50/80 text-amber-800 border-amber-200/80';
+      return { text: 'POSTER', colorClass: 'text-ink-600' };
   }
 }
 
@@ -212,100 +184,34 @@ function buildBibtex(pub: Publication): string {
 
 <BaseLayout
   title="Publications & Presentations — AgTech Research Lab"
-  description="Peer-reviewed SCIE/Scopus journal papers, full conference proceedings, and international/domestic oral & poster presentations from AgTech Research Lab, Sejong University."
+  description="Peer-reviewed journal articles, full conference proceedings, preprints, and international and domestic conference presentations from AgTech Research Lab, Sejong University."
   currentPath="/publications/"
 >
   <PageHeader
-    badge="PAPERS & CONFERENCE PRESENTATIONS"
+    badge="Bibliography"
     title="Publications & Presentations"
-    subtitle="Clearly distinguishing peer-reviewed journal articles and indexed full proceedings papers from international and domestic conference oral & poster presentations."
+    subtitle="Peer-reviewed journal articles and indexed full conference proceedings, organized chronologically alongside oral and poster conference presentations."
   />
 
-  <!-- Top Summary Statistics Bar -->
-  <section class="border-b border-slate-200/80 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <div class="rounded-2xl border border-agri-200/80 bg-agri-50/40 p-4 sm:p-5 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-agri-800">
-              Journal Papers
-            </span>
-            <span class="rounded-md bg-agri-100 px-2 py-0.5 font-mono text-[10px] font-bold text-agri-800">
-              SCIE / Scopus
-            </span>
-          </div>
-          <p class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-agri-900">
-            {journalCount}
-          </p>
-          <p class="mt-0.5 text-xs text-agri-800/80">
-            Peer-reviewed journal articles
-          </p>
-        </div>
-
-        <div class="rounded-2xl border border-robo-200/80 bg-robo-50/40 p-4 sm:p-5 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-robo-700">
-              Full Proceedings
-            </span>
-            <span class="rounded-md bg-robo-100 px-2 py-0.5 font-mono text-[10px] font-bold text-robo-800">
-              IEEE / ASABE
-            </span>
-          </div>
-          <p class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-robo-900">
-            {proceedingsCount + preprintCount}
-          </p>
-          <p class="mt-0.5 text-xs text-robo-700/80">
-            {proceedingsCount} full proceedings &middot; {preprintCount} arXiv preprint
-          </p>
-        </div>
-
-        <div class="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-4 sm:p-5 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-indigo-800">
-              Oral Presentations
-            </span>
-            <span class="rounded-md bg-indigo-100 px-2 py-0.5 font-mono text-[10px] font-bold text-indigo-800">
-              ORAL
-            </span>
-          </div>
-          <p class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-indigo-950">
-            {oralCount}
-          </p>
-          <p class="mt-0.5 text-xs text-indigo-800/80">
-            CIGR Turin, Kyoto &amp; ISHS GreenSys talks
-          </p>
-        </div>
-
-        <div class="rounded-2xl border border-teal-200/80 bg-teal-50/40 p-4 sm:p-5 shadow-card">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-800">
-              Poster Presentations
-            </span>
-            <span class="rounded-md bg-teal-100 px-2 py-0.5 font-mono text-[10px] font-bold text-teal-800">
-              POSTER
-            </span>
-          </div>
-          <p class="mt-2 font-mono text-3xl font-extrabold tracking-tight text-teal-950">
-            {posterCount}
-          </p>
-          <p class="mt-0.5 text-xs text-teal-800/80">
-            IEEE ICRA, CIGR, KRoC, KSAM &amp; KSBEC
-          </p>
-        </div>
-      </div>
+  <!-- Single-Line Plain Monospace Summary -->
+  <div class="border-b border-ink-200 bg-ink-50/60">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <p class="font-mono text-xs tabular-nums text-ink-600">
+        {totalCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {proceedingsCount} full proceedings &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations
+      </p>
+      <p class="font-mono text-[11px] text-ink-400">
+        * Corresponding author
+      </p>
     </div>
-  </section>
+  </div>
 
-  <!-- Sticky Interactive Filter & Search Control Bar -->
-  <div
-    id="pub-controls"
-    class="sticky top-20 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-sm"
-  >
-    <div class="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8 space-y-3">
-      <!-- Row 1: Format Tabs + Search -->
-      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+  <!-- Non-Sticky Slim Underline Filter & Search Control Bar -->
+  <div id="pub-controls" class="border-b border-ink-200 bg-white">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
+        <!-- Left: Underline Format Tabs -->
         <div
-          class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
+          class="flex items-center gap-5 overflow-x-auto"
           role="tablist"
           aria-label="Filter by publication or presentation format"
         >
@@ -317,19 +223,14 @@ function buildBibtex(pub: Publication): string {
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 data-format-btn={tab.id}
                 class:list={[
-                  'pub-format-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
+                  'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
                   idx === 0
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900',
+                    ? 'border-ink-950 font-medium text-ink-950'
+                    : 'border-transparent text-ink-500 hover:text-ink-900',
                 ]}
               >
                 <span>{tab.label}</span>
-                <span
-                  class:list={[
-                    'pub-format-count rounded-full px-1.5 py-0.2 font-mono text-[11px]',
-                    idx === 0 ? 'bg-white/20 text-white' : 'bg-white text-slate-500',
-                  ]}
-                >
+                <span class="font-mono text-xs tabular-nums text-ink-400">
                   {tab.count}
                 </span>
               </button>
@@ -337,119 +238,52 @@ function buildBibtex(pub: Publication): string {
           }
         </div>
 
-        <!-- Search Input -->
-        <div class="relative w-full lg:w-72 shrink-0">
-          <svg
-            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
+        <!-- Right: Simple Scope Text Toggle + Minimal Bottom-Border Search -->
+        <div class="flex flex-wrap items-center justify-between gap-5 pb-2.5 lg:justify-end">
+          <div
+            class="inline-flex items-center gap-2 text-xs"
+            role="group"
+            aria-label="Filter by scope"
           >
-            <circle cx="11" cy="11" r="8" />
-            <path stroke-linecap="round" d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            id="pub-search"
-            type="search"
-            placeholder="Search title, author, venue..."
-            autocomplete="off"
-            class="w-full rounded-lg border border-slate-200 bg-slate-50/80 py-1.5 pl-9 pr-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-agri-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-500/20"
-          />
-          <button
-            id="pub-search-clear"
-            type="button"
-            aria-label="Clear search"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-          >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Row 2: Scope Filter + Domain Filter Pills + Year Quick Jump + Showing Counter -->
-      <div class="flex flex-col gap-2.5 border-t border-slate-100 pt-2.5 xl:flex-row xl:items-center xl:justify-between">
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Scope Toggle -->
-          <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-100/80 p-0.5">
-            <button
-              type="button"
-              data-scope-btn="all"
-              class="pub-scope-btn rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-900 shadow-sm transition"
-            >
-              All Scopes
-            </button>
-            <button
-              type="button"
-              data-scope-btn="international"
-              class="pub-scope-btn rounded-full px-2.5 py-0.5 text-xs font-medium text-slate-600 transition hover:text-slate-900"
-            >
-              International
-            </button>
-            <button
-              type="button"
-              data-scope-btn="domestic"
-              class="pub-scope-btn rounded-full px-2.5 py-0.5 text-xs font-medium text-slate-600 transition hover:text-slate-900"
-            >
-              Domestic
-            </button>
-          </div>
-
-          <!-- Domain Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 xl:pb-0 no-scrollbar">
-            <button
-              type="button"
-              data-domain-btn="all"
-              class="pub-domain-pill shrink-0 rounded-full border border-agri-600 bg-agri-600 px-3 py-1 text-xs font-medium text-white transition-all"
-            >
-              All Domains
-            </button>
             {
-              domains.map((domain) => (
-                <button
-                  type="button"
-                  data-domain-btn={domain}
-                  class="pub-domain-pill shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-all hover:border-agri-500/50 hover:text-agri-800"
-                >
-                  {domain}
-                </button>
-              ))
-            }
-          </div>
-        </div>
-
-        <!-- Year Quick Jump + Result Counter -->
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-1 overflow-x-auto">
-            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Year:
-            </span>
-            {
-              years.map((year) => (
-                <a
-                  href={`#year-${year}`}
-                  data-year-jump={year}
-                  class="rounded-md border border-slate-200/80 bg-sage-50/70 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 transition hover:border-agri-600 hover:bg-agri-50 hover:text-agri-800"
-                >
-                  {year}
-                </a>
+              scopeOptions.map((opt, idx) => (
+                <>
+                  {idx > 0 && (
+                    <span class="text-ink-300" aria-hidden="true">/</span>
+                  )}
+                  <button
+                    type="button"
+                    data-scope-btn={opt.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'pub-scope-btn transition-colors cursor-pointer',
+                      idx === 0
+                        ? 'font-medium text-ink-950 underline underline-offset-4'
+                        : 'text-ink-500 hover:text-ink-900',
+                    ]}
+                  >
+                    {opt.label}
+                  </button>
+                </>
               ))
             }
           </div>
 
-          <div class="flex items-center gap-2 text-xs text-slate-500">
-            <span>
-              Showing <strong id="pub-visible-count" class="font-mono font-bold text-slate-900">{totalCount}</strong> of{' '}
-              <span class="font-mono">{totalCount}</span>
-            </span>
+          <div class="relative w-full sm:w-52">
+            <input
+              id="pub-search"
+              type="search"
+              placeholder="Filter by title, author, venue..."
+              autocomplete="off"
+              class="w-full border-b border-ink-300 bg-transparent py-1 pr-6 text-sm text-ink-950 placeholder:text-ink-400 focus:border-ink-950 focus:outline-none"
+            />
             <button
-              id="pub-reset-btn"
+              id="pub-search-clear"
               type="button"
-              class="hidden rounded-md bg-agri-50 px-2 py-0.5 text-xs font-semibold text-agri-700 hover:bg-agri-100"
+              aria-label="Clear search"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 p-1 font-mono text-xs text-ink-400 hover:text-ink-950 cursor-pointer"
             >
-              Reset
+              &times;
             </button>
           </div>
         </div>
@@ -457,436 +291,248 @@ function buildBibtex(pub: Publication): string {
     </div>
   </div>
 
-  <!-- Main Year-Grouped & Sub-Grouped Publications Content -->
-  <section class="bg-sage-50/40 py-10 sm:py-14">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <!-- Legend Note -->
-      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/70 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-card">
-        <div class="flex flex-wrap items-center gap-4">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="font-semibold text-agri-800 underline decoration-agri-500/70 decoration-2 underline-offset-4">
-              Highlighted Name
-            </span>
-            <span>= AgTech Research Lab member</span>
-          </span>
-          <span class="inline-flex items-center gap-1">
-            <span class="font-bold text-agri-700">*</span>
-            <span>= Corresponding author</span>
-          </span>
-        </div>
-        <span class="text-slate-400">
-          Each year separates <strong>Published Papers</strong> from <strong>Oral &amp; Poster Presentations</strong>
-        </span>
-      </div>
-
+  <!-- Main Year-Grouped & Dual Sub-Grouped Bibliography -->
+  <section class="bg-white py-12 lg:py-16">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <!-- Empty Filter State -->
       <div
         id="pub-empty-state"
-        class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+        class="hidden border-y border-ink-200 py-14 text-center"
       >
-        <h3 class="text-base font-bold text-slate-900">No matching entries found</h3>
-        <p class="mt-1 text-sm text-slate-500">
-          Try adjusting your format tab, scope filter, research domain, or search keywords.
+        <p class="text-sm font-medium text-ink-900">
+          No entries match the current filter criteria.
+        </p>
+        <p class="mt-1 text-xs text-ink-500">
+          Try selecting another format tab, switching scope, or clearing the search query.
         </p>
         <button
           id="pub-empty-reset"
           type="button"
-          class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-agri-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-agri-800"
+          class="mt-4 inline-flex items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
         >
-          Clear all filters
+          Reset filters
         </button>
       </div>
 
-      <!-- Year Groups -->
-      <div id="pub-year-groups" class="space-y-14">
+      <!-- Year Sections -->
+      <div id="pub-year-groups" class="space-y-16">
         {
-          publicationsByYear.map(({ year, total, papers, presentations }) => (
+          publicationsByYear.map(({ year, total, subgroups }) => (
             <section
               id={`year-${year}`}
               data-year-section={year}
-              class="scroll-mt-52 border-t border-slate-200/80 pt-8 first:border-t-0 first:pt-0"
+              class="scroll-mt-24 border-t border-ink-200 pt-10 first:border-t-0 first:pt-0"
             >
-              <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
-                <!-- Left Sticky Year Header -->
-                <div class="lg:sticky lg:top-52 lg:w-44 lg:shrink-0">
-                  <div class="flex items-baseline justify-between lg:block">
-                    <div class="flex items-center gap-2.5">
-                      <span class="h-6 w-1.5 rounded-full bg-agri-600" aria-hidden="true" />
-                      <h2 class="font-mono text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-                        {year}
-                      </h2>
-                    </div>
-                    <p class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200/90 lg:ml-4">
-                      <span data-year-count class="font-mono font-bold text-agri-700">
-                        {total}
-                      </span>
-                      <span data-year-label>{total === 1 ? 'entry' : 'entries'}</span>
-                    </p>
-                  </div>
+              <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
+                <!-- Left Sticky Year Column -->
+                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
+                  <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
+                    {year}
+                  </h2>
+                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-400">
+                    <span data-year-count>{total}</span>{' '}
+                    <span data-year-label>{total === 1 ? 'output' : 'outputs'}</span>
+                  </p>
                 </div>
 
-                <!-- Right Dual Sub-Groups: (1) Published Papers & Full Proceedings, (2) Oral & Poster Presentations -->
-                <div class="flex-1 space-y-8">
-                  {papers.length > 0 && (
-                    <div data-pub-subgroup="papers" class="space-y-3.5">
-                      <div class="flex items-center gap-2.5">
-                        <span class="inline-flex items-center gap-1.5 rounded-lg bg-agri-900 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
-                          <span>Published Papers &amp; Full Proceedings</span>
-                          <span data-subgroup-count class="rounded bg-white/20 px-1.5 py-0.2 text-[11px]">
-                            {papers.length}
-                          </span>
-                        </span>
-                        <div class="h-px flex-1 bg-agri-200/70" aria-hidden="true" />
-                      </div>
-
-                      <div class="space-y-3.5">
-                        {papers.map((pub) => {
-                          const fmtBadge = getFormatBadge(pub);
-                          const scopeBadge = getScopeBadge(pub);
-                          const linkedProject = pub.projectId ? projectMap.get(pub.projectId) : undefined;
-                          const bibtexString = buildBibtex(pub);
-                          const searchableText = [
-                            pub.title,
-                            ...pub.authors,
-                            pub.venue,
-                            pub.venueDetail || '',
-                            pub.indexing || '',
-                            pub.award || '',
-                            ...pub.domains,
-                            String(pub.year),
-                          ]
-                            .join(' ')
-                            .toLowerCase();
-
-                          return (
-                            <article
-                              id={pub.id}
-                              data-pub-card
-                              data-format={getFormat(pub)}
-                              data-scope={getScope(pub)}
-                              data-domains={JSON.stringify(pub.domains)}
-                              data-search={searchableText}
-                              class="group rounded-2xl border border-slate-200/90 border-l-4 border-l-agri-600 bg-white p-5 sm:p-6 shadow-card transition-all duration-200 hover:border-agri-500/50 hover:shadow-card-hover"
-                            >
-                              <div class="flex flex-wrap items-center gap-2">
-                                <span
-                                  class:list={[
-                                    'inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-bold',
-                                    fmtBadge.classes,
-                                  ]}
-                                >
-                                  {fmtBadge.label}
-                                </span>
-
-                                <span
-                                  class:list={[
-                                    'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold',
-                                    scopeBadge.classes,
-                                  ]}
-                                >
-                                  {scopeBadge.label}
-                                </span>
-
-                                {pub.indexing && (
-                                  <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/80">
-                                    {pub.indexing}
-                                  </span>
-                                )}
-
-                                {pub.award && (
-                                  <span class="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-300/80">
-                                    <span aria-hidden="true">★</span>
-                                    <span>{pub.award}</span>
-                                  </span>
-                                )}
-                              </div>
-
-                              <h3 class="mt-3 text-base sm:text-lg font-bold leading-snug text-slate-900 group-hover:text-agri-900 transition-colors">
-                                {pub.doi ? (
-                                  <a
-                                    href={getDoiHref(pub.doi)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="hover:underline decoration-agri-500/50 underline-offset-4"
-                                  >
-                                    {pub.title}
-                                  </a>
-                                ) : pub.url ? (
-                                  <a
-                                    href={pub.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="hover:underline decoration-agri-500/50 underline-offset-4"
-                                  >
-                                    {pub.title}
-                                  </a>
-                                ) : (
-                                  pub.title
-                                )}
-                              </h3>
-
-                              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
-                                {pub.authors.map((rawAuthor, index) => {
-                                  const displayAuthor = cleanAuthorDisplay(rawAuthor);
-                                  const isLab = isMatchedAuthor(rawAuthor, pub.labAuthors);
-                                  const isCorr =
-                                    rawAuthor.trim().endsWith('*') ||
-                                    isMatchedAuthor(rawAuthor, pub.correspondingAuthors);
-
-                                  return (
-                                    <>
-                                      <span
-                                        class:list={[
-                                          isLab
-                                            ? 'font-semibold text-slate-900 underline decoration-agri-500 decoration-2 underline-offset-4'
-                                            : 'text-slate-600',
-                                        ]}
-                                      >
-                                        {displayAuthor}
-                                      </span>
-                                      {isCorr && (
-                                        <sup class="ml-0.5 font-bold text-agri-700" title="Corresponding Author">
-                                          *
-                                        </sup>
-                                      )}
-                                      {index < pub.authors.length - 1 && (
-                                        <span class="text-slate-400">, </span>
-                                      )}
-                                    </>
-                                  );
-                                })}
-                              </p>
-
-                              <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                                <div class="text-sm text-slate-700">
-                                  <span class="italic font-semibold text-slate-800">{pub.venue}</span>
-                                  {pub.venueDetail && (
-                                    <span class="text-slate-500"> &middot; {pub.venueDetail}</span>
-                                  )}
-                                </div>
-
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                  {pub.domains.map((domain) => (
-                                    <span
-                                      class:list={[
-                                        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
-                                        getDomainClasses(domain),
-                                      ]}
-                                    >
-                                      {domain}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
-                                {pub.doi && (
-                                  <a
-                                    href={getDoiHref(pub.doi)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-agri-200 bg-agri-50/70 px-3 py-1.5 text-xs font-semibold text-agri-800 transition hover:border-agri-600 hover:bg-agri-600 hover:text-white"
-                                  >
-                                    <span>DOI</span>
-                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-                                    </svg>
-                                  </a>
-                                )}
-
-                                {pub.url && (
-                                  <a
-                                    href={pub.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-robo-200 bg-robo-50/70 px-3 py-1.5 text-xs font-semibold text-robo-700 transition hover:border-robo-600 hover:bg-robo-600 hover:text-white"
-                                  >
-                                    <span>{pub.urlLabel || 'Paper / Link'}</span>
-                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
-                                    </svg>
-                                  </a>
-                                )}
-
-                                <button
-                                  type="button"
-                                  data-copy-bibtex={bibtexString}
-                                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
-                                >
-                                  <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
-                                  </svg>
-                                  <span data-bibtex-label>Copy BibTeX</span>
-                                </button>
-
-                                {pub.projectId && (
-                                  <a
-                                    href={`/research/#${pub.projectId}`}
-                                    class="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-agri-200/80 bg-sage-50 px-3 py-1.5 text-xs font-semibold text-agri-800 transition hover:border-agri-500 hover:bg-agri-50"
-                                  >
-                                    <span>
-                                      Project: {linkedProject ? linkedProject.shortTitle : pub.projectId} &rarr;
-                                    </span>
-                                  </a>
-                                )}
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {presentations.length > 0 && (
-                    <div data-pub-subgroup="presentations" class="space-y-3.5">
-                      <div class="flex items-center gap-2.5">
-                        <span class="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider text-white">
-                          <span>Conference Presentations (Oral &amp; Poster)</span>
-                          <span data-subgroup-count class="rounded bg-white/20 px-1.5 py-0.2 text-[11px]">
-                            {presentations.length}
-                          </span>
-                        </span>
-                        <div class="h-px flex-1 bg-slate-200" aria-hidden="true" />
-                      </div>
-
-                      <div class="space-y-3.5">
-                        {presentations.map((pub) => {
-                          const fmt = getFormat(pub);
-                          const fmtBadge = getFormatBadge(pub);
-                          const scopeBadge = getScopeBadge(pub);
-                          const linkedProject = pub.projectId ? projectMap.get(pub.projectId) : undefined;
-                          const bibtexString = buildBibtex(pub);
-                          const searchableText = [
-                            pub.title,
-                            ...pub.authors,
-                            pub.venue,
-                            pub.venueDetail || '',
-                            fmt,
-                            ...pub.domains,
-                            String(pub.year),
-                          ]
-                            .join(' ')
-                            .toLowerCase();
-
-                          return (
-                            <article
-                              id={pub.id}
-                              data-pub-card
-                              data-format={fmt}
-                              data-scope={getScope(pub)}
-                              data-domains={JSON.stringify(pub.domains)}
-                              data-search={searchableText}
+                <!-- Right Dual Sub-Groups -->
+                <div class="flex-1 space-y-10">
+                  {subgroups.map(
+                    (subgroup) =>
+                      subgroup.items.length > 0 && (
+                        <div data-pub-subgroup={subgroup.id}>
+                          <div
+                            class:list={[
+                              'flex items-baseline justify-between',
+                              subgroup.headerBorderClass,
+                            ]}
+                          >
+                            <h3
                               class:list={[
-                                'group rounded-2xl border border-slate-200/85 border-l-4 bg-white p-5 shadow-card transition-all duration-200 hover:shadow-card-hover',
-                                fmt === 'oral' ? 'border-l-indigo-500' : 'border-l-teal-500',
+                                'font-mono text-[11px] font-semibold uppercase tracking-[0.12em]',
+                                subgroup.headingColorClass,
                               ]}
                             >
-                              <div class="flex flex-wrap items-center gap-2">
-                                <span
-                                  class:list={[
-                                    'inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 text-xs font-bold',
-                                    fmtBadge.classes,
-                                  ]}
+                              {subgroup.heading}
+                            </h3>
+                            <span
+                              data-subgroup-count
+                              class="font-mono text-[11px] tabular-nums text-ink-400"
+                            >
+                              {subgroup.items.length}
+                            </span>
+                          </div>
+
+                          <div>
+                            {subgroup.items.map((pub) => {
+                              const fmt = getFormat(pub);
+                              const scope = getScope(pub);
+                              const micro = getFormatMicroLabel(fmt);
+                              const subLabel =
+                                pub.indexing ||
+                                (scope === 'international' ? 'Intl.' : 'Domestic');
+                              const primaryHref = pub.doi
+                                ? getDoiHref(pub.doi)
+                                : pub.url;
+                              const linkedProject = pub.projectId
+                                ? projectMap.get(pub.projectId)
+                                : undefined;
+                              const bibtexString = buildBibtex(pub);
+                              const searchableText = [
+                                pub.title,
+                                ...pub.authors,
+                                pub.venue,
+                                pub.venueDetail || '',
+                                pub.indexing || '',
+                                pub.award || '',
+                                ...pub.domains,
+                                fmt,
+                                String(pub.year),
+                              ]
+                                .join(' ')
+                                .toLowerCase();
+
+                              return (
+                                <article
+                                  id={pub.id}
+                                  data-pub-card
+                                  data-format={fmt}
+                                  data-scope={scope}
+                                  data-search={searchableText}
+                                  class="py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
                                 >
-                                  <span>{fmt === 'oral' ? 'ORAL' : 'POSTER'}</span>
-                                  <span>&middot;</span>
-                                  <span>{fmt === 'oral' ? 'Oral Presentation' : 'Poster Presentation'}</span>
-                                </span>
-
-                                <span
-                                  class:list={[
-                                    'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold',
-                                    scopeBadge.classes,
-                                  ]}
-                                >
-                                  {scopeBadge.label}
-                                </span>
-                              </div>
-
-                              <h3 class="mt-2.5 text-base font-bold leading-snug text-slate-900">
-                                {pub.title}
-                              </h3>
-
-                              <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                                {pub.authors.map((rawAuthor, index) => {
-                                  const displayAuthor = cleanAuthorDisplay(rawAuthor);
-                                  const isLab = isMatchedAuthor(rawAuthor, pub.labAuthors);
-                                  const isCorr =
-                                    rawAuthor.trim().endsWith('*') ||
-                                    isMatchedAuthor(rawAuthor, pub.correspondingAuthors);
-
-                                  return (
-                                    <>
-                                      <span
-                                        class:list={[
-                                          isLab
-                                            ? 'font-semibold text-slate-900 underline decoration-agri-500 decoration-2 underline-offset-4'
-                                            : 'text-slate-600',
-                                        ]}
-                                      >
-                                        {displayAuthor}
-                                      </span>
-                                      {isCorr && (
-                                        <sup class="ml-0.5 font-bold text-agri-700" title="Corresponding Author">
-                                          *
-                                        </sup>
-                                      )}
-                                      {index < pub.authors.length - 1 && (
-                                        <span class="text-slate-400">, </span>
-                                      )}
-                                    </>
-                                  );
-                                })}
-                              </p>
-
-                              <div class="mt-2.5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-                                <div class="text-xs sm:text-sm text-slate-700">
-                                  <span class="italic font-semibold text-slate-800">{pub.venue}</span>
-                                  {pub.venueDetail && (
-                                    <span class="text-slate-500"> &middot; {pub.venueDetail}</span>
-                                  )}
-                                </div>
-
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                  {pub.domains.map((domain) => (
+                                  <!-- Left 96px Micro-Label Column (0% background fill) -->
+                                  <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
                                     <span
                                       class:list={[
-                                        'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
-                                        getDomainClasses(domain),
+                                        'block font-mono text-[11px] font-semibold uppercase tracking-wider',
+                                        micro.colorClass,
                                       ]}
                                     >
-                                      {domain}
+                                      {micro.text}
                                     </span>
-                                  ))}
-                                </div>
-                              </div>
-
-                              <div class="mt-3.5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
-                                <button
-                                  type="button"
-                                  data-copy-bibtex={bibtexString}
-                                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
-                                >
-                                  <span data-bibtex-label>Copy BibTeX</span>
-                                </button>
-
-                                {pub.projectId && (
-                                  <a
-                                    href={`/research/#${pub.projectId}`}
-                                    class="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-agri-500 hover:bg-agri-50 hover:text-agri-800"
-                                  >
-                                    <span>
-                                      Project: {linkedProject ? linkedProject.shortTitle : pub.projectId} &rarr;
+                                    <span class="block font-mono text-[10px] text-ink-400 sm:mt-0.5">
+                                      {subLabel}
                                     </span>
-                                  </a>
-                                )}
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    </div>
+                                  </div>
+
+                                  <!-- Right Bibliographic Entry Column -->
+                                  <div class="min-w-0">
+                                    <h4 class="text-[15.5px] font-medium leading-snug text-ink-950">
+                                      {primaryHref ? (
+                                        <a
+                                          href={primaryHref}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                        >
+                                          {pub.title}
+                                        </a>
+                                      ) : (
+                                        pub.title
+                                      )}
+                                    </h4>
+
+                                    <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                                      {pub.authors.map((rawAuthor, index) => {
+                                        const displayAuthor =
+                                          cleanAuthorDisplay(rawAuthor);
+                                        const isLab = isMatchedAuthor(
+                                          rawAuthor,
+                                          pub.labAuthors
+                                        );
+                                        const isCorr =
+                                          rawAuthor.trim().endsWith('*') ||
+                                          isMatchedAuthor(
+                                            rawAuthor,
+                                            pub.correspondingAuthors
+                                          );
+
+                                        return (
+                                          <>
+                                            <span
+                                              class={
+                                                isLab
+                                                  ? 'font-medium text-ink-950'
+                                                  : 'text-ink-600'
+                                              }
+                                            >
+                                              {displayAuthor}
+                                              {isCorr ? '*' : ''}
+                                            </span>
+                                            {index < pub.authors.length - 1 && (
+                                              <span class="text-ink-400">, </span>
+                                            )}
+                                          </>
+                                        );
+                                      })}
+                                    </p>
+
+                                    <p class="mt-0.5 text-sm leading-relaxed text-ink-500">
+                                      <em class="italic text-ink-700">
+                                        {pub.venue}
+                                      </em>
+                                      {pub.venueDetail && (
+                                        <span>, {pub.venueDetail}</span>
+                                      )}
+                                      {pub.award && (
+                                        <>
+                                          <span> &middot; </span>
+                                          <span class="font-medium text-brand-700">
+                                            {pub.award}
+                                          </span>
+                                        </>
+                                      )}
+                                    </p>
+
+                                    <!-- Inline Actions -->
+                                    <div class="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-500">
+                                      {pub.doi && (
+                                        <a
+                                          href={getDoiHref(pub.doi)}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                        >
+                                          DOI &#8599;
+                                        </a>
+                                      )}
+
+                                      {pub.url && (
+                                        <a
+                                          href={pub.url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                        >
+                                          Link &#8599;
+                                        </a>
+                                      )}
+
+                                      <button
+                                        type="button"
+                                        data-copy-bibtex={bibtexString}
+                                        class="transition-colors hover:text-brand-700 hover:underline underline-offset-4 cursor-pointer"
+                                      >
+                                        <span data-bibtex-label>BibTeX</span>
+                                      </button>
+
+                                      {linkedProject && (
+                                        <a
+                                          href={`/research/#${pub.projectId}`}
+                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                        >
+                                          Grant: {linkedProject.shortTitle} &rarr;
+                                        </a>
+                                      )}
+                                    </div>
+                                  </div>
+                                </article>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )
                   )}
                 </div>
               </div>
@@ -897,32 +543,36 @@ function buildBibtex(pub: Publication): string {
     </div>
   </section>
 
-  <!-- Floating Copy Toast Notification -->
+  <!-- Minimal Toast Notification -->
   <div
     id="bibtex-toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-6 right-6 z-50 flex translate-y-4 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-sm border border-ink-800 bg-ink-950 px-3.5 py-2 font-mono text-xs text-white opacity-0 transition-all duration-150"
   >
-    <svg class="h-4 w-4 text-agri-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-    </svg>
-    <span>Copied BibTeX citation to clipboard!</span>
+    BibTeX citation copied to clipboard
   </div>
 
   <script>
     function initPublicationsPage() {
-      const formatButtons = document.querySelectorAll<HTMLButtonElement>('[data-format-btn]');
-      const scopeButtons = document.querySelectorAll<HTMLButtonElement>('[data-scope-btn]');
-      const domainButtons = document.querySelectorAll<HTMLButtonElement>('[data-domain-btn]');
-      const searchInput = document.querySelector<HTMLInputElement>('#pub-search');
-      const clearSearchBtn = document.querySelector<HTMLButtonElement>('#pub-search-clear');
-      const resetBtn = document.querySelector<HTMLButtonElement>('#pub-reset-btn');
-      const emptyResetBtn = document.querySelector<HTMLButtonElement>('#pub-empty-reset');
-      const visibleCountEl = document.querySelector<HTMLElement>('#pub-visible-count');
-      const emptyStateEl = document.querySelector<HTMLElement>('#pub-empty-state');
-      const yearSections = document.querySelectorAll<HTMLElement>('[data-year-section]');
-      const yearJumpLinks = document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]');
+      const root = document.getElementById('pub-controls');
+      if (!root || root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const formatButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-format-btn]');
+      const scopeButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-scope-btn]');
+      const searchInput =
+        document.querySelector<HTMLInputElement>('#pub-search');
+      const clearSearchBtn =
+        document.querySelector<HTMLButtonElement>('#pub-search-clear');
+      const emptyResetBtn =
+        document.querySelector<HTMLButtonElement>('#pub-empty-reset');
+      const emptyStateEl =
+        document.querySelector<HTMLElement>('#pub-empty-state');
+      const yearSections =
+        document.querySelectorAll<HTMLElement>('[data-year-section]');
       const cards = document.querySelectorAll<HTMLElement>('[data-pub-card]');
       const toast = document.querySelector<HTMLElement>('#bibtex-toast');
 
@@ -930,37 +580,24 @@ function buildBibtex(pub: Publication): string {
 
       let activeFormat = 'all';
       let activeScope = 'all';
-      let activeDomain = 'all';
       let searchQuery = '';
       let toastTimer: number | undefined;
 
-      function updateButtonStyles() {
+      function updateControlStyles() {
         formatButtons.forEach((btn) => {
           const isSelected = btn.dataset.formatBtn === activeFormat;
           btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-          const badge = btn.querySelector('.pub-format-count');
           btn.className = isSelected
-            ? 'pub-format-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-slate-900 text-white shadow-sm'
-            : 'pub-format-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900';
-          if (badge) {
-            badge.className = isSelected
-              ? 'pub-format-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white/20 text-white'
-              : 'pub-format-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white text-slate-500';
-          }
+            ? 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
+            : 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
 
         scopeButtons.forEach((btn) => {
           const isSelected = btn.dataset.scopeBtn === activeScope;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-scope-btn rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-900 shadow-sm transition'
-            : 'pub-scope-btn rounded-full px-2.5 py-0.5 text-xs font-medium text-slate-600 transition hover:text-slate-900';
-        });
-
-        domainButtons.forEach((btn) => {
-          const isSelected = btn.dataset.domainBtn === activeDomain;
-          btn.className = isSelected
-            ? 'pub-domain-pill shrink-0 rounded-full border border-agri-600 bg-agri-600 px-3 py-1 text-xs font-medium text-white transition-all'
-            : 'pub-domain-pill shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-all hover:border-agri-500/50 hover:text-agri-800';
+            ? 'pub-scope-btn font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer'
+            : 'pub-scope-btn text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
       }
 
@@ -969,25 +606,28 @@ function buildBibtex(pub: Publication): string {
         let totalVisible = 0;
 
         yearSections.forEach((section) => {
-          const year = section.dataset.yearSection;
           let yearVisible = 0;
 
-          const subGroups = section.querySelectorAll<HTMLElement>('[data-pub-subgroup]');
+          const subGroups =
+            section.querySelectorAll<HTMLElement>('[data-pub-subgroup]');
           subGroups.forEach((sub) => {
             let subVisible = 0;
-            const subCards = sub.querySelectorAll<HTMLElement>('[data-pub-card]');
+            const subCards =
+              sub.querySelectorAll<HTMLElement>('[data-pub-card]');
+
             subCards.forEach((card) => {
               const cardFormat = card.dataset.format || '';
               const cardScope = card.dataset.scope || '';
-              const cardDomains: string[] = JSON.parse(card.dataset.domains || '[]');
               const cardSearch = card.dataset.search || '';
 
-              const matchFormat = activeFormat === 'all' || cardFormat === activeFormat;
-              const matchScope = activeScope === 'all' || cardScope === activeScope;
-              const matchDomain = activeDomain === 'all' || cardDomains.includes(activeDomain);
-              const matchSearch = !normalizedQuery || cardSearch.includes(normalizedQuery);
+              const matchFormat =
+                activeFormat === 'all' || cardFormat === activeFormat;
+              const matchScope =
+                activeScope === 'all' || cardScope === activeScope;
+              const matchSearch =
+                !normalizedQuery || cardSearch.includes(normalizedQuery);
 
-              const isVisible = matchFormat && matchScope && matchDomain && matchSearch;
+              const isVisible = matchFormat && matchScope && matchSearch;
               card.classList.toggle('hidden', !isVisible);
 
               if (isVisible) {
@@ -1003,28 +643,15 @@ function buildBibtex(pub: Publication): string {
           });
 
           section.classList.toggle('hidden', yearVisible === 0);
-          const countEl = section.querySelector<HTMLElement>('[data-year-count]');
-          const labelEl = section.querySelector<HTMLElement>('[data-year-label]');
+          const countEl =
+            section.querySelector<HTMLElement>('[data-year-count]');
+          const labelEl =
+            section.querySelector<HTMLElement>('[data-year-label]');
           if (countEl) countEl.textContent = String(yearVisible);
-          if (labelEl) labelEl.textContent = yearVisible === 1 ? 'entry' : 'entries';
-
-          yearJumpLinks.forEach((link) => {
-            if (link.dataset.yearJump === year) {
-              link.classList.toggle('opacity-40', yearVisible === 0);
-              link.classList.toggle('pointer-events-none', yearVisible === 0);
-            }
-          });
+          if (labelEl)
+            labelEl.textContent = yearVisible === 1 ? 'output' : 'outputs';
         });
 
-        if (visibleCountEl) visibleCountEl.textContent = String(totalVisible);
-
-        const isFiltered =
-          activeFormat !== 'all' ||
-          activeScope !== 'all' ||
-          activeDomain !== 'all' ||
-          normalizedQuery.length > 0;
-
-        resetBtn?.classList.toggle('hidden', !isFiltered);
         clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
         emptyStateEl?.classList.toggle('hidden', totalVisible > 0);
       }
@@ -1032,7 +659,7 @@ function buildBibtex(pub: Publication): string {
       formatButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFormat = btn.dataset.formatBtn || 'all';
-          updateButtonStyles();
+          updateControlStyles();
           applyFilters();
         });
       });
@@ -1040,15 +667,7 @@ function buildBibtex(pub: Publication): string {
       scopeButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeScope = btn.dataset.scopeBtn || 'all';
-          updateButtonStyles();
-          applyFilters();
-        });
-      });
-
-      domainButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeDomain = btn.dataset.domainBtn || 'all';
-          updateButtonStyles();
+          updateControlStyles();
           applyFilters();
         });
       });
@@ -1066,25 +685,23 @@ function buildBibtex(pub: Publication): string {
         applyFilters();
       });
 
-      function resetAllFilters() {
+      emptyResetBtn?.addEventListener('click', () => {
         activeFormat = 'all';
         activeScope = 'all';
-        activeDomain = 'all';
         searchQuery = '';
         if (searchInput) searchInput.value = '';
-        updateButtonStyles();
+        updateControlStyles();
         applyFilters();
-      }
+      });
 
-      resetBtn?.addEventListener('click', resetAllFilters);
-      emptyResetBtn?.addEventListener('click', resetAllFilters);
-
-      const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]');
+      const copyButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]');
       copyButtons.forEach((btn) => {
         btn.addEventListener('click', async () => {
           const bibtex = btn.dataset.copyBibtex || '';
           if (!bibtex) return;
-          const labelSpan = btn.querySelector<HTMLElement>('[data-bibtex-label]');
+          const labelSpan =
+            btn.querySelector<HTMLElement>('[data-bibtex-label]');
 
           try {
             await navigator.clipboard.writeText(bibtex);
@@ -1101,27 +718,28 @@ function buildBibtex(pub: Publication): string {
 
           if (labelSpan) {
             const original = labelSpan.textContent;
-            labelSpan.textContent = 'Copied!';
-            btn.classList.add('border-agri-500', 'bg-agri-50', 'text-agri-800');
+            labelSpan.textContent = 'Copied';
+            btn.classList.add('text-brand-700');
             window.setTimeout(() => {
-              labelSpan.textContent = original || 'Copy BibTeX';
-              btn.classList.remove('border-agri-500', 'bg-agri-50', 'text-agri-800');
-            }, 1800);
+              labelSpan.textContent = original || 'BibTeX';
+              btn.classList.remove('text-brand-700');
+            }, 1600);
           }
 
           if (toast) {
-            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.remove('opacity-0', 'translate-y-2');
             toast.classList.add('opacity-100', 'translate-y-0');
             if (toastTimer) window.clearTimeout(toastTimer);
             toastTimer = window.setTimeout(() => {
-              toast.classList.add('opacity-0', 'translate-y-4');
+              toast.classList.add('opacity-0', 'translate-y-2');
               toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 2200);
+            }, 2000);
           }
         });
       });
     }
 
     initPublicationsPage();
+    document.addEventListener('astro:after-swap', initPublicationsPage);
   </script>
 </BaseLayout>

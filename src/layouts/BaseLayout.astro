@@ -16,7 +16,7 @@ const resolvedPath = currentPath ?? Astro.url.pathname;
 
 const defaultDescription =
   siteConfig?.heroDescription ||
-  'AgTech Research Lab at Sejong University develops autonomous agricultural robotics, multimodal crop computer vision, and physics-informed greenhouse digital twins.';
+  'AgTech Research Lab at Sejong University conducts research on autonomous agricultural robotics, crop computer vision, and greenhouse energy simulation.';
 
 const metaDescription = description || defaultDescription;
 
@@ -29,8 +29,8 @@ const canonicalUrl = Astro.site
   : Astro.url.toString();
 
 const ogImageUrl = Astro.site
-  ? new URL('/images/gallery/chamoe-robot-lab.jpg', Astro.site).toString()
-  : '/images/gallery/chamoe-robot-lab.jpg';
+  ? new URL('/images/gallery/chamdog-vertical-greenhouse.jpg', Astro.site).toString()
+  : '/images/gallery/chamdog-vertical-greenhouse.jpg';
 ---
 
 <!doctype html>
@@ -38,7 +38,9 @@ const ogImageUrl = Astro.site
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
 
     <title>{formattedTitle}</title>
@@ -58,15 +60,15 @@ const ogImageUrl = Astro.site
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-slate-800 antialiased">
+  <body class="min-h-screen flex flex-col bg-white text-ink-800 antialiased font-sans">
     <Navbar currentPath={resolvedPath} />
     <main class="flex-1">
       <slot />

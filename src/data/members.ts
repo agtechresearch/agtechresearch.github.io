@@ -69,7 +69,7 @@ export const piProfile: PIProfile = {
   links: {
     googleScholar: 'https://scholar.google.com/citations?user=k74yTt8AAAAJ&hl=en',
     orcid: 'https://orcid.org/0000-0003-4771-9365',
-    github: 'https://github.com/agtechlab',
+    github: 'https://github.com/agtechresearch',
   },
 };
 
