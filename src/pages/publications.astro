@@ -84,11 +84,11 @@ const projectMap = new Map(projects.map((project) => [project.id, project]));
 
 const formatTabs: { id: string; label: string; count: number }[] = [
   { id: 'all', label: 'All', count: totalCount },
-  { id: 'journal', label: 'Journal Papers', count: journalCount },
-  { id: 'workshop', label: 'Workshop Papers', count: workshopCount },
-  { id: 'proceedings', label: 'Full Proceedings', count: proceedingsCount },
-  { id: 'oral', label: 'Oral Presentations', count: oralCount },
-  { id: 'poster', label: 'Poster Presentations', count: posterCount },
+  { id: 'journal', label: 'Journals', count: journalCount },
+  { id: 'workshop', label: 'Workshops', count: workshopCount },
+  { id: 'proceedings', label: 'Proceedings', count: proceedingsCount },
+  { id: 'oral', label: 'Oral', count: oralCount },
+  { id: 'poster', label: 'Poster', count: posterCount },
   { id: 'preprint', label: 'Preprints', count: preprintCount },
 ];
 
@@ -210,7 +210,7 @@ function buildBibtex(pub: Publication): string {
       <p class="font-mono text-xs tabular-nums text-ink-600">
         {totalCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} full proceedings &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations
       </p>
-      <p class="font-mono text-[11px] text-ink-400">
+      <p class="font-mono text-[11px] text-ink-500">
         * Corresponding author
       </p>
     </div>
@@ -223,15 +223,14 @@ function buildBibtex(pub: Publication): string {
         <!-- Left: Underline Format Tabs -->
         <div
           class="flex items-center gap-5 overflow-x-auto"
-          role="tablist"
+          role="group"
           aria-label="Filter by publication or presentation format"
         >
           {
             formatTabs.map((tab, idx) => (
               <button
                 type="button"
-                role="tab"
-                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
                 data-format-btn={tab.id}
                 class:list={[
                   'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
@@ -241,7 +240,7 @@ function buildBibtex(pub: Publication): string {
                 ]}
               >
                 <span>{tab.label}</span>
-                <span class="font-mono text-xs tabular-nums text-ink-400">
+                <span class="font-mono text-xs tabular-nums text-ink-500">
                   {tab.count}
                 </span>
               </button>
@@ -281,18 +280,21 @@ function buildBibtex(pub: Publication): string {
           </div>
 
           <div class="relative w-full sm:w-52">
+            <label for="pub-search" class="sr-only">
+              Filter publications by title, author, or venue
+            </label>
             <input
               id="pub-search"
               type="search"
               placeholder="Filter by title, author, venue..."
               autocomplete="off"
-              class="w-full border-b border-ink-300 bg-transparent py-1 pr-6 text-sm text-ink-950 placeholder:text-ink-400 focus:border-ink-950"
+              class="w-full border-b border-ink-300 bg-transparent py-1 pr-6 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
             />
             <button
               id="pub-search-clear"
               type="button"
               aria-label="Clear search"
-              class="hidden absolute right-0 top-1/2 -translate-y-1/2 p-1 font-mono text-xs text-ink-400 hover:text-ink-950 cursor-pointer"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 p-1 font-mono text-xs text-ink-500 hover:text-ink-950 cursor-pointer"
             >
               &times;
             </button>
@@ -340,7 +342,7 @@ function buildBibtex(pub: Publication): string {
                   <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
                     {year}
                   </h2>
-                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-400">
+                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
                     <span data-year-count>{total}</span>{' '}
                     <span data-year-label>{total === 1 ? 'output' : 'outputs'}</span>
                   </p>
@@ -368,7 +370,7 @@ function buildBibtex(pub: Publication): string {
                             </h3>
                             <span
                               data-subgroup-count
-                              class="font-mono text-[11px] tabular-nums text-ink-400"
+                              class="font-mono text-[11px] tabular-nums text-ink-500"
                             >
                               {subgroup.items.length}
                             </span>
@@ -422,7 +424,7 @@ function buildBibtex(pub: Publication): string {
                                     >
                                       {micro.text}
                                     </span>
-                                    <span class="block font-mono text-[10px] leading-tight text-ink-400 sm:mt-0.5">
+                                    <span class="block font-mono text-[10px] leading-tight text-ink-500 sm:mt-0.5">
                                       {subLabel}
                                     </span>
                                   </div>
@@ -472,7 +474,7 @@ function buildBibtex(pub: Publication): string {
                                               {isCorr ? '*' : ''}
                                             </span>
                                             {index < pub.authors.length - 1 && (
-                                              <span class="text-ink-400">, </span>
+                                              <span class="text-ink-500">, </span>
                                             )}
                                           </>
                                         );
@@ -597,7 +599,7 @@ function buildBibtex(pub: Publication): string {
       function updateControlStyles() {
         formatButtons.forEach((btn) => {
           const isSelected = btn.dataset.formatBtn === activeFormat;
-          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
             ? 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
             : 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';

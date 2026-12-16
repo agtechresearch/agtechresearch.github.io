@@ -5,7 +5,7 @@ export const projects: Project[] = [
   {
     id: 'sprout-ai-duh-anchor',
     title:
-      'Development of Precision Cultivation, Growth Monitoring, and Generative Garden Design AI Platform for Native Horticultural Plants (SPROUT-AI)',
+      'Development of a Precision Cultivation, Growth Monitoring, and Generative Garden Design AI Platform for Native Horticultural Plants (SPROUT-AI)',
     shortTitle: 'SPROUT-AI Garden Platform (2026-ANCHOR-14-013)',
     status: 'ongoing',
     domain: 'Computer Vision',

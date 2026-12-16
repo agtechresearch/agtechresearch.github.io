@@ -203,7 +203,7 @@ export const members: Member[] = [
       'Agricultural Robotics',
       'BEV & 3D Scene Perception',
       'Data Engine',
-      'On-device Deployment',
+      'On-Device Deployment',
     ],
     links: {
       github: 'https://github.com/editdiary',
@@ -307,7 +307,7 @@ export const alumni: Alumnus[] = [
     currentPosition:
       'Gyeonggi-do Agricultural Research & Extension Services (GARES)',
     links: {
-      linkedin: 'https://www.linkedin.com/in/주연-안-841b91214/',
+      linkedin: 'https://www.linkedin.com/in/%EC%A3%BC%EC%97%B0-%EC%95%88-841b91214/',
     },
   },
 ];

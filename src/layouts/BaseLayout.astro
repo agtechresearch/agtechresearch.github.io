@@ -3,14 +3,23 @@ import '@/styles/global.css';
 import Navbar from '@/components/Navbar.astro';
 import Footer from '@/components/Footer.astro';
 import { siteConfig } from '@/data/site';
+import { getPublicImageDimensions } from '@/utils/imageMeta';
 
 interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
 }
 
-const { title, description, currentPath } = Astro.props;
+const {
+  title,
+  description,
+  currentPath,
+  ogImage = '/images/home/lab-members-group.jpg',
+  noindex = false,
+} = Astro.props;
 
 const resolvedPath = currentPath ?? Astro.url.pathname;
 
@@ -28,9 +37,51 @@ const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : Astro.url.toString();
 
-const ogImageUrl = Astro.site
-  ? new URL('/images/gallery/chamdog-vertical-greenhouse.jpg', Astro.site).toString()
-  : '/images/gallery/chamdog-vertical-greenhouse.jpg';
+const ogImageUrl =
+  ogImage.startsWith('http://') || ogImage.startsWith('https://')
+    ? ogImage
+    : Astro.site
+      ? new URL(ogImage, Astro.site).toString()
+      : ogImage;
+
+const ogImageDims =
+  getPublicImageDimensions(ogImage) ??
+  (ogImage === '/images/home/lab-members-group.jpg'
+    ? { width: 1800, height: 947 }
+    : undefined);
+
+const organizationJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: 'AgTech Research Lab',
+  alternateName: siteConfig.fullTitle,
+  description: defaultDescription,
+  url: 'https://www.agtechlab.kr/',
+  logo: 'https://www.agtechlab.kr/images/logo/logo-full-light.png',
+  image: 'https://www.agtechlab.kr/images/home/lab-members-group.jpg',
+  parentOrganization: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Sejong University',
+    department: {
+      '@type': 'Organization',
+      name: siteConfig.affiliation,
+    },
+  },
+  email: siteConfig.contact.email,
+  telephone: siteConfig.contact.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Chungmugwan Room 502B, 209 Neungdong-ro, Gwangjin-gu',
+    addressLocality: 'Seoul',
+    postalCode: '05006',
+    addressCountry: 'KR',
+  },
+  sameAs: [
+    siteConfig.contact.googleScholarUrl,
+    siteConfig.contact.orcidUrl,
+    siteConfig.contact.githubOrgUrl,
+  ],
+};
 ---
 
 <!doctype html>
@@ -45,20 +96,42 @@ const ogImageUrl = Astro.site
 
     <title>{formattedTitle}</title>
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={canonicalUrl} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <link rel="canonical" href={canonicalUrl} />
+      )
+    }
 
     <!-- OpenGraph / Social Meta -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AgTech Research Lab · Sejong University" />
     <meta property="og:title" content={formattedTitle} />
     <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
+    {
+      ogImageDims && (
+        <>
+          <meta property="og:image:width" content={String(ogImageDims.width)} />
+          <meta property="og:image:height" content={String(ogImageDims.height)} />
+        </>
+      )
+    }
+    <meta property="og:image:alt" content="AgTech Research Lab — Sejong University" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={formattedTitle} />
     <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data: ResearchOrganization -->
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(organizationJsonLd)}
+    />
 
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,8 +142,14 @@ const ogImageUrl = Astro.site
     />
   </head>
   <body class="min-h-screen flex flex-col bg-white text-ink-800 antialiased font-sans">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-ink-950 focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+    >
+      Skip to main content
+    </a>
     <Navbar currentPath={resolvedPath} />
-    <main class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <Footer />
