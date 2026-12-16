@@ -195,15 +195,15 @@ export const siteConfig: SiteConfig = {
     {
       id: 'uav-gazebo-px4-sim',
       name: 'Indoor Vertical-Farm UAV Simulation',
-      category: 'Gazebo Harmonic · PX4 SITL · PPO Wind Control',
+      category: 'Gazebo Sim · PX4 SITL · PPO Wind Control',
       kind: 'simulation',
       image: '/images/simulations/uav-vertical-farm-sim.jpg',
       imageCaption:
-        'Autonomous Starling 2 quadrotor navigating 75 cm multi-tier vertical strawberry aisles in Gazebo Harmonic + PX4 SITL.',
+        'Autonomous Starling 2 quadrotor navigating 75 cm multi-tier vertical strawberry aisles in Gazebo Sim + PX4 SITL.',
       description:
-        'Software-in-the-loop indoor flight simulator coupling Gazebo Harmonic 7-tier vertical farm geometry with PX4 SITL, VIO pose estimation, and surrogate-accelerated PPO crosswind compensation policies prior to field deployment.',
+        'Software-in-the-loop indoor flight simulator coupling Gazebo Sim 7-tier vertical farm geometry with PX4 SITL, VIO pose estimation, and surrogate-accelerated PPO crosswind compensation policies prior to field deployment.',
       specs: [
-        'Gazebo Harmonic + PX4 v1.15 SITL',
+        'Gazebo Sim + PX4 SITL',
         '7-Tier Narrow-Aisle (75 cm) VIO Navigation',
         'Surrogate PPO Crosswind Compensation',
       ],

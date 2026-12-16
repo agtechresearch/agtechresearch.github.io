@@ -238,6 +238,7 @@ function buildBibtex(pub: Publication): string {
               <button
                 type="button"
                 aria-pressed={idx === 0 ? 'true' : 'false'}
+                data-pub-format-tab={tab.id}
                 data-format-btn={tab.id}
                 class:list={[
                   'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
@@ -347,11 +348,14 @@ function buildBibtex(pub: Publication): string {
       {/* Year Sections */}
       <div id="pub-year-groups" class="space-y-16">
         {
-          publicationsByYear.map(({ year, total, subgroups }) => (
+          publicationsByYear.map(({ year, total, subgroups }, yearIdx) => (
             <section
               id={`year-${year}`}
               data-year-section={year}
-              class="scroll-mt-24 border-t border-ink-200 pt-10 first:border-t-0 first:pt-0"
+              class:list={[
+                'scroll-mt-24 border-ink-200',
+                yearIdx === 0 ? 'border-t-0 pt-0 mt-0' : 'border-t pt-10',
+              ]}
             >
               <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
                 {/* Left Sticky Year Column */}
@@ -727,6 +731,7 @@ function buildBibtex(pub: Publication): string {
           .split(/\s+/)
           .filter(Boolean);
         let totalVisible = 0;
+        let visibleYearIndex = 0;
 
         yearSections.forEach((section) => {
           let yearVisible = 0;
@@ -766,7 +771,20 @@ function buildBibtex(pub: Publication): string {
             if (subCount) subCount.textContent = String(subVisible);
           });
 
-          section.classList.toggle('hidden', yearVisible === 0);
+          const hasVisibleInYear = yearVisible > 0;
+          section.hidden = !hasVisibleInYear;
+          section.classList.toggle('hidden', !hasVisibleInYear);
+
+          if (hasVisibleInYear) {
+            const isFirstVisible = visibleYearIndex === 0;
+            section.classList.toggle('border-t-0', isFirstVisible);
+            section.classList.toggle('pt-0', isFirstVisible);
+            section.classList.toggle('mt-0', isFirstVisible);
+            section.classList.toggle('border-t', !isFirstVisible);
+            section.classList.toggle('pt-10', !isFirstVisible);
+            visibleYearIndex += 1;
+          }
+
           const countEl =
             section.querySelector<HTMLElement>('[data-year-count]');
           const labelEl =
@@ -817,6 +835,19 @@ function buildBibtex(pub: Publication): string {
       searchInput?.addEventListener('input', () => {
         searchQuery = searchInput.value;
         applyFilters(true);
+      });
+
+      searchInput?.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Escape' &&
+          (searchInput.value.length > 0 || searchQuery.length > 0)
+        ) {
+          e.preventDefault();
+          searchInput.value = '';
+          searchQuery = '';
+          applyFilters(true);
+          searchInput.focus();
+        }
       });
 
       clearSearchBtn?.addEventListener('click', () => {
