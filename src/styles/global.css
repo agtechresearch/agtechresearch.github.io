@@ -44,3 +44,78 @@ details > summary {
 details > summary::-webkit-details-marker {
   display: none;
 }
+
+@media print {
+  @page {
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #09090b !important;
+    font-size: 10.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  body > header,
+  a[href="#main-content"],
+  #mobile-nav-drawer,
+  #pub-controls,
+  #members-anchor-bar,
+  #gallery-controls,
+  #research-toc,
+  #gallery-lightbox,
+  #bibtex-toast,
+  [data-copy-bibtex] {
+    display: none !important;
+  }
+
+  .sticky,
+  [class*="sticky"] {
+    position: static !important;
+    top: auto !important;
+  }
+
+  .print-avoid-break,
+  [data-pub-card],
+  [data-milestone-item],
+  figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #09090b !important;
+  }
+
+  .text-ink-500,
+  .text-ink-600,
+  .text-ink-700 {
+    color: #27272a !important;
+  }
+
+  .text-brand-700 {
+    color: #18181b !important;
+  }
+
+  .bg-ink-50,
+  .bg-ink-50\/60,
+  .bg-ink-100 {
+    background-color: transparent !important;
+  }
+
+  .border-ink-100,
+  .border-ink-200,
+  .border-ink-200\/80,
+  .border-ink-300 {
+    border-color: #a1a1aa !important;
+  }
+}

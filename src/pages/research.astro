@@ -41,8 +41,9 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             </p>
 
             <nav
+              id="research-toc"
               aria-label="Research area sections"
-              class="hidden lg:block mt-6 border-t border-ink-200 pt-4"
+              class="no-print hidden lg:block mt-6 border-t border-ink-200 pt-4"
             >
               <ul class="space-y-2.5">
                 {
@@ -72,7 +73,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
               return (
                 <article
                   id={pillar.id}
-                  class="py-10 first:pt-8 last:pb-0 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-2 sm:gap-5"
+                  class="print-avoid-break py-10 first:pt-8 last:pb-0 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-2 sm:gap-5"
                 >
                   <span class="font-mono text-xs font-medium text-brand-700 pt-1">
                     {pillar.code}
@@ -149,7 +150,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 items-start"
                       >
                         <figure class="w-full sm:max-w-[240px]">
                           <div class="border border-ink-200/80 bg-ink-50">
@@ -212,7 +213,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[340px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[340px_1fr] gap-6 items-start"
                       >
                         {platform.image && (
                           <figure class="w-full">
@@ -298,7 +299,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                 ongoingProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
+                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
                     <div class="font-mono text-xs text-ink-500">
                       {project.period}
@@ -338,7 +339,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                 completedProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
+                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
                     <div class="font-mono text-xs text-ink-500">
                       {project.period}
