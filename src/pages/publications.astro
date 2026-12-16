@@ -64,7 +64,7 @@ const publicationsByYear = years.map((year) => {
     subgroups: [
       {
         id: 'papers',
-        heading: 'Published Papers, Workshop Papers & Full Proceedings',
+        heading: 'Published Papers, Workshop Papers & Conference Proceedings',
         headerBorderClass: 'border-b border-ink-300 pb-2',
         headingColorClass: 'text-brand-700',
         items: yearItems.filter((p) => isPaperGroup(p)),
@@ -201,7 +201,7 @@ function buildBibtex(pub: Publication): string {
 ---
 
 <BaseLayout
-  title="Publications & Presentations — AgTech Research Lab"
+  title="Publications & Presentations"
   description="Peer-reviewed journal articles, workshop papers, full conference proceedings, preprints, and international and domestic conference presentations from AgTech Research Lab, Sejong University."
   currentPath="/publications/"
 >
@@ -211,11 +211,11 @@ function buildBibtex(pub: Publication): string {
     subtitle="Peer-reviewed journal articles, workshop papers, and indexed full conference proceedings, organized chronologically alongside oral and poster conference presentations."
   />
 
-  <!-- Single-Line Plain Monospace Summary -->
+  {/* Single-Line Plain Monospace Summary */}
   <div class="border-b border-ink-200 bg-ink-50/60">
     <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
       <p class="font-mono text-xs tabular-nums text-ink-600">
-        {totalCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} full proceedings &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations
+        {totalCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} proceedings papers &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations
       </p>
       <p class="font-mono text-[11px] text-ink-500">
         * Corresponding author
@@ -223,11 +223,11 @@ function buildBibtex(pub: Publication): string {
     </div>
   </div>
 
-  <!-- Non-Sticky Slim Underline Filter & Search Control Bar -->
+  {/* Non-Sticky Slim Underline Filter & Search Control Bar */}
   <div id="pub-controls" class="no-print border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <!-- Left: Underline Format Tabs -->
+        {/* Left: Underline Format Tabs */}
         <div
           class="flex items-center gap-5 overflow-x-auto"
           role="group"
@@ -255,7 +255,7 @@ function buildBibtex(pub: Publication): string {
           }
         </div>
 
-        <!-- Right: Simple Scope Text Toggle + Minimal Bottom-Border Search -->
+        {/* Right: Simple Scope Text Toggle + Minimal Bottom-Border Search */}
         <div class="flex flex-wrap items-center justify-between gap-4 pb-2 lg:justify-end">
           <div
             class="inline-flex items-center gap-0.5 text-xs"
@@ -311,7 +311,7 @@ function buildBibtex(pub: Publication): string {
     </div>
   </div>
 
-  <!-- Main Year-Grouped & Dual Sub-Grouped Bibliography -->
+  {/* Main Year-Grouped & Dual Sub-Grouped Bibliography */}
   <section class="bg-white py-12 lg:py-16">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <p
@@ -324,7 +324,7 @@ function buildBibtex(pub: Publication): string {
         {totalCount} of {totalCount} outputs shown
       </p>
 
-      <!-- Empty Filter State -->
+      {/* Empty Filter State */}
       <div
         id="pub-empty-state"
         class="hidden border-y border-ink-200 py-14 text-center"
@@ -344,7 +344,7 @@ function buildBibtex(pub: Publication): string {
         </button>
       </div>
 
-      <!-- Year Sections -->
+      {/* Year Sections */}
       <div id="pub-year-groups" class="space-y-16">
         {
           publicationsByYear.map(({ year, total, subgroups }) => (
@@ -354,7 +354,7 @@ function buildBibtex(pub: Publication): string {
               class="scroll-mt-24 border-t border-ink-200 pt-10 first:border-t-0 first:pt-0"
             >
               <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
-                <!-- Left Sticky Year Column -->
+                {/* Left Sticky Year Column */}
                 <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
                   <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
                     {year}
@@ -365,7 +365,7 @@ function buildBibtex(pub: Publication): string {
                   </p>
                 </div>
 
-                <!-- Right Dual Sub-Groups -->
+                {/* Right Dual Sub-Groups */}
                 <div class="flex-1 space-y-10">
                   {subgroups.map(
                     (subgroup) =>
@@ -437,7 +437,7 @@ function buildBibtex(pub: Publication): string {
                                   data-search={searchableText}
                                   class="print-avoid-break py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
                                 >
-                                  <!-- Left 96px Micro-Label Column (0% background fill) -->
+                                  {/* Left 96px Micro-Label Column (0% background fill) */}
                                   <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
                                     <span
                                       class:list={[
@@ -452,7 +452,7 @@ function buildBibtex(pub: Publication): string {
                                     </span>
                                   </div>
 
-                                  <!-- Right Bibliographic Entry Column -->
+                                  {/* Right Bibliographic Entry Column */}
                                   <div class="min-w-0">
                                     <h4 class="text-[15.5px] font-medium leading-snug text-ink-950">
                                       {primaryHref ? (
@@ -521,7 +521,7 @@ function buildBibtex(pub: Publication): string {
                                       )}
                                     </p>
 
-                                    <!-- Inline Actions -->
+                                    {/* Inline Actions */}
                                     <div
                                       class:list={[
                                         'mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs text-ink-500 print:ml-0',
@@ -593,7 +593,7 @@ function buildBibtex(pub: Publication): string {
     </div>
   </section>
 
-  <!-- Minimal Toast Notification -->
+  {/* Minimal Toast Notification */}
   <div
     id="bibtex-toast"
     role="status"

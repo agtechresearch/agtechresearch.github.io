@@ -17,7 +17,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
 ---
 
 <BaseLayout
-  title="Research Areas & Platforms — AgTech Research Lab"
+  title="Research Areas & Platforms"
   description="Core research themes, system architecture figures, field robotics hardware, simulation frameworks, and sponsored R&D grants at AgTech Research Lab, Sejong University."
   currentPath="/research/"
 >
@@ -27,7 +27,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     subtitle="Core research themes, system architectures, field robotics hardware, simulation frameworks, and sponsored R&D grants."
   />
 
-  <!-- 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID WITH ACADEMIC FIGURES) -->
+  {/* 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID WITH ACADEMIC FIGURES) */}
   <section id="areas" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -121,7 +121,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     </div>
   </section>
 
-  <!-- 2. PLATFORMS & SIMULATION FRAMEWORKS -->
+  {/* 2. PLATFORMS & SIMULATION FRAMEWORKS */}
   <section id="platforms" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -135,7 +135,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
         </div>
 
         <div class="lg:col-span-9 space-y-12">
-          <!-- Field Hardware -->
+          {/* Field Hardware */}
           {
             fieldPlatforms.length > 0 && (
               <div>
@@ -198,7 +198,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             )
           }
 
-          <!-- Simulation & Digital Twin Frameworks -->
+          {/* Simulation & Digital Twin Frameworks */}
           {
             simPlatforms.length > 0 && (
               <div>
@@ -269,7 +269,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     </div>
   </section>
 
-  <!-- 3. SPONSORED RESEARCH (SLIM ACADEMIC GRANT LEDGER) -->
+  {/* 3. SPONSORED RESEARCH (SLIM ACADEMIC GRANT LEDGER) */}
   <section id="projects" class="py-16 lg:py-20 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -283,7 +283,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
         </div>
 
         <div class="lg:col-span-9 space-y-10">
-          <!-- Ongoing Grants -->
+          {/* Ongoing Grants */}
           <div>
             <div class="flex items-baseline justify-between mb-3">
               <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
@@ -323,7 +323,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             </div>
           </div>
 
-          <!-- Completed Grants -->
+          {/* Completed Grants */}
           <div>
             <div class="flex items-baseline justify-between mb-3">
               <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">

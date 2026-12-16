@@ -26,7 +26,7 @@ agtechresearch.github.io/
 │   └── images/
 │       ├── figures/          # Research pillar architecture diagrams
 │       ├── home/             # Homepage hero showcase & hardware platform photos
-│       ├── logo/             # Lab wordmarks & emblem assets (dark/light)
+│       ├── logo/             # Lab wordmarks & emblem assets (full & mark)
 │       ├── simulations/      # Isaac Sim, Gazebo/PX4 UAV, and EnergyPlus 3D visuals
 │       ├── gallery/          # Field trials, conferences, and milestone archive photos
 │       └── members/          # PI, member, and alumni profile portraits
@@ -81,7 +81,7 @@ npm run preview
 ## 3. Automated Deployment (GitHub Actions)
 
 Whenever changes are pushed (or merged via Pull Request) to the `main` branch:
-1. `.github/workflows/deploy.yml` spins up an Ubuntu runner with Node.js 20.
+1. `.github/workflows/deploy.yml` spins up an Ubuntu runner with Node.js 24.
 2. Runs `npm ci` and `npm run build` to compile static assets into `./dist`.
 3. Publishes `./dist` directly to **GitHub Pages** (`https://www.agtechlab.kr`).
 
@@ -125,7 +125,7 @@ Add new entries at the top of the corresponding year section (keeping reverse-ch
   - Text-only `'Award & Honor'` / `'Scholarship'` entries populate **Awards & Scholarships**, and `'Patent & Tech Transfer'` entries populate **Patents & Tech Transfer**.
 
 ### E. Site Config & Auto-Computed Headline Metrics (`src/data/site.ts` & `src/pages/index.astro`)
-All four headline metrics in both `siteConfig.metrics` (`src/data/site.ts`) and `homeMetrics` (`src/pages/index.astro`) are computed automatically from the data files—never update metric numbers manually:
+All four headline metrics in `siteConfig.metrics` (`src/data/site.ts`, rendered directly on `src/pages/index.astro`) are computed automatically from the data files—never update metric numbers manually:
 1. **Published Papers:** Count of `publications` where `format` is `'journal' | 'workshop' | 'proceedings' | 'preprint'`.
 2. **Conference Presentations:** Count of `publications` where `format` is `'oral' | 'poster'`.
 3. **Sponsored Grants:** Total count of `projects` (`projects.length`).

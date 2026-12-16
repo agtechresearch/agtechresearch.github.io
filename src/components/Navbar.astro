@@ -31,7 +31,7 @@ const isCurrent = (href: string): boolean => {
 <header class="no-print sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-ink-200">
   <div class="mx-auto max-w-6xl px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between gap-6">
-      <!-- Left Brand -->
+      {/* Left Brand */}
       <a
         href="/"
         class="inline-flex items-center gap-3"
@@ -56,7 +56,7 @@ const isCurrent = (href: string): boolean => {
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
+      {/* Desktop Navigation */}
       <nav class="hidden lg:flex h-16 items-center gap-7" aria-label="Main navigation">
         {
           navItems.map((item) => {
@@ -85,7 +85,7 @@ const isCurrent = (href: string): boolean => {
         }
       </nav>
 
-      <!-- Mobile Menu Toggle -->
+      {/* Mobile Menu Toggle */}
       <div class="flex items-center lg:hidden">
         <button
           id="mobile-menu-toggle"
@@ -129,7 +129,7 @@ const isCurrent = (href: string): boolean => {
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  {/* Mobile Navigation Drawer */}
   <div
     id="mobile-nav-drawer"
     class="hidden lg:hidden border-t border-ink-200 bg-white"
