@@ -213,3 +213,27 @@ export interface ActivityItem {
   description: string;
   image?: string;
 }
+
+export type MilestoneCategory =
+  | 'Award & Honor'
+  | 'Scholarship & Fellowship'
+  | 'Patent & Tech Transfer'
+  | 'Global Conference'
+  | 'Field & Robotics';
+
+export interface MilestoneItem {
+  id: string;
+  year: number;
+  date: string;
+  category: MilestoneCategory;
+  title: string;
+  subtitle?: string;
+  organization?: string;
+  people?: string[];
+  badge?: string;
+  description: string;
+  image?: string;
+  linkUrl?: string;
+  linkLabel?: string;
+  featured?: boolean;
+}

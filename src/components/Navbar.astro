@@ -18,8 +18,7 @@ const navItems = [
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'People', href: '/members/' },
-  { label: 'Awards & Activities', href: '/achievements/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'Gallery', href: '/gallery/' },
 ];
 
 const isCurrent = (href: string): boolean => {
@@ -134,28 +133,8 @@ const isCurrent = (href: string): boolean => {
         }
       </nav>
 
-      <!-- Desktop CTA & Mobile Menu Toggle -->
-      <div class="flex items-center gap-2.5">
-        <a
-          href="/contact/#join-us"
-          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-agri-700 hover:bg-agri-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:shadow"
-        >
-          <span>Join Us</span>
-          <svg
-            class="h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-
+      <!-- Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5 lg:hidden">
         <button
           id="mobile-menu-toggle"
           type="button"
@@ -227,26 +206,7 @@ const isCurrent = (href: string): boolean => {
         })
       }
 
-      <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2.5">
-        <a
-          href="/contact/#join-us"
-          class="mobile-nav-link inline-flex w-full items-center justify-center gap-2 rounded-full bg-agri-700 hover:bg-agri-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors"
-        >
-          <span>Join Us — Prospective Students &amp; Interns</span>
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
+      <div class="pt-3 mt-2 border-t border-slate-100">
         <p class="px-2 text-center font-mono text-[11px] text-slate-400">
           Sejong University &middot; Chungmugwan 502B
         </p>

@@ -581,11 +581,11 @@ function getAlumniDegreeBadge(degree: Alumnus['degree']): string {
               </div>
             ) : (
               <div class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-6 text-sm text-slate-500">
-                Interested in joining our team? Explore open opportunities on the{' '}
-                <a href="/contact/#join-us" class="font-semibold text-agri-700 underline">
-                  Contact &amp; Join Us
-                </a>{' '}
-                page.
+                Interested in joining our team? Reach out directly via{' '}
+                <a href={`mailto:${piProfile.email}`} class="font-semibold text-agri-700 underline">
+                  {piProfile.email}
+                </a>
+                .
               </div>
             )}
           </section>
@@ -750,10 +750,10 @@ function getAlumniDegreeBadge(degree: Alumnus['degree']): string {
           </div>
           <div class="shrink-0">
             <a
-              href="/contact/#join-us"
+              href={`mailto:${piProfile.email}?subject=Prospective%20Researcher%20Inquiry%20-%20AgTech%20Research%20Lab`}
               class="inline-flex items-center gap-2 rounded-xl bg-agri-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-agri-200"
             >
-              <span>View Positions &amp; How to Apply</span>
+              <span>Inquire via Email</span>
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
               </svg>
