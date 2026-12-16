@@ -4,8 +4,12 @@ import PageHeader from '@/components/PageHeader.astro';
 import { siteConfig } from '@/data/site';
 import { projects } from '@/data/projects';
 
-const fieldPlatforms = siteConfig.platforms.filter((p) => Boolean(p.image));
-const simPlatforms = siteConfig.platforms.filter((p) => !p.image);
+const fieldPlatforms = siteConfig.platforms.filter(
+  (p) => p.kind !== 'simulation'
+);
+const simPlatforms = siteConfig.platforms.filter(
+  (p) => p.kind === 'simulation'
+);
 
 const ongoingProjects = projects.filter((p) => p.status === 'ongoing');
 const completedProjects = projects.filter((p) => p.status === 'completed');
@@ -146,7 +150,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                           />
                         </div>
                         <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                          {platform.name} ({platform.category}).
+                          {platform.imageCaption || `${platform.name} (${platform.category}).`}
                         </figcaption>
                       </figure>
 
@@ -178,35 +182,58 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             )
           }
 
-          <!-- Simulation & Control Frameworks -->
+          <!-- Simulation & Digital Twin Frameworks -->
           {
             simPlatforms.length > 0 && (
               <div>
                 <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700 mb-4">
-                  Simulation &amp; Co-Simulation Frameworks
+                  Simulation &amp; Digital Twin Frameworks
                 </h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="divide-y divide-ink-200 border-t border-ink-200">
                   {simPlatforms.map((platform) => (
-                    <article id={platform.id} class="border-t border-ink-200 pt-5">
-                      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
-                        {platform.category}
-                      </p>
-                      <h4 class="mt-1 text-base font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
-                        {platform.name}
-                      </h4>
-                      <p class="mt-2 text-sm leading-relaxed text-ink-600">
-                        {platform.description}
-                      </p>
-                      <ul class="mt-3.5 space-y-1.5 border-t border-ink-200/80 pt-3">
-                        {platform.specs.map((spec) => (
-                          <li class="font-mono text-[11px] leading-relaxed text-ink-600 flex items-baseline gap-2">
-                            <span class="text-ink-400" aria-hidden="true">
-                              &mdash;
-                            </span>
-                            <span>{spec}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <article
+                      id={platform.id}
+                      class="py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[340px_1fr] gap-6 items-start"
+                    >
+                      {platform.image && (
+                        <figure class="w-full">
+                          <div class="border border-ink-200/80 bg-white">
+                            <img
+                              src={platform.image}
+                              alt={platform.name}
+                              class="w-full h-auto block"
+                              loading="lazy"
+                            />
+                          </div>
+                          {platform.imageCaption && (
+                            <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                              {platform.imageCaption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      )}
+
+                      <div>
+                        <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                          {platform.category}
+                        </p>
+                        <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
+                          {platform.name}
+                        </h4>
+                        <p class="mt-2.5 text-sm leading-relaxed text-ink-600">
+                          {platform.description}
+                        </p>
+                        <ul class="mt-3.5 space-y-1.5 border-t border-ink-200/80 pt-3">
+                          {platform.specs.map((spec) => (
+                            <li class="font-mono text-[11px] leading-relaxed text-ink-600 flex items-baseline gap-2">
+                              <span class="text-ink-400" aria-hidden="true">
+                                &mdash;
+                              </span>
+                              <span>{spec}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </article>
                   ))}
                 </div>
@@ -248,7 +275,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                 ongoingProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[135px_1fr_190px] gap-1 md:gap-4 items-baseline"
+                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
                     <div class="font-mono text-xs text-ink-500">
                       {project.period}
@@ -288,7 +315,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                 completedProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[135px_1fr_190px] gap-1 md:gap-4 items-baseline"
+                    class="scroll-mt-24 py-3.5 target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
                     <div class="font-mono text-xs text-ink-500">
                       {project.period}

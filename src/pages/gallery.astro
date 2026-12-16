@@ -2,30 +2,70 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { milestones } from '@/data/achievements';
-import type { MilestoneCategory } from '@/types/content';
+import type { MilestoneCategory, MilestoneItem } from '@/types/content';
 
 const sortedMilestones = [...milestones].sort((a, b) =>
   b.date.localeCompare(a.date)
 );
 
-type FilterTabId = 'all' | 'field' | 'conference' | 'awards' | 'patents';
+type FilterTabId =
+  | 'all'
+  | 'field'
+  | 'intl-conf'
+  | 'dom-conf'
+  | 'honors'
+  | 'patents';
 
-function getFilterGroup(category: MilestoneCategory): Exclude<FilterTabId, 'all'> {
+function getFilterGroup(
+  category: MilestoneCategory
+): Exclude<FilterTabId, 'all'> {
   switch (category) {
     case 'Field & Robotics':
       return 'field';
-    case 'Global Conference':
-      return 'conference';
+    case 'International Conference':
+      return 'intl-conf';
+    case 'Domestic Conference':
+      return 'dom-conf';
     case 'Award & Honor':
-    case 'Scholarship & Fellowship':
-      return 'awards';
+    case 'Scholarship':
+      return 'honors';
     case 'Patent & Tech Transfer':
       return 'patents';
   }
 }
 
 const visualMilestones = sortedMilestones.filter((m) => Boolean(m.image));
-const ledgerMilestones = sortedMilestones.filter((m) => !m.image);
+const honorMilestones = sortedMilestones.filter(
+  (m) =>
+    !m.image &&
+    (m.category === 'Award & Honor' || m.category === 'Scholarship')
+);
+const patentMilestones = sortedMilestones.filter(
+  (m) => !m.image && m.category === 'Patent & Tech Transfer'
+);
+
+const ledgerSections: {
+  id: string;
+  sectionKey: string;
+  eyebrow: string;
+  heading: string;
+  items: MilestoneItem[];
+}[] = [
+  {
+    id: 'gallery-honors-section',
+    sectionKey: 'honors',
+    eyebrow: 'Honors & Scholarships',
+    heading: 'Awards & Scholarships',
+    items: honorMilestones,
+  },
+  {
+    id: 'gallery-patents-section',
+    sectionKey: 'patents',
+    eyebrow: 'Intellectual Property',
+    heading: 'Patents & Tech Transfer',
+    items: patentMilestones,
+  },
+];
 
 const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
   {
@@ -40,17 +80,24 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       .length,
   },
   {
-    id: 'conference',
-    label: 'Conferences',
+    id: 'intl-conf',
+    label: 'International Conferences',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'conference'
+      (m) => getFilterGroup(m.category) === 'intl-conf'
     ).length,
   },
   {
-    id: 'awards',
-    label: 'Awards & Fellowships',
+    id: 'dom-conf',
+    label: 'Domestic Conferences',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'awards'
+      (m) => getFilterGroup(m.category) === 'dom-conf'
+    ).length,
+  },
+  {
+    id: 'honors',
+    label: 'Honors & Scholarships',
+    count: sortedMilestones.filter(
+      (m) => getFilterGroup(m.category) === 'honors'
     ).length,
   },
   {
@@ -65,13 +112,13 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
 
 <BaseLayout
   title="Gallery & Milestones — AgTech Research Lab"
-  description="Photographic archive of field robotics trials and international conferences, alongside academic awards, research fellowships, patents, and technology transfers at AgTech Research Lab, Sejong University."
+  description="Photographic archive of field robotics trials, international conferences, and domestic conferences, alongside academic honors, scholarships, patents, and technology transfers at AgTech Research Lab, Sejong University."
   currentPath="/gallery/"
 >
   <PageHeader
     badge="Gallery & Archive"
     title="Field Chronicles & Academic Ledger"
-    subtitle="Photographic documentation from greenhouse robotics deployments and international conferences, paired with a structured record of awards, fellowships, and intellectual property."
+    subtitle="Photographic documentation from greenhouse robotics deployments and international and domestic conferences, paired with separate records of honors, scholarships, and intellectual property."
   />
 
   <!-- Flat Underline Category Filter Bar -->
@@ -107,10 +154,10 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     </div>
   </div>
 
-  <!-- Two-Section Editorial Archive -->
+  <!-- Three-Section Editorial Archive -->
   <div class="bg-white py-14 lg:py-20">
     <div class="mx-auto max-w-6xl px-6 lg:px-8 space-y-20">
-      <!-- Section 1: Field & Conference Visual Archive (items with photographs) -->
+      <!-- Section 01: Field & Conference Visual Archive (items with photographs) -->
       <section id="gallery-visual-section" data-gallery-section="visual">
         <div class="mb-8 flex items-baseline justify-between border-b border-ink-200 pb-3">
           <div>
@@ -198,85 +245,92 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         </div>
       </section>
 
-      <!-- Section 2: Honors, Fellowships & Intellectual Property (text-only academic ledger) -->
-      <section id="gallery-ledger-section" data-gallery-section="ledger">
-        <div class="mb-6 flex items-baseline justify-between">
-          <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
-              Academic Ledger
-            </p>
-            <h2 class="mt-1 text-xl font-semibold tracking-tight text-ink-950">
-              Honors, Fellowships &amp; Intellectual Property
-            </h2>
-          </div>
-          <span
-            data-section-count
-            data-singular="record"
-            data-plural="records"
-            class="font-mono text-xs tabular-nums text-ink-400"
+      <!-- Section 02 (Honors & Scholarships) & Section 03 (Patents & Tech Transfer) -->
+      {
+        ledgerSections.map((section) => (
+          <section
+            id={section.id}
+            data-gallery-section={section.sectionKey}
           >
-            {ledgerMilestones.length}{' '}
-            {ledgerMilestones.length === 1 ? 'record' : 'records'}
-          </span>
-        </div>
-
-        <div class="border-t border-ink-900 border-b border-b-ink-200 divide-y divide-ink-200">
-          {
-            ledgerMilestones.map((item) => (
-              <article
-                id={item.id}
-                data-milestone-item
-                data-filter-group={getFilterGroup(item.category)}
-                class="grid grid-cols-1 md:grid-cols-[130px_1fr_220px] gap-2 md:gap-6 py-4"
+            <div class="mb-6 flex items-baseline justify-between">
+              <div>
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
+                  {section.eyebrow}
+                </p>
+                <h2 class="mt-1 text-xl font-semibold tracking-tight text-ink-950">
+                  {section.heading}
+                </h2>
+              </div>
+              <span
+                data-section-count
+                data-singular="record"
+                data-plural="records"
+                class="font-mono text-xs tabular-nums text-ink-400"
               >
-                <!-- Left: Date & Category -->
-                <div class="font-mono text-xs tabular-nums text-ink-500">
-                  <span class="block font-medium text-ink-800">{item.date}</span>
-                  <span class="mt-0.5 block text-[11px] text-ink-500">
-                    {item.category}
-                  </span>
-                </div>
+                {section.items.length}{' '}
+                {section.items.length === 1 ? 'record' : 'records'}
+              </span>
+            </div>
 
-                <!-- Center: Title & Description -->
-                <div class="min-w-0">
-                  <h3 class="text-[15px] font-semibold leading-snug text-ink-950">
-                    {item.title}
-                  </h3>
-                  <p class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-600">
-                    {item.description}
-                  </p>
-                </div>
+            <div class="border-t border-ink-900 border-b border-b-ink-200 divide-y divide-ink-200">
+              {section.items.map((item) => (
+                <article
+                  id={item.id}
+                  data-milestone-item
+                  data-filter-group={getFilterGroup(item.category)}
+                  class="grid grid-cols-1 md:grid-cols-[130px_1fr_220px] gap-2 md:gap-6 py-4"
+                >
+                  <!-- Left: Date & Category -->
+                  <div class="font-mono text-xs tabular-nums text-ink-500">
+                    <span class="block font-medium text-ink-800">
+                      {item.date}
+                    </span>
+                    <span class="mt-0.5 block text-[11px] text-ink-500">
+                      {item.category}
+                    </span>
+                  </div>
 
-                <!-- Right: Organization, Participants & Optional DOI Link -->
-                <div class="space-y-1 text-xs text-ink-600">
-                  {item.organization && (
-                    <p class="font-medium leading-snug text-ink-800">
-                      {item.organization}
+                  <!-- Center: Title & Description -->
+                  <div class="min-w-0">
+                    <h3 class="text-[15px] font-semibold leading-snug text-ink-950">
+                      {item.title}
+                    </h3>
+                    <p class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-600">
+                      {item.description}
                     </p>
-                  )}
-                  {item.people && item.people.length > 0 && (
-                    <p class="text-[11px] leading-relaxed text-ink-400">
-                      {item.people.join(', ')}
-                    </p>
-                  )}
-                  {item.linkUrl && (
-                    <p class="pt-0.5">
-                      <a
-                        href={item.linkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-mono text-xs text-brand-700 hover:underline underline-offset-4"
-                      >
-                        {item.linkLabel || 'Source'} &nearr;
-                      </a>
-                    </p>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </section>
+                  </div>
+
+                  <!-- Right: Organization, Participants & Optional Link -->
+                  <div class="space-y-1 text-xs text-ink-600">
+                    {item.organization && (
+                      <p class="font-medium leading-snug text-ink-800">
+                        {item.organization}
+                      </p>
+                    )}
+                    {item.people && item.people.length > 0 && (
+                      <p class="text-[11px] leading-relaxed text-ink-400">
+                        {item.people.join(', ')}
+                      </p>
+                    )}
+                    {item.linkUrl && (
+                      <p class="pt-0.5">
+                        <a
+                          href={item.linkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono text-xs text-brand-700 hover:underline underline-offset-4"
+                        >
+                          {item.linkLabel || 'Source'} &nearr;
+                        </a>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
 
       <!-- Empty Filter Fallback -->
       <div
