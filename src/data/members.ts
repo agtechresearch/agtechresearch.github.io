@@ -74,21 +74,24 @@ export const piProfile: PIProfile = {
 };
 
 export const members: Member[] = [
-  // Ph.D. Students (4)
+  // Ph.D. Students (5)
   {
-    id: 'soonduk-kwon',
-    name: 'SoonDuk Kwon',
-    koreanName: '권순덕',
+    id: 'yoel-kim',
+    name: 'Yoel Kim',
+    koreanName: '김요엘',
     group: 'phd',
     role: 'Ph.D. Student',
-    period: '2024.01 – Present',
-    initials: 'SK',
+    period: 'M.S. 2023.02 – 2025.02 · Ph.D. 2025.03 – Present',
+    photo: '/images/members/kim-yoel.jpg',
+    initials: 'YK',
     researchTopics: [
-      'Agricultural Robotics',
-      'Computer Vision',
-      'Reinforcement Learning',
-      'Computational Fluid Dynamics (CFD)',
+      'Greenhouse Energy Simulation (EnergyPlus / GreenLight)',
+      'Time-Series Forecasting',
     ],
+    highlights: ['2026 Seoul AI Tech Fellow'],
+    links: {
+      github: 'https://github.com/longtailedtit',
+    },
   },
   {
     id: 'hyeonji-park',
@@ -126,38 +129,35 @@ export const members: Member[] = [
     ],
   },
   {
-    id: 'yoel-kim',
-    name: 'Yoel Kim',
-    koreanName: '김요엘',
+    id: 'hangyeol-lee-phd',
+    name: 'Hangyeol Lee',
+    koreanName: '이한결',
     group: 'phd',
     role: 'Ph.D. Student',
-    period: 'M.S. 2023.02 – 2025.02 · Ph.D. 2025.03 – Present',
-    photo: '/images/members/kim-yoel.jpg',
-    initials: 'YK',
+    period: 'Present',
+    initials: 'HL',
     researchTopics: [
-      'Greenhouse Energy Simulation (EnergyPlus / GreenLight)',
-      'Time-Series Forecasting',
+      'Agricultural Robotics',
+      'Physical AI & Perception',
     ],
-    highlights: ['2026 Seoul AI Tech Fellow'],
+  },
+  {
+    id: 'soonduk-kwon',
+    name: 'SoonDuk Kwon',
+    koreanName: '권순덕',
+    group: 'phd',
+    role: 'Ph.D. Student',
+    period: '2024.01 – Present',
+    initials: 'SK',
+    researchTopics: [
+      'Agricultural Robotics',
+      'Computer Vision',
+      'Reinforcement Learning',
+      'Computational Fluid Dynamics (CFD)',
+    ],
   },
 
   // Master's Students (3)
-  {
-    id: 'dohyeon-lee',
-    name: 'DoHyeon Lee',
-    koreanName: '이도현',
-    group: 'masters',
-    role: 'M.S. Student',
-    period: 'Intern 2023.11 · M.S. 2025.03 – Present',
-    photo: '/images/members/lee-dohyeon.jpg',
-    initials: 'DL',
-    researchTopics: [
-      'Agricultural Computer Vision',
-      'Instance Segmentation',
-      'Pest & Crop Monitoring',
-    ],
-    highlights: ['2026 Seoul AI Tech Fellow'],
-  },
   {
     id: 'dongseok-shin',
     name: 'DongSeok Shin',
@@ -176,21 +176,42 @@ export const members: Member[] = [
     },
   },
   {
-    id: 'eungyu-lee',
-    name: 'EunGyu Lee',
-    koreanName: '이은규',
+    id: 'dohyeon-lee',
+    name: 'DoHyeon Lee',
+    koreanName: '이도현',
     group: 'masters',
     role: 'M.S. Student',
-    period: '2025.03 – Present',
-    initials: 'EL',
+    period: 'Intern 2023.11 · M.S. 2025.03 – Present',
+    photo: '/images/members/lee-dohyeon.jpg',
+    initials: 'DL',
     researchTopics: [
-      'Quadruped Robotics',
-      'End-Effector Mechanics',
-      'Physics Simulation',
+      'Agricultural Computer Vision',
+      'Instance Segmentation',
+      'Pest & Crop Monitoring',
     ],
+    highlights: ['2026 Seoul AI Tech Fellow'],
+    links: {
+      github: 'https://github.com/editdiary',
+    },
+  },
+  {
+    id: 'hyeongjin-park',
+    name: 'Hyeongjin Park',
+    koreanName: '박형진',
+    group: 'masters',
+    role: 'M.S. Student',
+    period: 'Present',
+    initials: 'HP',
+    researchTopics: [
+      'Robotics Simulation (Isaac Sim)',
+      'Agricultural AI & Data Systems',
+    ],
+    links: {
+      github: 'https://github.com/Hyeongjiin',
+    },
   },
 
-  // Undergraduate Researchers (3)
+  // Undergraduate Researchers (4)
   {
     id: 'hyeongseo-jeon',
     name: 'Hyeongseo Jeon',
@@ -204,32 +225,54 @@ export const members: Member[] = [
       'Autonomous Drone Navigation',
       'Agricultural Vision',
     ],
+    links: {
+      github: 'https://github.com/erichyengseojun',
+    },
   },
   {
-    id: 'sangjun-kim',
-    name: 'Sangjun Kim',
-    koreanName: '김상준',
+    id: 'hangyeol-lee-undergrad',
+    name: 'Hangyeol Lee',
+    koreanName: '이한결',
     group: 'undergrad',
     role: 'Undergraduate Researcher',
-    period: '2024.12 – Present',
-    initials: 'SK',
-    researchTopics: [
-      'Smart Farming',
-      'AI Vision',
-    ],
-  },
-  {
-    id: 'heekyeong-lee',
-    name: 'Heekyeong Lee',
-    koreanName: '이희경',
-    group: 'undergrad',
-    role: 'Undergraduate Researcher',
-    period: '2025.09 – Present',
+    period: 'Present',
     initials: 'HL',
     researchTopics: [
-      'Agricultural Data',
-      'Computer Vision',
+      'Smart Agriculture',
+      'Agricultural Robotics & AI',
     ],
+  },
+  {
+    id: 'yejin-kim',
+    name: 'Yejin Kim',
+    koreanName: '김예진',
+    group: 'undergrad',
+    role: 'Undergraduate Researcher',
+    period: 'Present',
+    initials: 'YK',
+    researchTopics: [
+      'Deep Learning Crop Vision',
+      'Generative Models for Plant Growth & Disease',
+    ],
+    links: {
+      github: 'https://github.com/eain1220-cell',
+    },
+  },
+  {
+    id: 'minseo-kang',
+    name: 'Minseo Kang',
+    koreanName: '강민서',
+    group: 'undergrad',
+    role: 'Undergraduate Researcher',
+    period: 'Present',
+    initials: 'MK',
+    researchTopics: [
+      'Smart Agriculture',
+      'Computer Vision & Data Analytics',
+    ],
+    links: {
+      github: 'https://github.com/meamseo',
+    },
   },
 
   // Staff (1)
@@ -251,16 +294,6 @@ export const members: Member[] = [
 
 export const alumni: Alumnus[] = [
   {
-    id: 'nala-shin',
-    name: 'Nala Shin, Ph.D.',
-    koreanName: '신나라',
-    degree: 'Postdoc',
-    cohort: '2024–2025',
-    period: '2024.03 – 2025',
-    initials: 'NS',
-    researchTopic: 'Agricultural Supply Chain Optimization & Deep Learning Crop Monitoring',
-  },
-  {
     id: 'ju-yeon-ahn',
     name: 'Ju Yeon Ahn',
     koreanName: '안주연',
@@ -274,31 +307,5 @@ export const alumni: Alumnus[] = [
     links: {
       linkedin: 'https://www.linkedin.com/in/주연-안-841b91214/',
     },
-  },
-  {
-    id: 'doyeon-kim',
-    name: 'Doyeon Kim',
-    koreanName: '김도연',
-    degree: 'B.S. / Research Intern',
-    cohort: '2022–2024',
-    period: '2022.07 – 2024',
-    photo: '/images/members/kim-doyeon.jpg',
-    initials: 'DK',
-    researchTopic: 'Computer Vision & Reinforcement Learning for Strawberry Monitoring',
-    links: {
-      linkedin: 'https://www.linkedin.com/in/dy-dev-kim/',
-      github: 'https://github.com/lazybuttrying',
-    },
-  },
-  {
-    id: 'junhee-cho',
-    name: 'Junhee Cho',
-    koreanName: '조준희',
-    degree: 'B.S. / Research Intern',
-    cohort: '2023–2024',
-    period: '2023.07 – 2024',
-    photo: '/images/members/cho-junhee.jpg',
-    initials: 'JC',
-    researchTopic: 'Greenhouse Environmental Data & RNN Modeling',
   },
 ];
