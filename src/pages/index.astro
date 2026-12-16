@@ -2,13 +2,49 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { siteConfig } from '@/data/site';
 import { publications } from '@/data/publications';
-import { awards, scholarships } from '@/data/achievements';
-import type { Publication } from '@/types/content';
+import { projects } from '@/data/projects';
+import { awards, milestones, scholarships } from '@/data/achievements';
+import type { Publication, SiteMetric } from '@/types/content';
+
+const homeMetrics: SiteMetric[] = [
+  {
+    value: String(
+      publications.filter((p) =>
+        ['journal', 'workshop', 'proceedings', 'preprint'].includes(
+          p.format || ''
+        )
+      ).length
+    ),
+    label: 'Published Papers',
+    sublabel: 'Journals, Workshops & Full Proceedings',
+  },
+  {
+    value: String(
+      publications.filter((p) => ['oral', 'poster'].includes(p.format || ''))
+        .length
+    ),
+    label: 'Conference Presentations',
+    sublabel: 'International & Domestic Oral/Poster',
+  },
+  {
+    value: String(projects.length),
+    label: 'Sponsored Grants',
+    sublabel: 'National & Regional R&D Programs',
+  },
+  {
+    value: '3',
+    label: 'Patents & Transfers',
+    sublabel: 'Patent Filings & Industry Licensing',
+  },
+];
+
+const [primaryHeroPhoto, secondaryHeroPhoto, groupHeroPhoto] =
+  siteConfig.heroPhotos;
 
 const featuredPubs = publications.filter((p) => p.featured);
 const selectedPublications = (
   featuredPubs.length > 0 ? featuredPubs : publications
-).slice(0, 5);
+).slice(0, 6);
 
 const getDoiUrl = (doi: string): string =>
   doi.startsWith('http://') || doi.startsWith('https://')
@@ -34,6 +70,9 @@ const getPublicationMeta = (pub: Publication): string => {
   if (pub.venue.toLowerCase().includes('icra')) {
     return `${pub.year} · IEEE ICRA Workshop`;
   }
+  if (pub.format === 'workshop') {
+    return `${pub.year} · ${pub.indexing ? `${pub.indexing} Workshop` : 'International Workshop'}`;
+  }
   if (pub.venue.toLowerCase().includes('cigr')) {
     return pub.format === 'oral'
       ? `${pub.year} · CIGR–EurAgEng Oral`
@@ -45,7 +84,7 @@ const getPublicationMeta = (pub: Publication): string => {
   if (pub.type === 'journal-dom') {
     return `${pub.year} · ${pub.indexing || 'Domestic Journal'}`;
   }
-  if (pub.type === 'preprint') {
+  if (pub.type === 'preprint' || pub.format === 'preprint') {
     return `${pub.year} · Preprint`;
   }
   return `${pub.year} · Conference`;
@@ -58,7 +97,20 @@ interface HighlightEntry {
   organization: string;
   recipients: string;
   href?: string;
+  hrefLabel?: string;
 }
+
+const ipHighlights: HighlightEntry[] = milestones
+  .filter((m) => m.category === 'Patent & Tech Transfer')
+  .map((m) => ({
+    year: m.year,
+    dateLabel: m.date || String(m.year),
+    title: m.title,
+    organization: m.organization || 'AgTech Research Lab',
+    recipients: m.people ? m.people.join(', ') : '',
+    href: m.linkUrl,
+    hrefLabel: m.linkLabel || 'Source',
+  }));
 
 const recentHighlights: HighlightEntry[] = [
   ...awards.map((award) => ({
@@ -68,19 +120,28 @@ const recentHighlights: HighlightEntry[] = [
     organization: award.organization,
     recipients: award.recipients,
     href: award.relatedDoi ? getDoiUrl(award.relatedDoi) : undefined,
+    hrefLabel: 'DOI',
   })),
   ...scholarships.map((sch) => ({
     year: sch.year,
-    dateLabel: String(sch.year),
+    dateLabel: sch.date || String(sch.year),
     title: sch.program,
-    organization: sch.sponsor,
+    organization: sch.grantSummary
+      ? `${sch.sponsor} · ${sch.grantSummary}`
+      : sch.sponsor,
     recipients: sch.recipients
       .map((r) => `${r.name} (${r.degree})`)
       .join(', '),
+    href: sch.linkUrl,
+    hrefLabel: sch.linkLabel || 'News',
   })),
+  ...ipHighlights,
 ]
-  .sort((a, b) => b.year - a.year)
-  .slice(0, 5);
+  .sort(
+    (a, b) =>
+      b.year - a.year || b.dateLabel.localeCompare(a.dateLabel)
+  )
+  .slice(0, 6);
 ---
 
 <BaseLayout
@@ -88,19 +149,23 @@ const recentHighlights: HighlightEntry[] = [
   description={siteConfig.heroDescription}
   currentPath="/"
 >
-  <!-- 1. EDITORIAL SPLIT HERO -->
-  <section class="py-14 lg:py-20 border-b border-ink-200 bg-white">
+  <!-- 1. EDITORIAL SPLIT HERO & 3 REPRESENTATIVE LAB PHOTOS -->
+  <section class="py-12 lg:py-16 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left 5 Columns -->
-        <div class="lg:col-span-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left 5 Columns: Identity, Summary, Actions & Dynamic Metrics Ledger -->
+        <div class="lg:col-span-5 lg:pt-2">
           <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
             SEJONG UNIVERSITY &middot; SEOUL, KOREA
           </p>
 
-          <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[2.45rem] font-semibold tracking-[-0.025em] leading-[1.15] text-ink-950">
+          <h1 class="mt-3 text-3xl sm:text-4xl lg:text-[2.35rem] font-semibold tracking-[-0.025em] leading-[1.15] text-ink-950">
             {siteConfig.heroTitle} {siteConfig.heroHighlight}
           </h1>
+
+          <p class="mt-2.5 text-xs font-medium text-ink-500">
+            {siteConfig.affiliation}, {siteConfig.university}
+          </p>
 
           <p class="mt-4 text-[15px] leading-relaxed text-ink-600">
             {siteConfig.heroDescription}
@@ -109,157 +174,188 @@ const recentHighlights: HighlightEntry[] = [
           <div class="mt-6 flex flex-wrap items-center gap-3">
             <a
               href="/research/"
-              class="inline-flex items-center rounded bg-ink-950 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 transition-colors"
+              class="inline-flex items-center rounded-sm bg-ink-950 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 transition-colors"
             >
               Explore Research &rarr;
             </a>
             <a
               href="/publications/"
-              class="inline-flex items-center rounded border border-ink-300 px-4 py-2.5 text-sm font-medium text-ink-800 hover:border-ink-900 hover:text-ink-950 transition-colors"
+              class="inline-flex items-center rounded-sm border border-ink-300 px-4 py-2.5 text-sm font-medium text-ink-800 hover:border-ink-950 hover:text-ink-950 transition-colors"
             >
               Publications
             </a>
+            <a
+              href="/members/"
+              class="inline-flex items-center rounded-sm border border-ink-200 px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:border-ink-950 hover:text-ink-950 transition-colors"
+            >
+              People
+            </a>
           </div>
 
-          <dl class="mt-8 border-t border-ink-200 pt-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <dl class="mt-9 border-t border-ink-200 pt-6 grid grid-cols-2 gap-x-6 gap-y-5">
             {
-              siteConfig.metrics.map((metric) => (
+              homeMetrics.map((metric) => (
                 <div>
-                  <dd class="font-mono text-xl font-semibold text-ink-950">
+                  <dd class="font-mono text-2xl font-semibold tracking-[-0.02em] text-ink-950">
                     {metric.value}
                   </dd>
-                  <dt class="mt-0.5 text-xs text-ink-500">
+                  <dt class="mt-0.5 text-xs font-semibold text-ink-800">
                     {metric.label}
                   </dt>
+                  <p class="mt-0.5 text-[11px] leading-snug text-ink-500">
+                    {metric.sublabel}
+                  </p>
                 </div>
               ))
             }
           </dl>
         </div>
 
-        <!-- Right 7 Columns: Clean Documentary Frame (True 3:4 Portrait, Zero Crop) -->
+        <!-- Right 7 Columns: 3-Photo Editorial Triptych (2 Zero-Crop Equal-Height Portraits + 1 Full-Width Group Photo) -->
         <div class="lg:col-span-7">
-          <figure class="mx-auto max-w-[420px] lg:ml-auto lg:mr-0">
-            <img
-              src="/images/gallery/chamdog-vertical-greenhouse.jpg"
-              alt="ChamDog quadruped mobile manipulator in a vertical hydroponic Korean melon greenhouse"
-              class="aspect-[3/4] w-full rounded-sm bg-ink-100 object-cover"
-              loading="eager"
-            />
-            <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-500">
-              ChamDog quadruped mobile manipulator (Ghost Robotics Vision 60 with 6-DoF arm) in a vertical hydroponic Korean melon greenhouse.
-            </figcaption>
-          </figure>
+          <div class="grid grid-cols-1 sm:grid-cols-[1400fr_1647fr] gap-x-4 gap-y-5">
+            {
+              primaryHeroPhoto && (
+                <figure>
+                  <div class="border border-ink-200/80 bg-ink-50">
+                    <img
+                      src={primaryHeroPhoto.src}
+                      alt={primaryHeroPhoto.alt}
+                      width="1200"
+                      height="1647"
+                      class="w-full h-auto block"
+                      loading="eager"
+                    />
+                  </div>
+                  <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                    {primaryHeroPhoto.caption}
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            {
+              secondaryHeroPhoto && (
+                <figure>
+                  <div class="border border-ink-200/80 bg-ink-50">
+                    <img
+                      src={secondaryHeroPhoto.src}
+                      alt={secondaryHeroPhoto.alt}
+                      width="1080"
+                      height="1260"
+                      class="w-full h-auto block"
+                      loading="eager"
+                    />
+                  </div>
+                  <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                    {secondaryHeroPhoto.caption}
+                  </figcaption>
+                </figure>
+              )
+            }
+
+            {
+              groupHeroPhoto && (
+                <figure class="sm:col-span-2">
+                  <div class="border border-ink-200/80 bg-ink-50">
+                    <img
+                      src={groupHeroPhoto.src}
+                      alt={groupHeroPhoto.alt}
+                      width="1800"
+                      height="947"
+                      class="w-full h-auto block"
+                      loading="eager"
+                    />
+                  </div>
+                  <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                    {groupHeroPhoto.caption}
+                  </figcaption>
+                </figure>
+              )
+            }
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. RESEARCH AREAS (3 : 9 ASYMMETRIC SWISS GRID) -->
+  <!-- 2. RESEARCH AREAS (2x2 ACADEMIC FIGURE PLATE GRID) -->
   <section class="py-16 lg:py-20 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <div class="lg:col-span-3">
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-ink-200">
+        <div>
+          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
+            CORE RESEARCH THRUSTS
+          </p>
+          <h2 class="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-ink-950">
             Research Areas
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-500">
-            Robotics, crop perception, greenhouse modeling, and field sensing systems.
+          <p class="mt-1.5 text-sm leading-relaxed text-ink-500">
+            System architectures across legged harvesting robotics, multi-camera perception, greenhouse co-simulation, and off-grid sensing.
           </p>
-          <a
-            href="/research/"
-            class="mt-4 inline-block text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors"
-          >
-            Research &amp; Platforms &rarr;
-          </a>
         </div>
-
-        <div class="lg:col-span-9 divide-y divide-ink-200 border-t border-ink-200">
-          {
-            siteConfig.pillars.map((pillar) => (
-              <article class="py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-2 sm:gap-4">
-                <span class="font-mono text-xs font-medium text-ink-400 pt-1">
-                  {pillar.code}
-                </span>
-                <div>
-                  <h3 class="text-base sm:text-[17px] font-semibold tracking-[-0.015em] text-ink-950">
-                    {pillar.title}
-                  </h3>
-                  <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
-                    {pillar.description}
-                  </p>
-                  <p class="mt-2.5 text-xs text-ink-500">
-                    {pillar.keywords.join(' · ')}
-                  </p>
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. FIELD ROBOTICS & EXPERIMENTAL DEPLOYMENTS (7 : 5 PHOTO SPREAD) -->
-  <section class="py-16 lg:py-20 border-b border-ink-200 bg-white">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-8">
-        <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-          Field Robotics &amp; Experimental Deployments
-        </h2>
         <a
-          href="/gallery/"
-          class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors"
+          href="/research/"
+          class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
         >
-          Field Archive &amp; Gallery &rarr;
+          Research &amp; Platforms &rarr;
         </a>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left 7 Columns -->
-        <figure class="lg:col-span-7">
-          <img
-            src="/images/gallery/chamoe-greenhouse-field.jpg"
-            alt="Quadruped robot locomotion and RGB-D crop data acquisition in a commercial Korean melon greenhouse in Seongju"
-            class="aspect-[4/3] w-full rounded-sm bg-ink-100 object-cover"
-            loading="lazy"
-          />
-          <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-500">
-            Quadruped field locomotion, aisle segmentation, and RGB-D vision data acquisition in a vertical Korean melon greenhouse in Seongju, Gyeongsangbuk-do.
-          </figcaption>
-        </figure>
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
+        {
+          siteConfig.pillars.map((pillar) => (
+            <article class="flex flex-col">
+              <div class="mb-3.5">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="font-mono text-xs font-medium text-brand-700">
+                    {pillar.code}
+                  </span>
+                  <h3 class="text-lg font-semibold tracking-[-0.015em] text-ink-950">
+                    <a
+                      href={`/research/#${pillar.id}`}
+                      class="hover:text-brand-700 transition-colors"
+                    >
+                      {pillar.title}
+                    </a>
+                  </h3>
+                </div>
+                <p class="mt-0.5 text-xs font-medium text-ink-500">
+                  {pillar.subtitle}
+                </p>
+              </div>
 
-        <!-- Right 5 Columns: 2-Tier Documentary Stack -->
-        <div class="lg:col-span-5 space-y-7">
-          <figure>
-            <img
-              src="/images/gallery/cigr-2026-turin-oral.jpg"
-              alt="Oral presentation at CIGR-EurAgEng World Congress 2026 in Turin, Italy"
-              class="aspect-[16/10] w-full rounded-sm bg-ink-100 object-cover"
-              loading="lazy"
-            />
-            <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-500">
-              Oral presentation on Jetson AGX Orin DLA multi-camera perception at CIGR&ndash;EurAgEng World Congress 2026 in Turin, Italy.
-            </figcaption>
-          </figure>
+              <figure>
+                <div class="border border-ink-200/80 bg-white p-3 sm:p-4">
+                  <div class="flex min-h-[9.5rem] sm:h-52 items-center justify-center bg-white">
+                    <img
+                      src={pillar.figure}
+                      alt={pillar.title}
+                      class="max-h-52 w-full h-auto object-contain block"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+                <figcaption class="mt-2 font-mono text-[11px] leading-relaxed text-ink-500">
+                  {pillar.figureCaption}
+                </figcaption>
+              </figure>
 
-          <figure>
-            <img
-              src="/images/gallery/pest-monitoring.jpg"
-              alt="Off-grid automated yellow sticky-trap camera unit and deep-learning pest scouting system"
-              class="aspect-[16/10] w-full rounded-sm bg-ink-100 object-cover object-[52%_38%]"
-              loading="lazy"
-            />
-            <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-500">
-              Off-grid yellow sticky-trap imaging hardware and deep-learning insect scouting system deployed for greenhouse pest monitoring.
-            </figcaption>
-          </figure>
-        </div>
+              <p class="mt-3 text-sm leading-relaxed text-ink-600">
+                {pillar.description}
+              </p>
+
+              <p class="mt-2.5 font-mono text-[11px] text-ink-500">
+                {pillar.keywords.join(' · ')}
+              </p>
+            </article>
+          ))
+        }
       </div>
     </div>
   </section>
 
-  <!-- 4. SELECTED PUBLICATIONS & RECENT HIGHLIGHTS (7 : 5 EDITORIAL LISTS) -->
+  <!-- 3. SELECTED PUBLICATIONS (TOP 6) & RECENT HIGHLIGHTS (7 : 5 EDITORIAL LISTS) -->
   <section class="py-16 lg:py-20 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
@@ -310,12 +406,17 @@ const recentHighlights: HighlightEntry[] = [
                     <p class="mt-1 text-xs leading-relaxed text-ink-600">
                       {pub.authors.map((author, idx) => {
                         const labMember = isLabAuthor(author, pub.labAuthors);
-                        const corr = isCorresponding(author, pub.correspondingAuthors);
+                        const corr = isCorresponding(
+                          author,
+                          pub.correspondingAuthors
+                        );
                         return (
                           <>
                             <span
                               class:list={[
-                                labMember ? 'font-medium text-ink-950' : 'text-ink-600',
+                                labMember
+                                  ? 'font-medium text-ink-950'
+                                  : 'text-ink-600',
                               ]}
                             >
                               {author}
@@ -334,7 +435,8 @@ const recentHighlights: HighlightEntry[] = [
                       )}
                       {externalHref && (
                         <>
-                          {' '}&middot;{' '}
+                          {' '}
+                          &middot;{' '}
                           <a
                             href={externalHref}
                             target="_blank"
@@ -363,7 +465,7 @@ const recentHighlights: HighlightEntry[] = [
               href="/gallery/"
               class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
             >
-              Gallery &rarr;
+              Field Archive &rarr;
             </a>
           </div>
 
@@ -380,22 +482,25 @@ const recentHighlights: HighlightEntry[] = [
                   <p class="mt-1 text-xs leading-relaxed text-ink-600">
                     {item.organization}
                   </p>
-                  <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
-                    {item.recipients}
-                    {item.href && (
-                      <>
-                        {' '}&middot;{' '}
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors"
-                        >
-                          DOI &#8599;
-                        </a>
-                      </>
-                    )}
-                  </p>
+                  {item.recipients && (
+                    <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                      {item.recipients}
+                      {item.href && (
+                        <>
+                          {' '}
+                          &middot;{' '}
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors"
+                          >
+                            {item.hrefLabel || 'DOI'} &#8599;
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  )}
                 </article>
               ))
             }
@@ -405,27 +510,14 @@ const recentHighlights: HighlightEntry[] = [
     </div>
   </section>
 
-  <!-- 5. PROSPECTIVE STUDENTS & SPONSORS (5 : 7 CLEAN EDITORIAL GRID) -->
+  <!-- 4. JOINING THE LAB & RESEARCH SPONSORS (2-COLUMN TYPOGRAPHIC LEDGER) -->
   <section class="py-16 lg:py-20 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <!-- Left 5 Columns: Lab Team Photo -->
-        <figure class="lg:col-span-5">
-          <img
-            src="/images/gallery/chamoe-robot-lab.jpg"
-            alt="AgTech Research Lab members and quadruped harvesting testbed at Sejong University"
-            class="aspect-[16/10] w-full rounded-sm bg-ink-100 object-cover object-[50%_32%]"
-            loading="lazy"
-          />
-          <figcaption class="mt-2.5 text-xs leading-relaxed text-ink-500">
-            AgTech Research Lab members at Sejong University, Seoul.
-          </figcaption>
-        </figure>
-
-        <!-- Right 7 Columns: Recruiting & Sponsors -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left 7 Columns: Recruiting & Contact -->
         <div class="lg:col-span-7">
           <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
-            Open Opportunities
+            OPEN OPPORTUNITIES
           </p>
 
           <h2 class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink-950 leading-snug">
@@ -438,7 +530,7 @@ const recentHighlights: HighlightEntry[] = [
 
           <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
             <p class="text-ink-700">
-              Contact:{' '}
+              Inquiries:{' '}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
                 class="font-mono text-xs font-medium text-brand-700 hover:text-ink-950 underline underline-offset-4 decoration-ink-300 hover:decoration-ink-950 transition-colors"
@@ -446,19 +538,45 @@ const recentHighlights: HighlightEntry[] = [
                 {siteConfig.contact.email}
               </a>
             </p>
+            <span class="text-xs text-ink-500">
+              {siteConfig.contact.building}, {siteConfig.university}
+            </span>
+          </div>
+
+          <div class="mt-7 border-t border-ink-200 pt-4">
+            <p class="text-xs leading-relaxed text-ink-500">
+              Research supported by{' '}
+              {siteConfig.funders.map((f) => f.acronym).join(', ')}.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Open Research Tracks Ledger -->
+        <div class="lg:col-span-5">
+          <div class="flex items-baseline justify-between mb-3">
+            <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
+              Open Research Tracks
+            </h3>
             <a
               href="/members/"
-              class="text-sm font-medium text-ink-800 hover:text-brand-700 transition-colors"
+              class="text-xs font-medium text-brand-700 hover:text-ink-950 transition-colors"
             >
               People &amp; Alumni &rarr;
             </a>
           </div>
 
-          <div class="mt-7 border-t border-ink-200 pt-4">
-            <p class="text-xs leading-relaxed text-ink-500">
-              Research supported by {siteConfig.funders.map((f) => f.acronym).join(', ')}.
-            </p>
-          </div>
+          <ul class="divide-y divide-ink-200 border-y border-ink-200">
+            {
+              siteConfig.recruiting.tracks.map((track, idx) => (
+                <li class="py-3 flex items-baseline gap-3 text-sm text-ink-800">
+                  <span class="font-mono text-xs text-ink-400">
+                    0{idx + 1}
+                  </span>
+                  <span>{track}</span>
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </div>
     </div>

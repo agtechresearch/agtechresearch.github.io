@@ -13,6 +13,7 @@ export type PublicationType =
 
 export type PresentationFormat =
   | 'journal'
+  | 'workshop'
   | 'proceedings'
   | 'preprint'
   | 'oral'
@@ -32,6 +33,14 @@ export interface ResearchPillar {
   domain: ResearchDomain;
   description: string;
   keywords: string[];
+  figure: string;
+  figureCaption: string;
+}
+
+export interface HeroShowcasePhoto {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
 export interface RoboticPlatform {
@@ -54,6 +63,7 @@ export interface SiteConfig {
   heroTitle: string;
   heroHighlight: string;
   heroDescription: string;
+  heroPhotos: HeroShowcasePhoto[];
   metrics: SiteMetric[];
   pillars: ResearchPillar[];
   platforms: RoboticPlatform[];
@@ -117,12 +127,13 @@ export interface Member {
   photo?: string;
   initials: string;
   researchTopics: string[];
-  highlights?: string[];
   links?: {
+    website?: string;
     email?: string;
     github?: string;
     linkedin?: string;
     scholar?: string;
+    orcid?: string;
   };
 }
 
@@ -154,7 +165,7 @@ export interface Publication {
   correspondingAuthors?: string[];
   venue: string;
   venueDetail?: string;
-  indexing?: 'SCIE' | 'Scopus' | 'IEEE' | 'ASABE' | 'ActaHortic' | 'KCI / Domestic' | 'arXiv';
+  indexing?: 'SCIE' | 'ESCI' | 'Scopus' | 'IEEE' | 'ASABE' | 'ActaHortic' | 'KCI' | 'KCI / Domestic' | 'arXiv';
   domains: ResearchDomain[];
   doi?: string;
   url?: string;
@@ -193,6 +204,7 @@ export interface AwardItem {
 export interface ScholarshipItem {
   id: string;
   year: number;
+  date?: string;
   program: string;
   sponsor: string;
   grantSummary?: string;
@@ -202,6 +214,8 @@ export interface ScholarshipItem {
     note?: string;
   }[];
   description: string;
+  linkUrl?: string;
+  linkLabel?: string;
 }
 
 export type MilestoneCategory =

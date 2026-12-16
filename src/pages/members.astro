@@ -67,6 +67,13 @@ function getMemberLinkEntries(links?: Member['links']): {
 }[] {
   if (!links) return [];
   const entries: { label: string; href: string; external: boolean }[] = [];
+  if (links.website) {
+    entries.push({
+      label: 'Website',
+      href: links.website,
+      external: true,
+    });
+  }
   if (links.email) {
     entries.push({
       label: 'Email',
@@ -78,6 +85,13 @@ function getMemberLinkEntries(links?: Member['links']): {
     entries.push({
       label: 'Scholar',
       href: links.scholar,
+      external: true,
+    });
+  }
+  if (links.orcid) {
+    entries.push({
+      label: 'ORCID',
+      href: links.orcid,
       external: true,
     });
   }
@@ -271,7 +285,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.education.map((edu) => (
-                    <div class="grid grid-cols-[96px_1fr] gap-x-4 py-2">
+                    <div class="grid grid-cols-[128px_1fr] gap-x-4 py-2">
                       <dt class="font-mono text-xs font-medium text-ink-600">
                         {edu.degree}
                       </dt>
@@ -299,7 +313,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.experience.map((exp) => (
-                    <div class="grid grid-cols-[96px_1fr] gap-x-4 py-2">
+                    <div class="grid grid-cols-[128px_1fr] gap-x-4 py-2">
                       <dt class="font-mono text-[11px] tabular-nums text-ink-500 pt-0.5">
                         {exp.period}
                       </dt>
@@ -344,19 +358,41 @@ function getMemberLinkEntries(links?: Member['links']): {
                   return (
                     <article id={member.id}>
                       <!-- Clean 4:5 Portrait or Muted Neutral Initials -->
-                      <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
-                        <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
-                          {member.initials}
-                        </span>
-                        {member.photo && (
-                          <img
-                            src={member.photo}
-                            alt={`${member.name} (${member.koreanName})`}
-                            loading="lazy"
-                            class="absolute inset-0 z-10 h-full w-full object-cover object-top"
-                          />
-                        )}
-                      </div>
+                      {member.links?.website ? (
+                        <a
+                          href={member.links.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${member.name}'s personal website`}
+                          class="group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center transition-colors hover:border-ink-500"
+                        >
+                          <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                            {member.initials}
+                          </span>
+                          {member.photo && (
+                            <img
+                              src={member.photo}
+                              alt={`${member.name} (${member.koreanName})`}
+                              loading="lazy"
+                              class="absolute inset-0 z-10 h-full w-full object-cover object-top"
+                            />
+                          )}
+                        </a>
+                      ) : (
+                        <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
+                          <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                            {member.initials}
+                          </span>
+                          {member.photo && (
+                            <img
+                              src={member.photo}
+                              alt={`${member.name} (${member.koreanName})`}
+                              loading="lazy"
+                              class="absolute inset-0 z-10 h-full w-full object-cover object-top"
+                            />
+                          )}
+                        </div>
+                      )}
 
                       <!-- Understated Caption Text -->
                       <div class="mt-3">
@@ -375,12 +411,6 @@ function getMemberLinkEntries(links?: Member['links']): {
                         <p class="mt-0.5 font-mono text-[11px] tabular-nums text-ink-400">
                           {member.period}
                         </p>
-
-                        {member.highlights && member.highlights.length > 0 && (
-                          <p class="mt-1.5 text-[11px] font-medium text-brand-700">
-                            {member.highlights.join(' · ')}
-                          </p>
-                        )}
 
                         {member.researchTopics.length > 0 && (
                           <p class="mt-1.5 text-xs leading-relaxed text-ink-500">

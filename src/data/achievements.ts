@@ -8,7 +8,7 @@ export const awards: AwardItem[] = [
   {
     id: 'kofst-2026',
     year: 2026,
-    date: '2026',
+    date: '2026.07',
     scope: 'National',
     title: '36th Science and Technology Outstanding Paper Award',
     organization:
@@ -23,14 +23,14 @@ export const awards: AwardItem[] = [
   },
   {
     id: 'autonomous-greenhouse-wur',
-    year: 2022,
-    date: '2022',
+    year: 2020,
+    date: '2020.06',
     scope: 'International',
-    title: 'International Autonomous Greenhouse Challenge — Finalist',
+    title: '2nd International Autonomous Greenhouse Challenge — 3rd Place Overall (Finalist)',
     organization: 'Wageningen University & Research (Netherlands)',
-    recipients: 'Prof. Hyun Kwon Suh & Digilog AI Control Team',
+    recipients: 'Prof. Hyun Kwon Suh & Team DIGILOG',
     description:
-      'Participated as a finalist team demonstrating closed-loop climate and crop management algorithms in the Autonomous Greenhouse Challenge hosted by Wageningen University & Research.',
+      'Achieved 3rd place overall as a finalist team (Team DIGILOG), demonstrating closed-loop climate and crop management algorithms in the 2nd International Autonomous Greenhouse Challenge hosted by Wageningen University & Research.',
     featured: true,
   },
 ];
@@ -39,8 +39,9 @@ export const scholarships: ScholarshipItem[] = [
   {
     id: 'seoul-aitech-2026',
     year: 2026,
-    program: '2026 Seoul AI Tech Research Fellowship (AI Seoul Tech Scholarship)',
-    sponsor: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
+    date: '2026.10',
+    program: '2026 AI Seoul Tech Research Fellowship',
+    sponsor: 'Seoul Metropolitan Government & Seoul Future Foundation',
     grantSummary: 'KRW 40M/yr (Ph.D.) · KRW 20M/yr (M.S.)',
     recipients: [
       {
@@ -51,32 +52,44 @@ export const scholarships: ScholarshipItem[] = [
       {
         name: 'Yoel Kim',
         degree: 'Ph.D. Student',
-        note: '2026 Doctoral Fellow',
+        note: 'Doctoral Fellow',
       },
       {
         name: 'DoHyeon Lee',
         degree: 'M.S. Student',
-        note: '2026 Master’s Fellow',
+        note: 'Master’s Fellow',
       },
     ],
     description:
-      'Three graduate researchers in the lab were selected for the 2026 Seoul AI Tech Research Fellowship supporting graduate research in agricultural robotics, computer vision, and greenhouse modeling.',
+      'Three graduate researchers in the lab were selected for the 2026 AI Seoul Tech Research Fellowship supporting graduate research in agricultural robotics, computer vision, and greenhouse modeling.',
+    linkUrl:
+      'https://pr.sejong.ac.kr/news/people/student.do?mode=view&articleNo=895330&article.offset=20&articleLimit=10',
+    linkLabel: 'Sejong News',
   },
   {
     id: 'seoul-aitech-2025',
     year: 2025,
-    program: '2025 Seoul AI Tech Research Fellowship (AI Seoul Tech Scholarship)',
+    date: '2025.09',
+    program: '2025 AI Seoul Tech Graduate Scholarship',
     sponsor: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
-    grantSummary: 'KRW 40M/yr (Ph.D.)',
+    grantSummary: 'Graduate Research Scholarship (Ph.D. & M.S.)',
     recipients: [
       {
         name: 'Hyeonji Park',
         degree: 'Ph.D. Student',
-        note: '2025 Doctoral Fellow',
+      },
+      {
+        name: 'SeungUn Ha',
+        degree: 'Ph.D. Student',
+      },
+      {
+        name: 'DongSeok Shin',
+        degree: 'M.S. Student',
+        note: 'Representative Scholar Speaker',
       },
     ],
     description:
-      'Doctoral research fellowship awarded by the Seoul Scholarship Foundation for research on quadruped greenhouse harvesting and deep crop growth monitoring.',
+      'Three graduate researchers in the lab (Hyeonji Park, SeungUn Ha, and DongSeok Shin) were selected for the 2025 AI Seoul Tech Graduate Scholarship supporting graduate research in agricultural robotics and greenhouse vision, with DongSeok Shin serving as the representative scholar speaker.',
   },
 ];
 
@@ -102,13 +115,16 @@ export const milestones: MilestoneItem[] = [
     year: 2026,
     date: '2026.10',
     category: 'Scholarship & Fellowship',
-    title: 'Three Researchers Selected for 2026 Seoul AI Tech Research Fellowship',
+    title: 'Three Researchers Selected for 2026 AI Seoul Tech Research Fellowship',
     subtitle: '2026 AI Seoul Tech Scholarship Recipients',
-    organization: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
+    organization: 'Seoul Metropolitan Government & Seoul Future Foundation',
     people: ['Hyeonji Park (Ph.D., 2nd Yr)', 'Yoel Kim (Ph.D.)', 'DoHyeon Lee (M.S.)'],
     badge: 'KRW 40M / 20M Fellowship',
     description:
-      'Three graduate researchers (Hyeonji Park, Yoel Kim, and DoHyeon Lee) were selected for the 2026 Seoul AI Tech Research Fellowship (KRW 40M/yr for Ph.D., KRW 20M/yr for M.S.).',
+      'Three graduate researchers (Hyeonji Park, Yoel Kim, and DoHyeon Lee) were selected for the 2026 AI Seoul Tech Research Fellowship (KRW 40M/yr for Ph.D., KRW 20M/yr for M.S.).',
+    linkUrl:
+      'https://pr.sejong.ac.kr/news/people/student.do?mode=view&articleNo=895330&article.offset=20&articleLimit=10',
+    linkLabel: 'Sejong News',
     featured: true,
   },
   {
@@ -143,17 +159,33 @@ export const milestones: MilestoneItem[] = [
   {
     id: 'milestone-icra-2026-chamdog',
     year: 2026,
-    date: '2026.06',
-    category: 'Field & Robotics',
-    title: 'ChamDog Quadruped Harvester Presented at IEEE ICRA 2026 Agri-Food Robotics Workshop',
-    subtitle: 'End-to-End Legged Mobile Manipulation in Vertical Hydroponic Greenhouses',
-    organization: 'IEEE ICRA 2026 Workshop (Vienna, Austria) & GreenTech Europe',
-    people: ['Hyeonji Park', 'SeungUn Ha', 'DoHyeon Lee', 'DongSeok Shin', 'Prof. Hyun Kwon Suh'],
+    date: '2026.06.01',
+    category: 'Global Conference',
+    title: 'ChamDog Workshop Paper & Poster Pitch at IEEE ICRA 2026',
+    subtitle: 'Workshop on Agricultural Robotics: Dealing with the Complex Agricultural Environment (June 1, 2026)',
+    organization: 'IEEE ICRA 2026 (VIECON Messe Wien, Vienna, Austria)',
+    people: ['Hyeonji Park', 'SeungUn Ha', 'DoHyeon Lee', 'DongSeok Shin', 'Chang Hyeon Baek', 'Mingu Kang', 'Prof. Hyun Kwon Suh'],
     badge: 'IEEE ICRA 2026 Workshop',
     description:
-      'Presented the ChamDog legged mobile manipulator (Ghost Robotics Vision 60 with a 6-DoF arm and 3-finger cutter-gripper) at the IEEE ICRA 2026 Workshop, demonstrating autonomous navigation, visual servoing, and stem cutting in vertical Korean melon greenhouses.',
-    image: '/images/gallery/chamdog-vertical-greenhouse.jpg',
+      'Presented the 4-page peer-reviewed ChamDog workshop paper and poster pitch on June 1, 2026 at the IEEE ICRA 2026 Workshop on Agricultural Robotics in Vienna, covering legged mobile manipulation (Ghost Robotics Vision 60 with a 6-DoF arm and 3-finger cutter-gripper) for autonomous Korean melon harvesting in vertical cultivation.',
+    image: '/images/gallery/icra-2026-vienna.jpg',
+    linkUrl: 'https://agrifoodroboticsworkshop.wordpress.com/icra2026/',
+    linkLabel: 'ICRA Workshop',
     featured: true,
+  },
+  {
+    id: 'milestone-nexton-uav-2026',
+    year: 2026,
+    date: '2026.05',
+    category: 'Field & Robotics',
+    title: 'Autonomous Indoor UAV Field Trials at NextOn Vertical Smart Farm',
+    subtitle: 'Vision-Based Quadrotor Scouting Across Multi-Tier Strawberry Cultivation Aisles',
+    organization: 'NextOn Vertical Smart Farm (Taebaek & Seoul)',
+    people: ['SeungUn Ha', 'Hyeongseo Jeon', 'Prof. Hyun Kwon Suh'],
+    badge: 'Smart Farm UAV Trial',
+    description:
+      'Conducted field validation trials of a vision-based autonomous quadrotor UAV inside NextOn’s commercial multi-tier vertical strawberry farm, evaluating marker-assisted corridor alignment and onboard strawberry growth monitoring in GPS-denied indoor aisles.',
+    image: '/images/gallery/nexton-smartfarm-uav.jpg',
   },
   {
     id: 'milestone-kroc-2026',
@@ -200,13 +232,13 @@ export const milestones: MilestoneItem[] = [
     year: 2025,
     date: '2025.09',
     category: 'Scholarship & Fellowship',
-    title: '2025 Seoul AI Tech Doctoral Research Fellowship Awarded',
-    subtitle: '2025 AI Seoul Tech Scholarship (Ph.D.)',
+    title: 'Three Researchers Selected for 2025 AI Seoul Tech Graduate Scholarship',
+    subtitle: '2025 AI Seoul Tech Scholarship (Ph.D. & M.S.)',
     organization: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
-    people: ['Hyeonji Park (Ph.D. Student)'],
-    badge: 'KRW 40M Fellowship',
+    people: ['Hyeonji Park (Ph.D.)', 'SeungUn Ha (Ph.D.)', 'DongSeok Shin (M.S.)'],
+    badge: 'AI Seoul Tech Scholarship',
     description:
-      'Ph.D. student Hyeonji Park was selected for the 2025 Seoul AI Tech Research Fellowship (KRW 40M/yr) for doctoral work on quadruped greenhouse robotics and deep crop monitoring.',
+      'Three graduate researchers (Hyeonji Park, SeungUn Ha, and DongSeok Shin) received the 2025 AI Seoul Tech Graduate Scholarship for research in agricultural robotics and greenhouse vision, with DongSeok Shin delivering the representative scholar address.',
   },
   {
     id: 'milestone-asabe-2025-toronto',
@@ -282,15 +314,15 @@ export const milestones: MilestoneItem[] = [
   },
   {
     id: 'milestone-wur-greenhouse-challenge',
-    year: 2022,
-    date: '2022.06',
+    year: 2020,
+    date: '2020.06',
     category: 'Award & Honor',
-    title: 'International Autonomous Greenhouse Challenge — Finalist',
+    title: '2nd International Autonomous Greenhouse Challenge — 3rd Place Overall (Finalist)',
     subtitle: 'Autonomous Climate & Crop Management Competition',
     organization: 'Wageningen University & Research (Netherlands)',
-    people: ['Prof. Hyun Kwon Suh', 'Digilog Inc. Team'],
+    people: ['Prof. Hyun Kwon Suh', 'Team DIGILOG'],
     badge: 'Global AI Competition',
     description:
-      'Competed as a finalist team in the Autonomous Greenhouse Challenge hosted by Wageningen University & Research, evaluating closed-loop climate and crop management models.',
+      'Finished 3rd place overall as a finalist team (Team DIGILOG) in the 2nd International Autonomous Greenhouse Challenge hosted by Wageningen University & Research, evaluating closed-loop climate and crop management models.',
   },
 ];
