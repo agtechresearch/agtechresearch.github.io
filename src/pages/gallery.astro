@@ -1,0 +1,682 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { milestones } from '@/data/achievements';
+import type { MilestoneCategory, MilestoneItem } from '@/types/content';
+
+const sortedMilestones = [...milestones].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const years = Array.from(new Set(sortedMilestones.map((m) => m.year))).sort(
+  (a, b) => b - a
+);
+
+const milestonesByYear = years.map((year) => ({
+  year,
+  items: sortedMilestones.filter((m) => m.year === year),
+}));
+
+const categories: { id: 'all' | MilestoneCategory; label: string }[] = [
+  { id: 'all', label: 'All Milestones' },
+  { id: 'Award & Honor', label: 'Awards & Honors' },
+  { id: 'Scholarship & Fellowship', label: 'Fellowships & Scholarships' },
+  { id: 'Patent & Tech Transfer', label: 'Patents & Tech Transfer' },
+  { id: 'Global Conference', label: 'Conferences' },
+  { id: 'Field & Robotics', label: 'Field & Robotics' },
+];
+
+const photoCount = sortedMilestones.filter((m) => Boolean(m.image)).length;
+const awardFellowshipCount = sortedMilestones.filter(
+  (m) =>
+    m.category === 'Award & Honor' || m.category === 'Scholarship & Fellowship'
+).length;
+const ipCount = sortedMilestones.filter(
+  (m) => m.category === 'Patent & Tech Transfer'
+).length;
+const confFieldCount = sortedMilestones.filter(
+  (m) =>
+    m.category === 'Global Conference' || m.category === 'Field & Robotics'
+).length;
+
+const categoryStyles: Record<
+  MilestoneCategory,
+  {
+    pill: string;
+    topAccent: string;
+    noImageBg: string;
+    iconColor: string;
+  }
+> = {
+  'Award & Honor': {
+    pill: 'bg-amber-50 text-amber-800 border-amber-200',
+    topAccent: 'border-t-amber-500',
+    noImageBg: 'from-amber-50/90 via-white to-sage-50/50',
+    iconColor: 'text-amber-600 bg-amber-100/80 border-amber-200',
+  },
+  'Scholarship & Fellowship': {
+    pill: 'bg-agri-50 text-agri-800 border-agri-200',
+    topAccent: 'border-t-agri-600',
+    noImageBg: 'from-agri-50/90 via-white to-sage-50/60',
+    iconColor: 'text-agri-700 bg-agri-100/80 border-agri-200',
+  },
+  'Patent & Tech Transfer': {
+    pill: 'bg-robo-50 text-robo-700 border-robo-200',
+    topAccent: 'border-t-robo-600',
+    noImageBg: 'from-robo-50/90 via-white to-slate-50',
+    iconColor: 'text-robo-700 bg-robo-100/80 border-robo-200',
+  },
+  'Global Conference': {
+    pill: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    topAccent: 'border-t-indigo-500',
+    noImageBg: 'from-indigo-50/80 via-white to-slate-50',
+    iconColor: 'text-indigo-700 bg-indigo-100/80 border-indigo-200',
+  },
+  'Field & Robotics': {
+    pill: 'bg-teal-50 text-teal-800 border-teal-200',
+    topAccent: 'border-t-teal-600',
+    noImageBg: 'from-teal-50/80 via-white to-sage-50/50',
+    iconColor: 'text-teal-700 bg-teal-100/80 border-teal-200',
+  },
+};
+
+const countForCategory = (cat: 'all' | MilestoneCategory) =>
+  cat === 'all'
+    ? sortedMilestones.length
+    : sortedMilestones.filter((m) => m.category === cat).length;
+---
+
+<BaseLayout
+  title="Gallery & Milestones — AgTech Research Lab"
+  description="Unified chronicle of awards, research fellowships, patents, technology transfers, global robotics conferences, and field trials at AgTech Research Lab, Sejong University."
+  currentPath="/gallery/"
+>
+  <PageHeader
+    badge="GALLERY & MILESTONES"
+    title="Achievements, Honors & Field Chronicles"
+    subtitle="A unified record of our national awards, competitive fellowships, patents, technology transfers, international conferences, and greenhouse robotics deployments—paired with photos from the field."
+  />
+
+  <!-- Summary Stat Bar -->
+  <section class="border-b border-slate-200/80 bg-white py-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="rounded-xl border border-amber-200/80 bg-amber-50/40 px-4 py-3.5">
+          <div class="font-mono text-2xl font-extrabold text-slate-900">
+            {awardFellowshipCount}
+          </div>
+          <div class="mt-0.5 text-xs font-bold text-slate-800">
+            Awards &amp; Fellowships
+          </div>
+          <div class="font-mono text-[11px] text-slate-500">
+            KOFST Best Paper &middot; 4 Seoul AI Tech Fellows
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-robo-200/80 bg-robo-50/40 px-4 py-3.5">
+          <div class="font-mono text-2xl font-extrabold text-slate-900">
+            {ipCount}
+          </div>
+          <div class="mt-0.5 text-xs font-bold text-slate-800">
+            IP &amp; Tech Transfer Records
+          </div>
+          <div class="font-mono text-[11px] text-slate-500">
+            Industry BEV Licensing &amp; Core Patents
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-agri-200/80 bg-agri-50/40 px-4 py-3.5">
+          <div class="font-mono text-2xl font-extrabold text-slate-900">
+            {confFieldCount}
+          </div>
+          <div class="mt-0.5 text-xs font-bold text-slate-800">
+            Conferences &amp; Field Trials
+          </div>
+          <div class="font-mono text-[11px] text-slate-500">
+            ICRA &middot; CIGR Turin &middot; ASABE &middot; KRoC
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5">
+          <div class="font-mono text-2xl font-extrabold text-slate-900">
+            {photoCount}
+          </div>
+          <div class="mt-0.5 text-xs font-bold text-slate-800">
+            Visual Photo Chronicles
+          </div>
+          <div class="font-mono text-[11px] text-slate-500">
+            Click any photo to open Lightbox
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Category & Photo Filter Bar -->
+  <div class="sticky top-20 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Filter milestones by category">
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-cat-btn={cat.id}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+                  idx === 0
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900',
+                ]}
+              >
+                <span>{cat.label}</span>
+                <span
+                  data-cat-count
+                  class:list={[
+                    'rounded-full px-1.5 py-0.2 font-mono text-[10px]',
+                    idx === 0 ? 'bg-white/20 text-white' : 'bg-white text-slate-500',
+                  ]}
+                >
+                  {countForCategory(cat.id)}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Right Controls: Photos Only Toggle + Live Count -->
+        <div class="flex items-center justify-between gap-3 lg:justify-end">
+          <button
+            id="photos-only-toggle"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-agri-600/50 hover:bg-agri-50/50"
+          >
+            <svg
+              class="h-3.5 w-3.5 text-agri-700"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span>With Photos Only</span>
+          </button>
+
+          <span id="milestone-visible-count" class="font-mono text-xs text-slate-500">
+            Showing {sortedMilestones.length} of {sortedMilestones.length}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Year-Grouped Milestones & Photo Grid -->
+  <section class="bg-slate-50/60 py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+      {
+        milestonesByYear.map(({ year, items }) => (
+          <div data-year-group={year} class="space-y-6">
+            <!-- Year Header -->
+            <div class="flex items-center gap-4">
+              <div class="inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-4 py-2 shadow-sm">
+                <span class="h-2.5 w-2.5 rounded-full bg-agri-600" aria-hidden="true" />
+                <h2 class="font-mono text-xl font-extrabold tracking-tight text-slate-900">
+                  {year}
+                </h2>
+                <span
+                  data-year-count
+                  class="rounded-full bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-600"
+                >
+                  {items.length}
+                </span>
+              </div>
+              <div class="h-px flex-1 bg-slate-200" aria-hidden="true" />
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {items.map((item: MilestoneItem) => {
+                const st = categoryStyles[item.category];
+                const hasPhoto = Boolean(item.image);
+                return (
+                  <article
+                    id={item.id}
+                    data-milestone-card
+                    data-category={item.category}
+                    data-has-photo={hasPhoto ? 'true' : 'false'}
+                    class:list={[
+                      'group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 border-t-4 bg-white shadow-card transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover',
+                      st.topAccent,
+                    ]}
+                  >
+                    <div>
+                      {hasPhoto ? (
+                        <button
+                          type="button"
+                          data-lb-trigger
+                          data-lb-image={item.image}
+                          data-lb-title={item.title}
+                          data-lb-date={item.date}
+                          data-lb-org={item.organization || ''}
+                          data-lb-category={item.category}
+                          data-lb-description={item.description}
+                          class="relative block aspect-[16/10] w-full overflow-hidden bg-slate-900 text-left focus:outline-none"
+                          aria-label={`Expand photo for ${item.title}`}
+                        >
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            loading="lazy"
+                            class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                          />
+                          <div
+                            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent"
+                            aria-hidden="true"
+                          />
+
+                          <!-- Top Badges on Photo -->
+                          <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span
+                              class:list={[
+                                'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold shadow-sm backdrop-blur-sm',
+                                st.pill,
+                              ]}
+                            >
+                              {item.category}
+                            </span>
+
+                            <span class="inline-flex items-center gap-1 rounded-full bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-sm">
+                              <svg
+                                class="h-3 w-3 text-robo-400"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.2"
+                              >
+                                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                              </svg>
+                              <span>Zoom</span>
+                            </span>
+                          </div>
+
+                          <!-- Bottom Date & Badge on Photo -->
+                          <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold text-white">
+                              {item.date}
+                            </span>
+                            {item.badge && (
+                              <span class="rounded-md border border-white/20 bg-white/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      ) : (
+                        <div
+                          class:list={[
+                            'border-b border-slate-100 bg-gradient-to-br p-5 pb-4',
+                            st.noImageBg,
+                          ]}
+                        >
+                          <div class="flex items-start justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                              <span
+                                class:list={[
+                                  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                                  st.pill,
+                                ]}
+                              >
+                                {item.category}
+                              </span>
+                              <span class="font-mono text-xs font-bold text-slate-500">
+                                {item.date}
+                              </span>
+                            </div>
+
+                            <div
+                              class:list={[
+                                'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border',
+                                st.iconColor,
+                              ]}
+                            >
+                              {item.category === 'Award & Honor' && (
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                  <circle cx="12" cy="8" r="6" />
+                                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                                </svg>
+                              )}
+                              {item.category === 'Scholarship & Fellowship' && (
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                              )}
+                              {item.category === 'Patent & Tech Transfer' && (
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                  <path d="M14 2v6h6M9 15l2 2 4-4" />
+                                </svg>
+                              )}
+                              {(item.category === 'Global Conference' || item.category === 'Field & Robotics') && (
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                  <circle cx="12" cy="12" r="10" />
+                                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                              )}
+                            </div>
+                          </div>
+
+                          {item.badge && (
+                            <div class="mt-3">
+                              <span class="inline-flex items-center rounded-md border border-slate-200/90 bg-white px-2.5 py-0.5 font-mono text-[11px] font-bold text-slate-800 shadow-sm">
+                                ★ {item.badge}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      <!-- Card Body -->
+                      <div class="p-5 space-y-2.5">
+                        {item.organization && (
+                          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-agri-700">
+                            {item.organization}
+                          </p>
+                        )}
+
+                        <h3 class="text-base sm:text-[1.05rem] font-extrabold leading-snug text-slate-900">
+                          {item.title}
+                        </h3>
+
+                        {item.subtitle && (
+                          <p class="text-xs font-semibold text-slate-600">
+                            {item.subtitle}
+                          </p>
+                        )}
+
+                        <p class="text-xs sm:text-sm leading-relaxed text-slate-600">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Card Footer: People & Optional Link -->
+                    <div class="border-t border-slate-100 bg-slate-50/50 px-5 py-3.5 space-y-2.5">
+                      {item.people && item.people.length > 0 && (
+                        <div class="flex flex-wrap gap-1.5">
+                          {item.people.map((person) => (
+                            <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                              {person}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {item.linkUrl && (
+                        <div>
+                          <a
+                            href={item.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 text-xs font-bold text-robo-600 hover:text-robo-700"
+                          >
+                            <span>{item.linkLabel || 'View Details'}</span>
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                              <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
+
+      <!-- Empty State -->
+      <div
+        id="gallery-empty-state"
+        class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center"
+      >
+        <p class="text-base font-bold text-slate-800">
+          No milestones match the active filter.
+        </p>
+        <p class="mt-1 text-sm text-slate-500">
+          Try switching back to All Milestones or turning off the With Photos Only filter.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Photo Lightbox Modal -->
+  <div
+    id="gallery-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Milestone photo viewer"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+  >
+    <button
+      id="lb-close"
+      type="button"
+      aria-label="Close photo viewer"
+      class="absolute top-4 right-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button
+      id="lb-prev"
+      type="button"
+      aria-label="Previous photo"
+      class="absolute left-3 sm:left-6 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m15 19-7-7 7-7" />
+      </svg>
+    </button>
+
+    <button
+      id="lb-next"
+      type="button"
+      aria-label="Next photo"
+      class="absolute right-3 sm:right-6 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="m9 5 7 7-7 7" />
+      </svg>
+    </button>
+
+    <div
+      id="lb-content"
+      class="relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-900 shadow-2xl"
+    >
+      <div class="relative flex min-h-[260px] max-h-[65vh] items-center justify-center bg-black">
+        <img
+          id="lb-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          class="max-h-[65vh] w-auto max-w-full object-contain"
+        />
+      </div>
+
+      <div class="p-5 sm:p-6 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span
+              id="lb-category"
+              class="rounded-md bg-agri-500/20 px-2.5 py-0.5 font-semibold text-agri-200 ring-1 ring-inset ring-agri-500/40"
+            ></span>
+            <span id="lb-date" class="font-mono font-semibold text-slate-300"></span>
+            <span class="text-slate-500">&middot;</span>
+            <span id="lb-org" class="text-slate-300"></span>
+          </div>
+          <span id="lb-counter" class="font-mono text-xs text-slate-400"></span>
+        </div>
+
+        <h3 id="lb-title" class="mt-2 text-lg font-bold text-white sm:text-xl"></h3>
+        <p id="lb-desc" class="mt-1.5 text-xs sm:text-sm leading-relaxed text-slate-300"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function initGalleryPage() {
+      const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-cat-btn]');
+      const photosToggle = document.getElementById('photos-only-toggle');
+      const cards = document.querySelectorAll<HTMLElement>('[data-milestone-card]');
+      const yearGroups = document.querySelectorAll<HTMLElement>('[data-year-group]');
+      const visibleCountEl = document.getElementById('milestone-visible-count');
+      const emptyState = document.getElementById('gallery-empty-state');
+
+      let activeCategory = 'all';
+      let photosOnly = false;
+
+      function applyFilters() {
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category || '';
+          const hasPhoto = card.dataset.hasPhoto === 'true';
+          const matchCat = activeCategory === 'all' || cat === activeCategory;
+          const matchPhoto = !photosOnly || hasPhoto;
+          const visible = matchCat && matchPhoto;
+          card.classList.toggle('hidden', !visible);
+          if (visible) shown += 1;
+        });
+
+        yearGroups.forEach((group) => {
+          const visibleInYear = group.querySelectorAll('[data-milestone-card]:not(.hidden)').length;
+          group.classList.toggle('hidden', visibleInYear === 0);
+          const countEl = group.querySelector('[data-year-count]');
+          if (countEl) countEl.textContent = String(visibleInYear);
+        });
+
+        if (visibleCountEl) {
+          visibleCountEl.textContent = `Showing ${shown} of ${cards.length}`;
+        }
+        emptyState?.classList.toggle('hidden', shown > 0);
+      }
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.catBtn || 'all';
+          catButtons.forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-selected', selected ? 'true' : 'false');
+            b.className = selected
+              ? 'inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all'
+              : 'inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-all hover:bg-slate-200/80 hover:text-slate-900';
+            const badge = b.querySelector('[data-cat-count]');
+            if (badge) {
+              badge.className = selected
+                ? 'rounded-full bg-white/20 px-1.5 py-0.2 font-mono text-[10px] text-white'
+                : 'rounded-full bg-white px-1.5 py-0.2 font-mono text-[10px] text-slate-500';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      photosToggle?.addEventListener('click', () => {
+        photosOnly = !photosOnly;
+        photosToggle.setAttribute('aria-pressed', String(photosOnly));
+        photosToggle.className = photosOnly
+          ? 'inline-flex items-center gap-2 rounded-full border border-agri-700 bg-agri-700 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition'
+          : 'inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-agri-600/50 hover:bg-agri-50/50';
+        const svg = photosToggle.querySelector('svg');
+        if (svg) {
+          svg.setAttribute('class', photosOnly ? 'h-3.5 w-3.5 text-white' : 'h-3.5 w-3.5 text-agri-700');
+        }
+        applyFilters();
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbContent = document.getElementById('lb-content');
+      const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
+      const lbTitle = document.getElementById('lb-title');
+      const lbDate = document.getElementById('lb-date');
+      const lbOrg = document.getElementById('lb-org');
+      const lbCategory = document.getElementById('lb-category');
+      const lbDesc = document.getElementById('lb-desc');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbClose = document.getElementById('lb-close');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      const allTriggers = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-lb-trigger]')
+      );
+      let currentIdx = 0;
+
+      const getVisibleTriggers = () =>
+        allTriggers.filter((t) => !t.closest('[data-milestone-card]')?.classList.contains('hidden'));
+
+      function renderLb(list: HTMLButtonElement[], idx: number) {
+        if (!list.length || !lbImg) return;
+        currentIdx = (idx + list.length) % list.length;
+        const t = list[currentIdx];
+        lbImg.src = t.dataset.lbImage || '';
+        lbImg.alt = t.dataset.lbTitle || '';
+        if (lbTitle) lbTitle.textContent = t.dataset.lbTitle || '';
+        if (lbDate) lbDate.textContent = t.dataset.lbDate || '';
+        if (lbOrg) lbOrg.textContent = t.dataset.lbOrg || '';
+        if (lbCategory) lbCategory.textContent = t.dataset.lbCategory || '';
+        if (lbDesc) lbDesc.textContent = t.dataset.lbDescription || '';
+        if (lbCounter) lbCounter.textContent = `${currentIdx + 1} / ${list.length}`;
+        const multi = list.length > 1;
+        lbPrev?.classList.toggle('hidden', !multi);
+        lbNext?.classList.toggle('hidden', !multi);
+      }
+
+      function openLb(trigger: HTMLButtonElement) {
+        if (!lightbox) return;
+        const list = getVisibleTriggers();
+        renderLb(list, Math.max(0, list.indexOf(trigger)));
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      allTriggers.forEach((t) => t.addEventListener('click', () => openLb(t)));
+      lbClose?.addEventListener('click', closeLb);
+      lbPrev?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLb(getVisibleTriggers(), currentIdx - 1);
+      });
+      lbNext?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderLb(getVisibleTriggers(), currentIdx + 1);
+      });
+      lightbox?.addEventListener('click', (e) => {
+        if (lbContent && !lbContent.contains(e.target as Node)) closeLb();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') renderLb(getVisibleTriggers(), currentIdx - 1);
+        if (e.key === 'ArrowRight') renderLb(getVisibleTriggers(), currentIdx + 1);
+      });
+    }
+
+    initGalleryPage();
+  </script>
+</BaseLayout>
