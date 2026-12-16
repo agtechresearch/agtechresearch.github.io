@@ -37,6 +37,26 @@
   }
 }
 
+@layer utilities {
+  .outline-brand-400 {
+    outline-color: #2dd4bf;
+  }
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+[data-pub-format-tab]:focus-visible,
+[data-format-btn]:focus-visible,
+[data-gallery-tab]:focus-visible,
+#members-anchor-bar a:focus-visible {
+  outline-offset: -2px;
+}
+
 details > summary {
   list-style: none;
 }
@@ -68,6 +88,7 @@ details > summary::-webkit-details-marker {
   #gallery-controls,
   #research-toc,
   #gallery-lightbox,
+  #figure-lightbox,
   #bibtex-toast,
   [data-copy-bibtex] {
     display: none !important;

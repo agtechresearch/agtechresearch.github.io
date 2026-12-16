@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import FigureLightbox from '@/components/FigureLightbox.astro';
 import { siteConfig } from '@/data/site';
 import { projects } from '@/data/projects';
 import { getPublicImageDimensions } from '@/utils/imageMeta';
@@ -68,8 +69,9 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
 
         <div class="lg:col-span-9 divide-y divide-ink-200 border-t border-ink-200">
           {
-            siteConfig.pillars.map((pillar) => {
+            siteConfig.pillars.map((pillar, idx) => {
               const figDims = getPublicImageDimensions(pillar.figure);
+              const figLabel = `Fig. ${idx + 1} · System Architecture`;
               return (
                 <article
                   id={pillar.id}
@@ -91,8 +93,18 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                       {pillar.description}
                     </p>
 
-                    <figure class="mt-5">
-                      <div class="border border-ink-200/80 bg-white p-4 sm:p-5">
+                    <figure class="mt-5 group">
+                      <button
+                        type="button"
+                        data-fig-trigger
+                        data-fig-src={pillar.figure}
+                        data-fig-alt={pillar.title}
+                        data-fig-label={figLabel}
+                        data-fig-title={pillar.title}
+                        data-fig-caption={pillar.figureCaption}
+                        aria-label={`Enlarge Fig. ${idx + 1}: ${pillar.title}`}
+                        class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white p-4 sm:p-5 transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                      >
                         <img
                           src={pillar.figure}
                           alt={pillar.title}
@@ -102,9 +114,18 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                           loading="lazy"
                           decoding="async"
                         />
-                      </div>
+                      </button>
                       <figcaption class="mt-2 font-mono text-[11px] leading-relaxed text-ink-500">
-                        {pillar.figureCaption}
+                        {pillar.figureCaption}{' '}
+                        <button
+                          type="button"
+                          data-fig-proxy
+                          tabindex="-1"
+                          aria-hidden="true"
+                          class="no-print inline-flex items-center font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                        >
+                          Enlarge&nbsp;&#8599;
+                        </button>
                       </figcaption>
                     </figure>
 
@@ -126,12 +147,14 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-3">
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-            Platforms &amp; Simulation
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-500">
-            Experimental robots and off-grid sensing hardware validated in commercial crop facilities alongside physics and thermodynamic simulators.
-          </p>
+          <div class="lg:sticky lg:top-24">
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+              Platforms &amp; Simulation
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-500">
+              Experimental robots and off-grid sensing hardware validated in commercial crop facilities alongside physics and thermodynamic simulators.
+            </p>
+          </div>
         </div>
 
         <div class="lg:col-span-9 space-y-12">
@@ -147,27 +170,51 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     const imgDims = platform.image
                       ? getPublicImageDimensions(platform.image)
                       : undefined;
+                    const captionText =
+                      platform.imageCaption ||
+                      `${platform.name} (${platform.category}).`;
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-6 items-start"
                       >
-                        <figure class="w-full sm:max-w-[240px]">
-                          <div class="border border-ink-200/80 bg-ink-50">
-                            <img
-                              src={platform.image}
-                              alt={platform.name}
-                              width={imgDims?.width}
-                              height={imgDims?.height}
-                              class="w-full h-auto block"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          </div>
-                          <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                            {platform.imageCaption || `${platform.name} (${platform.category}).`}
-                          </figcaption>
-                        </figure>
+                        {platform.image && (
+                          <figure class="w-full group">
+                            <button
+                              type="button"
+                              data-fig-trigger
+                              data-fig-src={platform.image}
+                              data-fig-alt={platform.name}
+                              data-fig-label={`Field Hardware · ${platform.category}`}
+                              data-fig-title={platform.name}
+                              data-fig-caption={captionText}
+                              aria-label={`Enlarge photograph: ${platform.name}`}
+                              class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-ink-50 transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                            >
+                              <img
+                                src={platform.image}
+                                alt={platform.name}
+                                width={imgDims?.width}
+                                height={imgDims?.height}
+                                class="w-full h-auto block"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </button>
+                            <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                              {captionText}{' '}
+                              <button
+                                type="button"
+                                data-fig-proxy
+                                tabindex="-1"
+                                aria-hidden="true"
+                                class="no-print inline-flex items-center font-mono font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                              >
+                                Enlarge&nbsp;&#8599;
+                              </button>
+                            </figcaption>
+                          </figure>
+                        )}
 
                         <div>
                           <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
@@ -210,14 +257,27 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     const imgDims = platform.image
                       ? getPublicImageDimensions(platform.image)
                       : undefined;
+                    const captionText =
+                      platform.imageCaption ||
+                      `${platform.name} (${platform.category}).`;
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[320px_1fr] lg:grid-cols-[340px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[280px_1fr] md:grid-cols-[360px_1fr] lg:grid-cols-[400px_1fr] gap-6 items-start"
                       >
                         {platform.image && (
-                          <figure class="w-full">
-                            <div class="border border-ink-200/80 bg-white">
+                          <figure class="w-full group">
+                            <button
+                              type="button"
+                              data-fig-trigger
+                              data-fig-src={platform.image}
+                              data-fig-alt={platform.name}
+                              data-fig-label={`Simulation Framework · ${platform.category}`}
+                              data-fig-title={platform.name}
+                              data-fig-caption={captionText}
+                              aria-label={`Enlarge simulation figure: ${platform.name}`}
+                              class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                            >
                               <img
                                 src={platform.image}
                                 alt={platform.name}
@@ -227,12 +287,19 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                                 loading="lazy"
                                 decoding="async"
                               />
-                            </div>
-                            {platform.imageCaption && (
-                              <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                                {platform.imageCaption}
-                              </figcaption>
-                            )}
+                            </button>
+                            <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                              {captionText}{' '}
+                              <button
+                                type="button"
+                                data-fig-proxy
+                                tabindex="-1"
+                                aria-hidden="true"
+                                class="no-print inline-flex items-center font-mono font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                              >
+                                Enlarge&nbsp;&#8599;
+                              </button>
+                            </figcaption>
                           </figure>
                         )}
 
@@ -274,12 +341,14 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-3">
-          <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-            Sponsored Grants
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-500">
-            National, regional, and collaborative R&amp;D programs supporting our research.
-          </p>
+          <div class="lg:sticky lg:top-24">
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+              Sponsored Grants
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink-500">
+              National, regional, and collaborative R&amp;D programs supporting our research.
+            </p>
+          </div>
         </div>
 
         <div class="lg:col-span-9 space-y-10">
@@ -366,4 +435,6 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
       </div>
     </div>
   </section>
+
+  <FigureLightbox />
 </BaseLayout>

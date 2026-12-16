@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import FigureLightbox from '@/components/FigureLightbox.astro';
 import { siteConfig } from '@/data/site';
 import { publications } from '@/data/publications';
 import { awards, milestones, scholarships } from '@/data/achievements';
@@ -311,8 +312,9 @@ const ipHighlights: HighlightEntry[] = milestones
 
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
         {
-          siteConfig.pillars.map((pillar) => {
+          siteConfig.pillars.map((pillar, idx) => {
             const figDims = getPublicImageDimensions(pillar.figure);
+            const figLabel = `Fig. ${idx + 1} · System Architecture`;
             return (
               <article class="flex flex-col">
                 <div class="mb-3.5">
@@ -334,22 +336,39 @@ const ipHighlights: HighlightEntry[] = milestones
                   </p>
                 </div>
 
-                <figure>
-                  <div class="border border-ink-200/80 bg-white p-3 sm:p-4">
-                    <div class="flex min-h-[9.5rem] sm:h-52 items-center justify-center bg-white">
-                      <img
-                        src={pillar.figure}
-                        alt={pillar.title}
-                        width={figDims?.width}
-                        height={figDims?.height}
-                        class="max-h-52 w-full h-auto object-contain block"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
+                <figure class="group">
+                  <button
+                    type="button"
+                    data-fig-trigger
+                    data-fig-src={pillar.figure}
+                    data-fig-alt={pillar.title}
+                    data-fig-label={figLabel}
+                    data-fig-title={pillar.title}
+                    data-fig-caption={pillar.figureCaption}
+                    aria-label={`Enlarge Fig. ${idx + 1}: ${pillar.title}`}
+                    class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white p-3 sm:p-4 transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                  >
+                    <img
+                      src={pillar.figure}
+                      alt={pillar.title}
+                      width={figDims?.width}
+                      height={figDims?.height}
+                      class="w-full h-auto max-h-64 object-contain mx-auto block"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
                   <figcaption class="mt-2 font-mono text-[11px] leading-relaxed text-ink-500">
-                    {pillar.figureCaption}
+                    {pillar.figureCaption}{' '}
+                    <button
+                      type="button"
+                      data-fig-proxy
+                      tabindex="-1"
+                      aria-hidden="true"
+                      class="no-print inline-flex items-center font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                    >
+                      Enlarge&nbsp;&#8599;
+                    </button>
                   </figcaption>
                 </figure>
 
@@ -658,4 +677,6 @@ const ipHighlights: HighlightEntry[] = milestones
       </div>
     </div>
   </section>
+
+  <FigureLightbox />
 </BaseLayout>

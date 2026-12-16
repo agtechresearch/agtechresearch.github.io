@@ -438,7 +438,6 @@ export const milestones: MilestoneItem[] = [
       'Yoel Kim',
       'DongSeok Shin',
       'DoHyeon Lee',
-      'EunGyu Lee',
       'GBARES Co-Inventors',
     ],
     badge: 'Patent Application',

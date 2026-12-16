@@ -377,7 +377,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       id="lb-close"
       type="button"
       aria-label="Close photograph viewer"
-      class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer"
+      class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer"
     >
       &times;
     </button>
@@ -438,7 +438,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         id="lb-prev"
         type="button"
         aria-label="Previous photograph"
-        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
       >
         <span aria-hidden="true">&larr;</span>
         <span class="md:hidden">Prev</span>
@@ -454,7 +454,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         id="lb-next"
         type="button"
         aria-label="Next photograph"
-        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
       >
         <span class="md:hidden">Next</span>
         <span aria-hidden="true">&rarr;</span>
@@ -463,10 +463,15 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
   </div>
 
   <script>
+    let galleryGlobalAbort: AbortController | null = null;
+
     function initGalleryPage() {
       const controls = document.getElementById('gallery-controls');
       if (!controls || controls.dataset.bound === 'true') return;
       controls.dataset.bound = 'true';
+
+      galleryGlobalAbort?.abort();
+      galleryGlobalAbort = new AbortController();
 
       const tabButtons =
         controls.querySelectorAll<HTMLButtonElement>('[data-gallery-tab]');
@@ -565,6 +570,49 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       }
       updateTabStyles();
       applyFilter(true);
+
+      function revealHashTarget(isInitialLoad = false) {
+        const rawHash = window.location.hash.slice(1);
+        if (!rawHash) return;
+        let targetId = rawHash;
+        try {
+          targetId = decodeURIComponent(rawHash);
+        } catch {
+          targetId = rawHash;
+        }
+        const targetEl = document.getElementById(targetId);
+        const milestoneEl = targetEl?.matches('[data-milestone-item]')
+          ? targetEl
+          : targetEl?.closest<HTMLElement>('[data-milestone-item]');
+        if (!milestoneEl) return;
+
+        const isHidden =
+          milestoneEl.classList.contains('hidden') ||
+          Boolean(
+            milestoneEl
+              .closest('[data-gallery-section]')
+              ?.classList.contains('hidden')
+          );
+
+        if (isHidden) {
+          const itemGroup = milestoneEl.dataset.filterGroup || '';
+          activeTab = validTabs.has(itemGroup) ? itemGroup : 'all';
+          updateTabStyles();
+          applyFilter(true);
+        }
+
+        window.requestAnimationFrame(() => {
+          milestoneEl.scrollIntoView({
+            behavior: isInitialLoad ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      }
+
+      revealHashTarget(true);
+      window.addEventListener('hashchange', () => revealHashTarget(false), {
+        signal: galleryGlobalAbort.signal,
+      });
 
       tabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -714,7 +762,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                 focusableControls.length;
           focusableControls[nextIdx].focus();
         }
-      });
+      }, { signal: galleryGlobalAbort.signal });
     }
 
     initGalleryPage();

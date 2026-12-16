@@ -1,0 +1,279 @@
+---
+{/* Shared Academic Figure, Hardware & Simulation Lightbox */}
+---
+
+<div
+  id="figure-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="fig-lb-title"
+  aria-describedby="fig-lb-caption"
+  class="no-print fixed inset-0 z-50 hidden flex-col items-center justify-between bg-ink-950/95 px-4 pt-14 pb-4 md:justify-center md:px-20 md:py-8"
+>
+  <button
+    id="fig-lb-close"
+    type="button"
+    aria-label="Close figure viewer"
+    class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-base text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer"
+  >
+    &times;
+  </button>
+
+  <div
+    id="fig-lb-content"
+    class="relative z-10 flex min-h-0 w-full max-w-6xl flex-1 flex-col items-center overflow-y-auto md:max-h-[90vh] md:flex-initial"
+  >
+    <div class="my-auto flex w-full flex-col items-center">
+      <div
+        id="fig-lb-frame"
+        class="bg-white p-3 sm:p-5 border border-ink-800 rounded-sm"
+      >
+        <img
+          id="fig-lb-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          class="max-h-[75vh] w-auto max-w-full object-contain block"
+          decoding="async"
+        />
+      </div>
+
+      <div id="fig-lb-meta" class="mt-3.5 md:mt-4 w-full max-w-4xl text-left">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+          <p id="fig-lb-label" class="font-medium text-brand-500"></p>
+          <span
+            id="fig-lb-counter"
+            aria-live="polite"
+            aria-atomic="true"
+            class="sr-only md:not-sr-only tabular-nums text-ink-400"
+          ></span>
+        </div>
+
+        <h2
+          id="fig-lb-title"
+          class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-white"
+        >
+          Figure Viewer
+        </h2>
+        <p
+          id="fig-lb-caption"
+          class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-300"
+        >
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* Mobile (<768px): Bottom Control Bar | Desktop (md+): Side Gutter Arrows (Single ID Structure) */}
+  <div
+    id="fig-lb-nav-bar"
+    class="relative z-20 mt-3 flex w-full max-w-4xl shrink-0 items-center justify-between gap-3 border-t border-ink-800 pt-3 md:contents"
+  >
+    <button
+      id="fig-lb-prev"
+      type="button"
+      aria-label="Previous figure"
+      class="inline-flex h-11 min-w-[92px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-11 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+    >
+      <span aria-hidden="true">&larr;</span>
+      <span class="md:hidden">Prev</span>
+    </button>
+
+    <span
+      id="fig-lb-counter-mobile"
+      aria-hidden="true"
+      class="font-mono text-xs tabular-nums text-ink-300 md:hidden"
+    ></span>
+
+    <button
+      id="fig-lb-next"
+      type="button"
+      aria-label="Next figure"
+      class="inline-flex h-11 min-w-[92px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-11 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+    >
+      <span class="md:hidden">Next</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  let figLbKeydownAbort: AbortController | null = null;
+
+  function initFigureLightbox() {
+    const lightbox = document.getElementById('figure-lightbox');
+    if (!lightbox || lightbox.dataset.bound === 'true') return;
+    lightbox.dataset.bound = 'true';
+
+    figLbKeydownAbort?.abort();
+    figLbKeydownAbort = new AbortController();
+
+    const frame = document.getElementById('fig-lb-frame');
+    const meta = document.getElementById('fig-lb-meta');
+    const navBar = document.getElementById('fig-lb-nav-bar');
+    const imgEl = document.getElementById('fig-lb-img') as HTMLImageElement | null;
+    const labelEl = document.getElementById('fig-lb-label');
+    const titleEl = document.getElementById('fig-lb-title');
+    const captionEl = document.getElementById('fig-lb-caption');
+    const counterEl = document.getElementById('fig-lb-counter');
+    const counterMobileEl = document.getElementById('fig-lb-counter-mobile');
+    const closeBtn = document.getElementById(
+      'fig-lb-close'
+    ) as HTMLButtonElement | null;
+    const prevBtn = document.getElementById(
+      'fig-lb-prev'
+    ) as HTMLButtonElement | null;
+    const nextBtn = document.getElementById(
+      'fig-lb-next'
+    ) as HTMLButtonElement | null;
+
+    const triggers = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-fig-trigger]')
+    );
+    if (!triggers.length) return;
+
+    let currentIdx = 0;
+    let lastFocusedTrigger: HTMLButtonElement | null = null;
+
+    function renderFigure(idx: number) {
+      if (!triggers.length || !imgEl) return;
+      currentIdx = (idx + triggers.length) % triggers.length;
+      const trigger = triggers[currentIdx];
+
+      imgEl.src =
+        trigger.dataset.figSrc ||
+        'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      imgEl.alt = trigger.dataset.figAlt || trigger.dataset.figTitle || '';
+
+      const labelText = trigger.dataset.figLabel || '';
+      if (labelEl) {
+        labelEl.textContent = labelText;
+        labelEl.classList.toggle('hidden', !labelText);
+      }
+
+      if (titleEl) {
+        titleEl.textContent = trigger.dataset.figTitle || 'Figure Viewer';
+      }
+
+      const captionText = trigger.dataset.figCaption || '';
+      if (captionEl) {
+        captionEl.textContent = captionText;
+        captionEl.classList.toggle('hidden', !captionText);
+      }
+
+      const counterText = `${currentIdx + 1} / ${triggers.length}`;
+      if (counterEl) counterEl.textContent = counterText;
+      if (counterMobileEl) counterMobileEl.textContent = counterText;
+
+      const hasMultiple = triggers.length > 1;
+      navBar?.classList.toggle('hidden', !hasMultiple);
+      navBar?.classList.toggle('md:contents', hasMultiple);
+      prevBtn?.classList.toggle('hidden', !hasMultiple);
+      nextBtn?.classList.toggle('hidden', !hasMultiple);
+    }
+
+    function openLightbox(trigger: HTMLButtonElement) {
+      if (!lightbox) return;
+      lastFocusedTrigger = trigger;
+      renderFigure(Math.max(0, triggers.indexOf(trigger)));
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+      lastFocusedTrigger?.focus();
+    }
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => openLightbox(trigger));
+    });
+
+    document
+      .querySelectorAll<HTMLButtonElement>('[data-fig-proxy]')
+      .forEach((proxy) => {
+        proxy.addEventListener('click', () => {
+          const primaryTrigger =
+            proxy
+              .closest('figure')
+              ?.querySelector<HTMLButtonElement>('[data-fig-trigger]') || null;
+          if (primaryTrigger) {
+            openLightbox(primaryTrigger);
+          }
+        });
+      });
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderFigure(currentIdx - 1);
+    });
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderFigure(currentIdx + 1);
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (
+        (!frame || !frame.contains(target)) &&
+        (!meta || !meta.contains(target)) &&
+        (!navBar || !navBar.contains(target)) &&
+        (!closeBtn || !closeBtn.contains(target))
+      ) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener(
+      'keydown',
+      (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+          return;
+        }
+        if (e.key === 'ArrowLeft' && triggers.length > 1) {
+          e.preventDefault();
+          renderFigure(currentIdx - 1);
+          return;
+        }
+        if (e.key === 'ArrowRight' && triggers.length > 1) {
+          e.preventDefault();
+          renderFigure(currentIdx + 1);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusableControls = [closeBtn, prevBtn, nextBtn].filter(
+            (el): el is HTMLButtonElement =>
+              Boolean(el) && !el.classList.contains('hidden')
+          );
+          if (focusableControls.length === 0) return;
+          e.preventDefault();
+          const currentFocusIdx = focusableControls.indexOf(
+            document.activeElement as HTMLButtonElement
+          );
+          const nextIdx =
+            currentFocusIdx === -1
+              ? e.shiftKey
+                ? focusableControls.length - 1
+                : 0
+              : (currentFocusIdx +
+                  (e.shiftKey ? -1 : 1) +
+                  focusableControls.length) %
+                focusableControls.length;
+          focusableControls[nextIdx].focus();
+        }
+      },
+      { signal: figLbKeydownAbort.signal }
+    );
+  }
+
+  initFigureLightbox();
+  document.addEventListener('astro:after-swap', initFigureLightbox);
+</script>

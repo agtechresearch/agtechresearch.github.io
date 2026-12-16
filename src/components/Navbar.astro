@@ -57,7 +57,7 @@ const isCurrent = (href: string): boolean => {
       </a>
 
       {/* Desktop Navigation */}
-      <nav class="hidden lg:flex h-16 items-center gap-7" aria-label="Main navigation">
+      <nav class="hidden md:flex h-16 items-center gap-5 lg:gap-7" aria-label="Main navigation">
         {
           navItems.map((item) => {
             const active = isCurrent(item.href);
@@ -86,11 +86,11 @@ const isCurrent = (href: string): boolean => {
       </nav>
 
       {/* Mobile Menu Toggle */}
-      <div class="flex items-center lg:hidden">
+      <div class="flex items-center md:hidden">
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="inline-flex items-center justify-center rounded-sm p-2 text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
+          class="h-11 w-11 inline-flex items-center justify-center rounded-sm text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
@@ -132,7 +132,7 @@ const isCurrent = (href: string): boolean => {
   {/* Mobile Navigation Drawer */}
   <div
     id="mobile-nav-drawer"
-    class="hidden lg:hidden border-t border-ink-200 bg-white"
+    class="hidden md:hidden border-t border-ink-200 bg-white"
   >
     <nav class="mx-auto max-w-6xl px-6 py-3 divide-y divide-ink-100" aria-label="Mobile navigation">
       {
@@ -143,7 +143,7 @@ const isCurrent = (href: string): boolean => {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'mobile-nav-link block py-2.5 text-sm transition-colors',
+                'mobile-nav-link min-h-[44px] flex items-center py-2.5 text-sm transition-colors',
                 active
                   ? 'text-ink-950 font-medium border-l-2 border-brand-500 pl-3'
                   : 'text-ink-600 hover:text-ink-950 pl-3.5',
@@ -159,6 +159,8 @@ const isCurrent = (href: string): boolean => {
 </header>
 
 <script>
+  let mobileNavAbort: AbortController | null = null;
+
   const initMobileMenu = () => {
     const toggleBtn = document.getElementById('mobile-menu-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
@@ -168,6 +170,9 @@ const isCurrent = (href: string): boolean => {
     if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
     if (toggleBtn.dataset.bound === 'true') return;
     toggleBtn.dataset.bound = 'true';
+
+    mobileNavAbort?.abort();
+    mobileNavAbort = new AbortController();
 
     const setMenuState = (isOpen: boolean) => {
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
@@ -187,19 +192,34 @@ const isCurrent = (href: string): boolean => {
       });
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
-        setMenuState(false);
-        toggleBtn.focus();
-      }
-    });
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (
+          event.key === 'Escape' &&
+          toggleBtn.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuState(false);
+          toggleBtn.focus();
+        }
+      },
+      { signal: mobileNavAbort.signal }
+    );
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024 && toggleBtn.getAttribute('aria-expanded') === 'true') {
-        setMenuState(false);
-      }
-    });
+    window.addEventListener(
+      'resize',
+      () => {
+        if (
+          window.innerWidth >= 768 &&
+          toggleBtn.getAttribute('aria-expanded') === 'true'
+        ) {
+          setMenuState(false);
+        }
+      },
+      { signal: mobileNavAbort.signal }
+    );
   };
 
   initMobileMenu();
+  document.addEventListener('astro:after-swap', initMobileMenu);
 </script>

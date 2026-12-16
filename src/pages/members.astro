@@ -366,7 +366,7 @@ function getMemberLinkEntries(links?: Member['links']): {
             </div>
 
             {group.items.length > 0 ? (
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10">
                 {group.items.map((member) => {
                   const linkEntries = getMemberLinkEntries(member.links);
                   const photoDims = member.photo
@@ -508,7 +508,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               return (
                 <article
                   id={alumnus.id}
-                  class="print-avoid-break grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
+                  class="print-avoid-break grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(200px,1fr)_1.25fr_1.3fr_auto] md:items-center md:gap-6"
                 >
                   {/* 44x44 Square Portrait + Name / Degree / Cohort */}
                   <div class="flex items-center gap-3.5">

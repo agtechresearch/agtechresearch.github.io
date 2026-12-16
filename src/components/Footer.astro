@@ -42,10 +42,10 @@ const githubOrgUrl =
         </a>
 
         <div class="space-y-1 text-xs leading-relaxed text-ink-600">
-          <p class="font-medium text-ink-800">
+          <p class="font-medium text-ink-800 text-pretty">
             Department of Integrative Biological Sciences and Industry, Sejong University
           </p>
-          <p class="text-ink-500">
+          <p class="text-ink-500 text-pretty">
             Chungmugwan Room 502B, 209 Neungdong-ro, Gwangjin-gu, Seoul 05006, Republic of Korea
           </p>
         </div>
@@ -99,14 +99,14 @@ const githubOrgUrl =
           </a>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-ink-500">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-ink-500">
           <a
             href={`mailto:${email}`}
             class="hover:text-ink-950 transition-colors"
           >
             {email}
           </a>
-          <span class="text-ink-300" aria-hidden="true">&middot;</span>
+          <span class="hidden min-[360px]:inline text-ink-300" aria-hidden="true">&middot;</span>
           <a
             href={`tel:${phone.replace(/[^+\d]/g, '')}`}
             class="hover:text-ink-950 transition-colors"
@@ -119,7 +119,7 @@ const githubOrgUrl =
 
     {/* Bottom 1px Divider & Copyright */}
     <div class="mt-10 pt-6 border-t border-ink-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-ink-500">
-      <p>
+      <p class="text-pretty">
         &copy; {new Date().getFullYear()} AgTech Research Lab, Sejong University. All rights reserved.
       </p>
       <p class="font-mono text-[11px] text-ink-500">
