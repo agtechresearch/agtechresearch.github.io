@@ -74,7 +74,7 @@ export const piProfile: PIProfile = {
 };
 
 export const members: Member[] = [
-  // Ph.D. Students (5)
+  // Ph.D. Students (4)
   {
     id: 'yoel-kim',
     name: 'Yoel Kim',
@@ -126,19 +126,6 @@ export const members: Member[] = [
       'Robotics Simulation',
       'Computer Vision',
       'Machine Learning',
-    ],
-  },
-  {
-    id: 'hangyeol-lee-phd',
-    name: 'Hangyeol Lee',
-    koreanName: '이한결',
-    group: 'phd',
-    role: 'Ph.D. Student',
-    period: 'Present',
-    initials: 'HL',
-    researchTopics: [
-      'Agricultural Robotics',
-      'Physical AI & Perception',
     ],
   },
   {
@@ -230,11 +217,11 @@ export const members: Member[] = [
     },
   },
   {
-    id: 'hangyeol-lee-undergrad',
+    id: 'hangyeol-lee',
     name: 'Hangyeol Lee',
     koreanName: '이한결',
     group: 'undergrad',
-    role: 'Undergraduate Researcher',
+    role: 'Undergraduate Research Intern',
     period: 'Present',
     initials: 'HL',
     researchTopics: [
