@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found — AgTech Research Lab" description="The requested page could not be found.">
+  <section class="bg-eng-grid py-24 sm:py-32">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
+      <p class="inline-flex items-center gap-2 rounded-full border border-agri-200 bg-agri-50 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-agri-800">
+        404 · Page Not Found
+      </p>
+      <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+        This coordinate is off the greenhouse map.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-600">
+        The page you are looking for may have moved during our website renewal. Use the links below to explore our latest robotics research, publications, and people.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 rounded-full bg-agri-700 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-agri-800"
+        >
+          Back to Home
+        </a>
+        <a
+          href="/research/"
+          class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          Explore Research
+        </a>
+        <a
+          href="/publications/"
+          class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+        >
+          Publications
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

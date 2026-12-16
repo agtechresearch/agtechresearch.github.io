@@ -1,0 +1,294 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const normalizePath = (path: string): string => {
+  const cleanPath = (path.split('?')[0] ?? '/').split('#')[0] ?? '/';
+  if (cleanPath === '/' || cleanPath === '') return '/';
+  return cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+};
+
+const activePath = normalizePath(currentPath);
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Research', href: '/research/' },
+  { label: 'Publications', href: '/publications/' },
+  { label: 'People', href: '/members/' },
+  { label: 'Awards & Activities', href: '/achievements/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+const isCurrent = (href: string): boolean => {
+  const target = normalizePath(href);
+  if (target === '/') return activePath === '/';
+  return activePath === target || activePath.startsWith(target);
+};
+---
+
+<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-colors">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-20 items-center justify-between gap-4">
+      <!-- Left Brand -->
+      <a
+        href="/"
+        class="group flex items-center gap-3.5 rounded-lg py-1 focus:outline-none"
+        aria-label="AgTech Research Lab Home"
+      >
+        <div
+          class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-agri-50 via-white to-robo-50 border border-slate-200/90 shadow-sm group-hover:border-agri-600/40 transition-colors"
+        >
+          <!-- Botanical Leaf + Robotics Sensor Frame Dual-Accent Icon -->
+          <svg
+            class="h-6 w-6"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Robotics HUD Corner Brackets (Cyan) -->
+            <path
+              d="M4 9V5.5C4 4.67157 4.67157 4 5.5 4H9"
+              stroke="#0284c7"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M19 4H22.5C23.3284 4 24 4.67157 24 5.5V9"
+              stroke="#0284c7"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M24 19V22.5C24 23.3284 23.3284 24 22.5 24H19"
+              stroke="#0284c7"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M9 24H5.5C4.67157 24 4 23.3284 4 22.5V19"
+              stroke="#0284c7"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <!-- Botanical Leaf & Vein (Agri Green) -->
+            <path
+              d="M9.5 18.5C9.5 12.8 13.4 9.2 19.5 8.5C19.2 14.6 15.7 18.5 9.5 18.5Z"
+              fill="#dcfce7"
+              stroke="#15803d"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 19L15.5 12.5"
+              stroke="#15803d"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <!-- Sensor Node Dot -->
+            <circle cx="19.5" cy="8.5" r="1.6" fill="#0284c7" />
+          </svg>
+        </div>
+
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-[1.08rem] font-extrabold tracking-tight text-slate-900 group-hover:text-agri-700 transition-colors">
+              AgTech Research Lab
+            </span>
+          </div>
+          <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-tight">
+            Sejong University <span class="text-robo-600 font-semibold">&middot;</span> Agricultural Robotics &amp; AI
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        {
+          navItems.map((item) => {
+            const active = isCurrent(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-150',
+                  active
+                    ? 'text-agri-800 bg-agri-50/90 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70',
+                ]}
+              >
+                {item.label}
+                {active && (
+                  <span
+                    class="absolute inset-x-3.5 -bottom-[1.05rem] h-0.5 rounded-full bg-gradient-to-r from-agri-700 to-robo-600"
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="/contact/#join-us"
+          class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-agri-700 hover:bg-agri-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:shadow"
+        >
+          <span>Join Us</span>
+          <svg
+            class="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="inline-flex lg:hidden items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg
+            id="icon-menu-open"
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
+          <svg
+            id="icon-menu-close"
+            class="hidden h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md shadow-lg"
+  >
+    <nav class="mx-auto max-w-7xl px-4 py-4 sm:px-6 space-y-1" aria-label="Mobile navigation">
+      {
+        navItems.map((item) => {
+          const active = isCurrent(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'mobile-nav-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
+                active
+                  ? 'bg-agri-50 text-agri-800 font-semibold border-l-2 border-agri-700'
+                  : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
+              ]}
+            >
+              <span>{item.label}</span>
+              {active && (
+                <span class="font-mono text-[10px] uppercase tracking-wider text-agri-700">Active</span>
+              )}
+            </a>
+          );
+        })
+      }
+
+      <div class="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2.5">
+        <a
+          href="/contact/#join-us"
+          class="mobile-nav-link inline-flex w-full items-center justify-center gap-2 rounded-full bg-agri-700 hover:bg-agri-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors"
+        >
+          <span>Join Us — Prospective Students &amp; Interns</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <p class="px-2 text-center font-mono text-[11px] text-slate-400">
+          Sejong University &middot; Chungmugwan 502B
+        </p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const initMobileMenu = () => {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+
+    const setMenuState = (isOpen: boolean) => {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      drawer.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuState(!expanded);
+    });
+
+    drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        setMenuState(false);
+      });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuState(false);
+        toggleBtn.focus();
+      }
+    });
+  };
+
+  initMobileMenu();
+</script>

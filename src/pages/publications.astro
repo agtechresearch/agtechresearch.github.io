@@ -1,0 +1,895 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { publications } from '@/data/publications';
+import { projects } from '@/data/projects';
+import type { Publication, PublicationType, ResearchDomain } from '@/types/content';
+
+const sortedPublications = [...publications].sort((a, b) => b.year - a.year);
+
+const totalCount = sortedPublications.length;
+const intlJournalCount = sortedPublications.filter((p) => p.type === 'journal-intl').length;
+const intlConfCount = sortedPublications.filter((p) => p.type === 'conf-intl').length;
+const domesticCount = sortedPublications.filter(
+  (p) => p.type === 'journal-dom' || p.type === 'conf-dom'
+).length;
+
+const years = [...new Set(sortedPublications.map((p) => p.year))].sort((a, b) => b - a);
+
+const publicationsByYear = years.map((year) => ({
+  year,
+  items: sortedPublications.filter((p) => p.year === year),
+}));
+
+const projectMap = new Map(projects.map((project) => [project.id, project]));
+
+const domains: ResearchDomain[] = [
+  'Robotics & Harvesting',
+  'Computer Vision',
+  'Greenhouse & Energy',
+  'Sensing & AI',
+];
+
+const typeTabs: { id: string; label: string; count: number }[] = [
+  { id: 'all', label: 'All', count: totalCount },
+  { id: 'journal-intl', label: 'International Journal', count: intlJournalCount },
+  { id: 'conf-intl', label: 'International Conference', count: intlConfCount },
+  { id: 'domestic', label: 'Domestic', count: domesticCount },
+  {
+    id: 'preprint',
+    label: 'Preprint',
+    count: sortedPublications.filter((p) => p.type === 'preprint').length,
+  },
+];
+
+function getTypeBadge(pub: Publication): { label: string; classes: string } {
+  switch (pub.type) {
+    case 'journal-intl':
+      return {
+        label: pub.indexing === 'SCIE' ? 'SCIE Journal' : 'Intl. Journal',
+        classes: 'bg-agri-50 text-agri-800 ring-1 ring-inset ring-agri-200',
+      };
+    case 'conf-intl':
+      return {
+        label: 'Intl. Conference',
+        classes: 'bg-robo-50 text-robo-700 ring-1 ring-inset ring-robo-200',
+      };
+    case 'preprint':
+      return {
+        label: 'Preprint',
+        classes: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200',
+      };
+    case 'journal-dom':
+      return {
+        label: 'Domestic Journal',
+        classes: 'bg-sage-100 text-agri-900 ring-1 ring-inset ring-agri-200/70',
+      };
+    case 'conf-dom':
+      return {
+        label: 'Domestic Conf.',
+        classes: 'bg-sage-50 text-slate-700 ring-1 ring-inset ring-slate-200',
+      };
+  }
+}
+
+function getDomainClasses(domain: ResearchDomain): string {
+  switch (domain) {
+    case 'Robotics & Harvesting':
+      return 'bg-agri-50/80 text-agri-800 border-agri-200/80';
+    case 'Computer Vision':
+      return 'bg-robo-50/80 text-robo-700 border-robo-200/80';
+    case 'Greenhouse & Energy':
+      return 'bg-teal-50/80 text-teal-800 border-teal-200/80';
+    case 'Sensing & AI':
+      return 'bg-amber-50/80 text-amber-800 border-amber-200/80';
+  }
+}
+
+function cleanAuthorDisplay(name: string): string {
+  return name.replace(/\*+$/, '').trim();
+}
+
+function normalizePerson(name: string): string {
+  return cleanAuthorDisplay(name)
+    .toLowerCase()
+    .replace(/[.,-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isMatchedAuthor(author: string, targets?: string[]): boolean {
+  if (!targets || targets.length === 0) return false;
+  const normA = normalizePerson(author);
+  if (!normA) return false;
+  return targets.some((target) => {
+    const normT = normalizePerson(target);
+    if (!normT) return false;
+    return normA === normT || normA.includes(normT) || normT.includes(normA);
+  });
+}
+
+function getDoiHref(doi: string): string {
+  const trimmed = doi.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://doi.org/${trimmed.replace(/^doi:\s*/i, '')}`;
+}
+
+function buildBibtex(pub: Publication): string {
+  if (pub.bibtex && pub.bibtex.trim().length > 0) {
+    return pub.bibtex.trim();
+  }
+  const firstAuthor = cleanAuthorDisplay(pub.authors[0] || 'author');
+  const surname =
+    firstAuthor
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .pop()
+      ?.toLowerCase()
+      .replace(/[^a-z0-9]/g, '') || 'agtech';
+  const keyword =
+    pub.title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, '')
+      .split(/\s+/)
+      .find((w) => w.length > 3) || 'study';
+  const citeKey = `${surname}${pub.year}${keyword}`;
+
+  const isConf = pub.type === 'conf-intl' || pub.type === 'conf-dom';
+  const isPreprint = pub.type === 'preprint';
+  const entryType = isPreprint ? 'misc' : isConf ? 'inproceedings' : 'article';
+  const venueKey = isPreprint ? 'howpublished' : isConf ? 'booktitle' : 'journal';
+  const cleanDoi = pub.doi
+    ? pub.doi.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')
+    : undefined;
+
+  const lines = [
+    `@${entryType}{${citeKey},`,
+    `  title = {${pub.title}},`,
+    `  author = {${pub.authors.map(cleanAuthorDisplay).join(' and ')}},`,
+    `  ${venueKey} = {${pub.venue}${pub.venueDetail ? `, ${pub.venueDetail}` : ''}},`,
+    `  year = {${pub.year}},`,
+  ];
+  if (cleanDoi) {
+    lines.push(`  doi = {${cleanDoi}},`);
+  } else if (pub.url) {
+    lines.push(`  url = {${pub.url}},`);
+  }
+  lines.push('}');
+  return lines.join('\n');
+}
+
+function getFilterCategory(type: PublicationType): string {
+  if (type === 'journal-dom' || type === 'conf-dom') return 'domestic';
+  return type;
+}
+---
+
+<BaseLayout
+  title="Publications | AgTech Research Lab"
+  description="Peer-reviewed international journal articles, IEEE/ASABE/ISHS conference proceedings, and preprints in agricultural robotics, computer vision, and smart greenhouses."
+  currentPath="/publications/"
+>
+  <PageHeader
+    badge="SCHOLARLY OUTPUT"
+    title="Publications"
+    subtitle="Peer-reviewed journal articles, international conference proceedings, and preprints advancing physical AI, field robotics, computer vision, and autonomous controlled-environment agriculture."
+  />
+
+  <!-- Top Summary Statistics Bar -->
+  <section class="border-b border-slate-200/80 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200/80 bg-sage-50/60 p-4 sm:p-5 shadow-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Total Publications
+            </span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900/5 text-slate-700">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-bold tracking-tight text-slate-900">
+            {totalCount}
+          </p>
+          <p class="mt-0.5 text-xs text-slate-500">
+            {years[years.length - 1]}–{years[0]} archive
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-agri-200/70 bg-agri-50/40 p-4 sm:p-5 shadow-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-agri-800">
+              International Journals
+            </span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-agri-100 text-agri-700">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-bold tracking-tight text-agri-800">
+            {intlJournalCount}
+          </p>
+          <p class="mt-0.5 text-xs text-agri-700/80">SCIE &amp; Scopus indexed</p>
+        </div>
+
+        <div class="rounded-2xl border border-robo-200/70 bg-robo-50/40 p-4 sm:p-5 shadow-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-robo-700">
+              Intl. Conferences
+            </span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-robo-100 text-robo-700">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-bold tracking-tight text-robo-900">
+            {intlConfCount}
+          </p>
+          <p class="mt-0.5 text-xs text-robo-700/80">IEEE, ASABE &amp; ISHS</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200/80 bg-sage-50/80 p-4 sm:p-5 shadow-card">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+              Domestic Papers
+            </span>
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sage-100 text-agri-800">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+            </span>
+          </div>
+          <p class="mt-2 font-mono text-3xl font-bold tracking-tight text-slate-800">
+            {domesticCount}
+          </p>
+          <p class="mt-0.5 text-xs text-slate-500">KCI journals &amp; societies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Interactive Filter & Search Control Bar -->
+  <div
+    id="pub-controls"
+    class="sticky top-20 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-sm"
+  >
+    <div class="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8 space-y-3">
+      <!-- Row 1: Type Tabs + Real-time Search -->
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Type Tabs -->
+        <div
+          class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
+          role="tablist"
+          aria-label="Filter publications by type"
+        >
+          {
+            typeTabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-type-btn={tab.id}
+                class:list={[
+                  'pub-type-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
+                  idx === 0
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900',
+                ]}
+              >
+                <span>{tab.label}</span>
+                <span
+                  class:list={[
+                    'pub-type-count rounded-full px-1.5 py-0.2 font-mono text-[11px]',
+                    idx === 0 ? 'bg-white/20 text-white' : 'bg-white text-slate-500',
+                  ]}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80 shrink-0">
+          <svg
+            class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="pub-search"
+            type="search"
+            placeholder="Search title, author, journal, venue..."
+            autocomplete="off"
+            class="w-full rounded-lg border border-slate-200 bg-slate-50/80 py-1.5 pl-9 pr-8 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-agri-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-agri-500/20"
+          />
+          <button
+            id="pub-search-clear"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Domain Filter Pills + Year Quick Jump + Showing Counter -->
+      <div class="flex flex-col gap-2.5 border-t border-slate-100 pt-2.5 xl:flex-row xl:items-center xl:justify-between">
+        <!-- Domain Filter Pills -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 xl:pb-0 no-scrollbar">
+          <span class="mr-1 shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Domain:
+          </span>
+          <button
+            type="button"
+            data-domain-btn="all"
+            class="pub-domain-pill shrink-0 rounded-full border border-agri-600 bg-agri-600 px-3 py-1 text-xs font-medium text-white transition-all"
+          >
+            All Domains
+          </button>
+          {
+            domains.map((domain) => (
+              <button
+                type="button"
+                data-domain-btn={domain}
+                class="pub-domain-pill shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-all hover:border-agri-500/50 hover:text-agri-800"
+              >
+                {domain}
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Year Quick Jump + Result Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1 overflow-x-auto">
+            <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Year:
+            </span>
+            {
+              years.map((year) => (
+                <a
+                  href={`#year-${year}`}
+                  data-year-jump={year}
+                  class="rounded-md border border-slate-200/80 bg-sage-50/70 px-2 py-0.5 font-mono text-xs font-semibold text-slate-700 transition hover:border-agri-600 hover:bg-agri-50 hover:text-agri-800"
+                >
+                  {year}
+                </a>
+              ))
+            }
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span>
+              Showing <strong id="pub-visible-count" class="font-mono font-bold text-slate-900">{totalCount}</strong> of{' '}
+              <span class="font-mono">{totalCount}</span> publications
+            </span>
+            <button
+              id="pub-reset-btn"
+              type="button"
+              class="hidden rounded-md bg-agri-50 px-2 py-0.5 text-xs font-semibold text-agri-700 hover:bg-agri-100"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Year-Grouped Publications Content -->
+  <section class="bg-sage-50/40 py-10 sm:py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Legend Note -->
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/70 bg-white px-4 py-2.5 text-xs text-slate-600 shadow-card">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="font-semibold text-agri-800 underline decoration-agri-500/70 decoration-2 underline-offset-4">
+              Highlighted Name
+            </span>
+            <span>= AgTech Research Lab member</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <span class="font-bold text-agri-700">*</span>
+            <span>= Corresponding author</span>
+          </span>
+        </div>
+        <span class="text-slate-400">Click &ldquo;Copy BibTeX&rdquo; on any entry for citation export</span>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div
+        id="pub-empty-state"
+        class="hidden rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
+      >
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sage-100 text-agri-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-slate-900">No matching publications found</h3>
+        <p class="mt-1 text-sm text-slate-500">
+          Try adjusting your search keywords, publication type tab, or research domain filter.
+        </p>
+        <button
+          id="pub-empty-reset"
+          type="button"
+          class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-agri-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-agri-800"
+        >
+          Clear all filters
+        </button>
+      </div>
+
+      <!-- Year Groups -->
+      <div id="pub-year-groups" class="space-y-12 sm:space-y-14">
+        {
+          publicationsByYear.map(({ year, items }) => (
+            <section
+              id={`year-${year}`}
+              data-year-section={year}
+              class="scroll-mt-52 border-t border-slate-200/80 pt-8 first:border-t-0 first:pt-0"
+            >
+              <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
+                <!-- Left Sticky Year Header -->
+                <div class="lg:sticky lg:top-52 lg:w-44 lg:shrink-0">
+                  <div class="flex items-baseline justify-between lg:block">
+                    <div class="flex items-center gap-2.5">
+                      <span class="h-6 w-1.5 rounded-full bg-agri-600" aria-hidden="true" />
+                      <h2 class="font-mono text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                        {year}
+                      </h2>
+                    </div>
+                    <p class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-200/90 lg:ml-4">
+                      <span data-year-count class="font-mono font-bold text-agri-700">
+                        {items.length}
+                      </span>
+                      <span data-year-label>{items.length === 1 ? 'paper' : 'papers'}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Right Publication Cards List -->
+                <div class="flex-1 space-y-4">
+                  {items.map((pub) => {
+                    const typeBadge = getTypeBadge(pub);
+                    const linkedProject = pub.projectId ? projectMap.get(pub.projectId) : undefined;
+                    const bibtexString = buildBibtex(pub);
+                    const searchableText = [
+                      pub.title,
+                      ...pub.authors,
+                      pub.venue,
+                      pub.venueDetail || '',
+                      pub.indexing || '',
+                      pub.award || '',
+                      ...pub.domains,
+                      String(pub.year),
+                    ]
+                      .join(' ')
+                      .toLowerCase();
+
+                    return (
+                      <article
+                        id={pub.id}
+                        data-pub-card
+                        data-type={getFilterCategory(pub.type)}
+                        data-raw-type={pub.type}
+                        data-domains={JSON.stringify(pub.domains)}
+                        data-search={searchableText}
+                        class="group rounded-2xl border border-slate-200/85 bg-white p-5 sm:p-6 shadow-card transition-all duration-200 hover:border-agri-500/40 hover:shadow-card-hover"
+                      >
+                        <!-- Top Meta Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span
+                            class:list={[
+                              'inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold',
+                              typeBadge.classes,
+                            ]}
+                          >
+                            {typeBadge.label}
+                          </span>
+
+                          {pub.indexing && (
+                            <span class="inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-slate-700 ring-1 ring-inset ring-slate-200/80">
+                              {pub.indexing}
+                            </span>
+                          )}
+
+                          {pub.award && (
+                            <span class="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-300/80">
+                              <span aria-hidden="true">🏆</span>
+                              <span>{pub.award}</span>
+                            </span>
+                          )}
+                        </div>
+
+                        <!-- Paper Title -->
+                        <h3 class="mt-3 text-base sm:text-lg font-bold leading-snug text-slate-900 group-hover:text-agri-900 transition-colors">
+                          {pub.doi ? (
+                            <a
+                              href={getDoiHref(pub.doi)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="hover:underline decoration-agri-500/50 underline-offset-4"
+                            >
+                              {pub.title}
+                            </a>
+                          ) : pub.url ? (
+                            <a
+                              href={pub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="hover:underline decoration-agri-500/50 underline-offset-4"
+                            >
+                              {pub.title}
+                            </a>
+                          ) : (
+                            pub.title
+                          )}
+                        </h3>
+
+                        <!-- Authors List -->
+                        <p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+                          {pub.authors.map((rawAuthor, index) => {
+                            const displayAuthor = cleanAuthorDisplay(rawAuthor);
+                            const isLab = isMatchedAuthor(rawAuthor, pub.labAuthors);
+                            const isCorr =
+                              rawAuthor.trim().endsWith('*') ||
+                              isMatchedAuthor(rawAuthor, pub.correspondingAuthors);
+
+                            return (
+                              <>
+                                <span
+                                  class:list={[
+                                    isLab
+                                      ? 'font-semibold text-slate-900 underline decoration-agri-500 decoration-2 underline-offset-4'
+                                      : 'text-slate-600',
+                                  ]}
+                                >
+                                  {displayAuthor}
+                                </span>
+                                {isCorr && (
+                                  <sup
+                                    class="ml-0.5 font-bold text-agri-700"
+                                    title="Corresponding Author"
+                                  >
+                                    *
+                                  </sup>
+                                )}
+                                {index < pub.authors.length - 1 && (
+                                  <span class="text-slate-400">, </span>
+                                )}
+                              </>
+                            );
+                          })}
+                        </p>
+
+                        <!-- Venue & Domain Chips -->
+                        <div class="mt-3 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                          <div class="text-sm text-slate-700">
+                            <span class="italic font-semibold text-slate-800">{pub.venue}</span>
+                            {pub.venueDetail && (
+                              <span class="text-slate-500"> &middot; {pub.venueDetail}</span>
+                            )}
+                          </div>
+
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            {pub.domains.map((domain) => (
+                              <span
+                                class:list={[
+                                  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
+                                  getDomainClasses(domain),
+                                ]}
+                              >
+                                {domain}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <!-- Bottom Action Bar -->
+                        <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
+                          {pub.doi && (
+                            <a
+                              href={getDoiHref(pub.doi)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1.5 rounded-lg border border-agri-200 bg-agri-50/70 px-3 py-1.5 text-xs font-semibold text-agri-800 transition hover:border-agri-600 hover:bg-agri-600 hover:text-white"
+                            >
+                              <span>DOI</span>
+                              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                              </svg>
+                            </a>
+                          )}
+
+                          {pub.url && (
+                            <a
+                              href={pub.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1.5 rounded-lg border border-robo-200 bg-robo-50/70 px-3 py-1.5 text-xs font-semibold text-robo-700 transition hover:border-robo-600 hover:bg-robo-600 hover:text-white"
+                            >
+                              <span>{pub.urlLabel || 'Paper / Link'}</span>
+                              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                              </svg>
+                            </a>
+                          )}
+
+                          <button
+                            type="button"
+                            data-copy-bibtex={bibtexString}
+                            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+                          >
+                            <svg class="h-3.5 w-3.5 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                            </svg>
+                            <span data-bibtex-label>Copy BibTeX</span>
+                          </button>
+
+                          {pub.projectId && (
+                            <a
+                              href={`/research/#${pub.projectId}`}
+                              class="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-agri-200/80 bg-sage-50 px-3 py-1.5 text-xs font-semibold text-agri-800 transition hover:border-agri-500 hover:bg-agri-50"
+                            >
+                              <svg class="h-3.5 w-3.5 text-agri-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                              </svg>
+                              <span>
+                                Project: {linkedProject ? linkedProject.shortTitle : pub.projectId} &rarr;
+                              </span>
+                            </a>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Copy Toast Notification -->
+  <div
+    id="bibtex-toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 right-6 z-50 flex translate-y-4 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-all duration-200"
+  >
+    <svg class="h-4 w-4 text-agri-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span>Copied BibTeX citation to clipboard!</span>
+  </div>
+
+  <script>
+    function initPublicationsPage() {
+      const typeButtons = document.querySelectorAll<HTMLButtonElement>('[data-type-btn]');
+      const domainButtons = document.querySelectorAll<HTMLButtonElement>('[data-domain-btn]');
+      const searchInput = document.querySelector<HTMLInputElement>('#pub-search');
+      const clearSearchBtn = document.querySelector<HTMLButtonElement>('#pub-search-clear');
+      const resetBtn = document.querySelector<HTMLButtonElement>('#pub-reset-btn');
+      const emptyResetBtn = document.querySelector<HTMLButtonElement>('#pub-empty-reset');
+      const visibleCountEl = document.querySelector<HTMLElement>('#pub-visible-count');
+      const emptyStateEl = document.querySelector<HTMLElement>('#pub-empty-state');
+      const yearSections = document.querySelectorAll<HTMLElement>('[data-year-section]');
+      const yearJumpLinks = document.querySelectorAll<HTMLAnchorElement>('[data-year-jump]');
+      const cards = document.querySelectorAll<HTMLElement>('[data-pub-card]');
+      const toast = document.querySelector<HTMLElement>('#bibtex-toast');
+
+      if (!cards.length) return;
+
+      let activeType = 'all';
+      let activeDomain = 'all';
+      let searchQuery = '';
+      let toastTimer: number | undefined;
+
+      function updateTypeButtonStyles() {
+        typeButtons.forEach((btn) => {
+          const isSelected = btn.dataset.typeBtn === activeType;
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          const badge = btn.querySelector('.pub-type-count');
+
+          if (isSelected) {
+            btn.className =
+              'pub-type-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-slate-900 text-white shadow-sm';
+            if (badge) {
+              badge.className =
+                'pub-type-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white/20 text-white';
+            }
+          } else {
+            btn.className =
+              'pub-type-tab inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-slate-100/90 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900';
+            if (badge) {
+              badge.className =
+                'pub-type-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white text-slate-500';
+            }
+          }
+        });
+      }
+
+      function updateDomainButtonStyles() {
+        domainButtons.forEach((btn) => {
+          const isSelected = btn.dataset.domainBtn === activeDomain;
+          if (isSelected) {
+            btn.className =
+              'pub-domain-pill shrink-0 rounded-full border border-agri-600 bg-agri-600 px-3 py-1 text-xs font-medium text-white transition-all';
+          } else {
+            btn.className =
+              'pub-domain-pill shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-all hover:border-agri-500/50 hover:text-agri-800';
+          }
+        });
+      }
+
+      function applyFilters() {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        let totalVisible = 0;
+
+        yearSections.forEach((section) => {
+          const year = section.dataset.yearSection;
+          const sectionCards = section.querySelectorAll<HTMLElement>('[data-pub-card]');
+          let yearVisible = 0;
+
+          sectionCards.forEach((card) => {
+            const cardType = card.dataset.type || '';
+            const cardDomains: string[] = JSON.parse(card.dataset.domains || '[]');
+            const cardSearch = card.dataset.search || '';
+
+            const matchesType = activeType === 'all' || cardType === activeType;
+            const matchesDomain = activeDomain === 'all' || cardDomains.includes(activeDomain);
+            const matchesSearch = !normalizedQuery || cardSearch.includes(normalizedQuery);
+
+            const isVisible = matchesType && matchesDomain && matchesSearch;
+            card.classList.toggle('hidden', !isVisible);
+
+            if (isVisible) {
+              yearVisible += 1;
+              totalVisible += 1;
+            }
+          });
+
+          section.classList.toggle('hidden', yearVisible === 0);
+
+          const countEl = section.querySelector<HTMLElement>('[data-year-count]');
+          const labelEl = section.querySelector<HTMLElement>('[data-year-label]');
+          if (countEl) countEl.textContent = String(yearVisible);
+          if (labelEl) labelEl.textContent = yearVisible === 1 ? 'paper' : 'papers';
+
+          yearJumpLinks.forEach((link) => {
+            if (link.dataset.yearJump === year) {
+              link.classList.toggle('opacity-40', yearVisible === 0);
+              link.classList.toggle('pointer-events-none', yearVisible === 0);
+            }
+          });
+        });
+
+        if (visibleCountEl) {
+          visibleCountEl.textContent = String(totalVisible);
+        }
+
+        const isFiltered =
+          activeType !== 'all' || activeDomain !== 'all' || normalizedQuery.length > 0;
+
+        if (resetBtn) {
+          resetBtn.classList.toggle('hidden', !isFiltered);
+        }
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle('hidden', normalizedQuery.length === 0);
+        }
+        if (emptyStateEl) {
+          emptyStateEl.classList.toggle('hidden', totalVisible > 0);
+        }
+      }
+
+      typeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeType = btn.dataset.typeBtn || 'all';
+          updateTypeButtonStyles();
+          applyFilters();
+        });
+      });
+
+      domainButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDomain = btn.dataset.domainBtn || 'all';
+          updateDomainButtonStyles();
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          searchQuery = searchInput.value;
+          applyFilters();
+        });
+      }
+
+      if (clearSearchBtn && searchInput) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchQuery = '';
+          searchInput.focus();
+          applyFilters();
+        });
+      }
+
+      function resetAllFilters() {
+        activeType = 'all';
+        activeDomain = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        updateTypeButtonStyles();
+        updateDomainButtonStyles();
+        applyFilters();
+      }
+
+      resetBtn?.addEventListener('click', resetAllFilters);
+      emptyResetBtn?.addEventListener('click', resetAllFilters);
+
+      // Copy BibTeX handler
+      const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]');
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const bibtex = btn.dataset.copyBibtex || '';
+          if (!bibtex) return;
+          const labelSpan = btn.querySelector<HTMLElement>('[data-bibtex-label]');
+
+          try {
+            await navigator.clipboard.writeText(bibtex);
+          } catch {
+            const textarea = document.createElement('textarea');
+            textarea.value = bibtex;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+          }
+
+          if (labelSpan) {
+            const original = labelSpan.textContent;
+            labelSpan.textContent = 'Copied!';
+            btn.classList.add('border-agri-500', 'bg-agri-50', 'text-agri-800');
+            window.setTimeout(() => {
+              labelSpan.textContent = original || 'Copy BibTeX';
+              btn.classList.remove('border-agri-500', 'bg-agri-50', 'text-agri-800');
+            }, 1800);
+          }
+
+          if (toast) {
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => {
+              toast.classList.add('opacity-0', 'translate-y-4');
+              toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+          }
+        });
+      });
+    }
+
+    initPublicationsPage();
+    document.addEventListener('astro:after-swap', initPublicationsPage);
+  </script>
+</BaseLayout>

@@ -1,0 +1,950 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+import { publications } from '@/data/publications';
+import { awards, scholarships } from '@/data/achievements';
+import type { ResearchDomain, ResearchPillar } from '@/types/content';
+
+const featuredPubsRaw = publications.filter((p) => p.featured);
+const selectedPublications = (
+  featuredPubsRaw.length > 0 ? featuredPubsRaw : publications
+).slice(0, 4);
+
+const highlightedAwards = [
+  ...awards.filter((a) => a.featured),
+  ...awards.filter((a) => !a.featured),
+].slice(0, 3);
+
+const highlightedScholarships = scholarships.slice(0, 2);
+
+const getDoiUrl = (doi: string): string =>
+  doi.startsWith('http://') || doi.startsWith('https://')
+    ? doi
+    : `https://doi.org/${doi.replace(/^doi:\s*/i, '')}`;
+
+const isLabAuthor = (author: string, labAuthors: string[]): boolean =>
+  labAuthors.some(
+    (la) =>
+      la.toLowerCase() === author.toLowerCase() ||
+      author.toLowerCase().includes(la.toLowerCase())
+  );
+
+const accentStyles: Record<
+  ResearchPillar['accent'],
+  {
+    topBorder: string;
+    codeBadge: string;
+    iconWrap: string;
+    chipHover: string;
+  }
+> = {
+  green: {
+    topBorder: 'border-t-agri-600',
+    codeBadge: 'bg-agri-50 text-agri-800 border-agri-200',
+    iconWrap: 'bg-agri-50 text-agri-700 border-agri-100',
+    chipHover: 'group-hover:border-agri-200 group-hover:bg-agri-50/50',
+  },
+  blue: {
+    topBorder: 'border-t-robo-600',
+    codeBadge: 'bg-robo-50 text-robo-700 border-robo-200',
+    iconWrap: 'bg-robo-50 text-robo-600 border-robo-100',
+    chipHover: 'group-hover:border-robo-200 group-hover:bg-robo-50/50',
+  },
+  teal: {
+    topBorder: 'border-t-teal-600',
+    codeBadge: 'bg-teal-50 text-teal-800 border-teal-200',
+    iconWrap: 'bg-teal-50 text-teal-700 border-teal-100',
+    chipHover: 'group-hover:border-teal-200 group-hover:bg-teal-50/50',
+  },
+  amber: {
+    topBorder: 'border-t-amber-500',
+    codeBadge: 'bg-amber-50 text-amber-800 border-amber-200',
+    iconWrap: 'bg-amber-50 text-amber-700 border-amber-100',
+    chipHover: 'group-hover:border-amber-200 group-hover:bg-amber-50/50',
+  },
+};
+
+const fallbackPlatformImages = [
+  '/images/gallery/chamoe-robot-lab.jpg',
+  '/images/gallery/pest-monitoring.jpg',
+  '/images/gallery/chamoe-greenhouse-field.jpg',
+  '/images/research/lab-overview.jpg',
+];
+
+const getDomainShortClass = (domain: ResearchDomain): string => {
+  switch (domain) {
+    case 'Robotics & Harvesting':
+      return 'bg-agri-50 text-agri-800 border-agri-200';
+    case 'Computer Vision':
+      return 'bg-robo-50 text-robo-700 border-robo-200';
+    case 'Greenhouse & Energy':
+      return 'bg-teal-50 text-teal-800 border-teal-200';
+    case 'Sensing & AI':
+      return 'bg-amber-50 text-amber-800 border-amber-200';
+  }
+};
+---
+
+<BaseLayout
+  title="AgTech Research Lab · Sejong University — Agricultural Robotics & Physical AI"
+  description={siteConfig.heroDescription}
+  currentPath="/"
+>
+  <!-- 1. HERO SECTION -->
+  <section class="relative overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-sage-50/80 via-white to-white">
+    <!-- Engineering Blueprint Background -->
+    <div class="pointer-events-none absolute inset-0 bg-eng-grid opacity-85" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -top-28 right-1/4 h-96 w-96 rounded-full bg-robo-500/5 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute top-1/3 -left-24 h-96 w-96 rounded-full bg-agri-500/5 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Headline, Description, CTAs, Metrics -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Status Pill Badge -->
+          <div
+            class="inline-flex items-center gap-2.5 rounded-full border border-agri-700/20 bg-white/95 px-3.5 py-1.5 shadow-sm"
+          >
+            <span class="relative flex h-2 w-2" aria-hidden="true">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-agri-500 opacity-75"
+              ></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-agri-600"></span>
+            </span>
+            <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-slate-700 uppercase">
+              SEJONG UNIVERSITY &middot; AGRICULTURAL ROBOTICS &amp; PHYSICAL AI
+            </span>
+          </div>
+
+          <!-- Hero Headline -->
+          <h1
+            class="text-3xl sm:text-4xl lg:text-[2.95rem] font-extrabold tracking-tight text-slate-900 leading-[1.13]"
+          >
+            {siteConfig.heroTitle}{' '}
+            <span
+              class="block sm:inline bg-gradient-to-r from-agri-700 via-agri-600 to-robo-600 bg-clip-text text-transparent"
+            >
+              {siteConfig.heroHighlight}
+            </span>
+          </h1>
+
+          <!-- Hero Description -->
+          <p class="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+            {siteConfig.heroDescription}
+          </p>
+
+          <!-- Dual CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a
+              href="/research/"
+              class="inline-flex items-center gap-2 rounded-full bg-agri-700 hover:bg-agri-800 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:shadow transition-all duration-150"
+            >
+              <span>Explore Research</span>
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="/publications/"
+              class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:bg-slate-50 hover:border-slate-400 px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-150"
+            >
+              <svg
+                class="h-4 w-4 text-robo-600"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Publications</span>
+            </a>
+          </div>
+
+          <!-- 4 Core Metrics Monospace Counter Cards -->
+          <div class="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {
+              siteConfig.metrics.map((metric) => (
+                <div class="rounded-xl border border-slate-200/90 bg-white/95 p-3.5 shadow-card hover:border-agri-600/30 transition-colors">
+                  <div class="font-mono text-2xl sm:text-[1.65rem] font-bold tracking-tight text-slate-900">
+                    {metric.value}
+                  </div>
+                  <div class="mt-0.5 text-xs font-semibold text-slate-800">
+                    {metric.label}
+                  </div>
+                  <div class="mt-0.5 font-mono text-[10px] text-slate-500 leading-snug">
+                    {metric.sublabel}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Right Column: Agricultural Robotics & Greenhouse Vision HUD Showcase -->
+        <div class="lg:col-span-5">
+          <div
+            class="relative rounded-2xl border border-slate-800 bg-slate-950 p-3 sm:p-3.5 shadow-2xl overflow-hidden"
+          >
+            <!-- Top Telemetry Header -->
+            <div
+              class="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-slate-800/90 font-mono text-[10px] text-slate-400"
+            >
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-agri-500" aria-hidden="true"></span>
+                <span class="text-slate-200 font-semibold tracking-wider">
+                  AGTECH-HUD // FIELD &amp; LAB
+                </span>
+              </div>
+              <span class="text-robo-500">SEJONG UNIV &middot; 502B</span>
+            </div>
+
+            <!-- Main Lab Robotics Frame -->
+            <div class="relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+              <img
+                src="/images/gallery/chamoe-robot-lab.jpg"
+                alt="Autonomous quadruped harvesting robot and vision testbed in AgTech Research Lab"
+                class="h-56 sm:h-64 w-full object-cover object-center"
+                loading="eager"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"
+                aria-hidden="true"
+              >
+              </div>
+
+              <!-- Corner Reticle Brackets -->
+              <svg
+                class="pointer-events-none absolute top-2.5 right-2.5 h-6 w-6 text-robo-500/80"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="M14 4h6v6M10 20H4v-6" />
+              </svg>
+
+              <!-- Top-left HUD Badge 1 -->
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-md border border-agri-500/40 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-agri-200"
+                >
+                  <span class="h-1.5 w-1.5 rounded-full bg-agri-500" aria-hidden="true"></span>
+                  QUADRUPED HARVESTING
+                </span>
+              </div>
+
+              <!-- Bottom Caption + HUD Badge 2 -->
+              <div class="absolute bottom-3 inset-x-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded-md border border-robo-500/40 bg-slate-950/85 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-robo-200"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-robo-500" aria-hidden="true"></span>
+                    YOLOv11 / SEGFORMER VISION
+                  </span>
+                </div>
+                <span class="font-mono text-[10px] text-slate-300 bg-slate-950/75 px-2 py-0.5 rounded">
+                  Robotics &amp; Perception Testbed
+                </span>
+              </div>
+            </div>
+
+            <!-- Secondary Commercial Greenhouse Field Frame -->
+            <div class="mt-2.5 grid grid-cols-12 gap-2.5 items-stretch">
+              <div class="col-span-7 relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                <img
+                  src="/images/gallery/chamoe-greenhouse-field.jpg"
+                  alt="Commercial Korean melon (chamoe) greenhouse field deployment"
+                  class="h-32 sm:h-36 w-full object-cover object-center"
+                  loading="eager"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"
+                  aria-hidden="true"
+                >
+                </div>
+                <div class="absolute bottom-2 left-2 right-2">
+                  <span
+                    class="inline-flex items-center gap-1.5 rounded border border-teal-400/40 bg-slate-950/85 backdrop-blur-md px-2 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-teal-200"
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-teal-400" aria-hidden="true"></span>
+                    ENERGYPLUS DIGITAL TWIN
+                  </span>
+                </div>
+              </div>
+
+              <!-- Telemetry Spec Mini-Panel -->
+              <div
+                class="col-span-5 rounded-xl border border-slate-800 bg-slate-900/90 bg-hud-grid p-3 flex flex-col justify-between"
+              >
+                <div class="space-y-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-robo-500 font-semibold">
+                    Field-to-Lab Loop
+                  </span>
+                  <p class="text-xs font-semibold text-white leading-snug">
+                    Commercial Greenhouse &amp; Robotic Manipulation
+                  </p>
+                </div>
+                <div class="space-y-1 pt-2 border-t border-slate-800 font-mono text-[10px] text-slate-400">
+                  <div class="flex items-center justify-between">
+                    <span>RGB-D + Edge AI</span>
+                    <span class="text-agri-500">ACTIVE</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span>BES / HVAC Sim</span>
+                    <span class="text-robo-500">COUPLED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 4 CORE RESEARCH PILLARS -->
+  <section class="py-16 sm:py-20 bg-slate-50/70 border-b border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-agri-700">
+            Core Research Architecture
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Four Research Pillars
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
+            Bridging embodied robotic intelligence, agricultural computer vision, greenhouse energy modeling, and AI biosensing.
+          </p>
+        </div>
+        <a
+          href="/research/"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-agri-700 hover:text-agri-800 shrink-0"
+        >
+          <span>Full Research Overview</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        {
+          siteConfig.pillars.map((pillar) => {
+            const style = accentStyles[pillar.accent];
+            return (
+              <article
+                class:list={[
+                  'group flex flex-col justify-between rounded-2xl border border-slate-200/90 border-t-4 bg-white p-6 shadow-card hover:shadow-card-hover transition-all duration-200',
+                  style.topBorder,
+                ]}
+              >
+                <div>
+                  <!-- Code + Icon Header -->
+                  <div class="flex items-center justify-between gap-3 mb-4">
+                    <span
+                      class:list={[
+                        'inline-flex items-center rounded-md border px-2.5 py-0.5 font-mono text-xs font-bold',
+                        style.codeBadge,
+                      ]}
+                    >
+                      PILLAR {pillar.code}
+                    </span>
+
+                    <div
+                      class:list={[
+                        'flex h-9 w-9 items-center justify-center rounded-lg border',
+                        style.iconWrap,
+                      ]}
+                    >
+                      {pillar.accent === 'green' && (
+                        <svg
+                          class="h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect width="16" height="12" x="4" y="8" rx="2" />
+                          <path d="M2 14h2M20 14h2M15 13v2M9 13v2M12 8V4H8" />
+                        </svg>
+                      )}
+                      {pillar.accent === 'blue' && (
+                        <svg
+                          class="h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      )}
+                      {pillar.accent === 'teal' && (
+                        <svg
+                          class="h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 21h18M5 21V10l7-6 7 6v11" />
+                          <path d="M9 21v-5a3 3 0 0 1 6 0v5" />
+                        </svg>
+                      )}
+                      {pillar.accent === 'amber' && (
+                        <svg
+                          class="h-4 w-4"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      )}
+                    </div>
+                  </div>
+
+                  <!-- Title & Subtitle -->
+                  <h3 class="text-lg font-bold text-slate-900 leading-snug">
+                    {pillar.title}
+                  </h3>
+                  <p class="mt-1 font-mono text-xs font-medium text-slate-500">
+                    {pillar.subtitle}
+                  </p>
+
+                  <!-- Description -->
+                  <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                <!-- Keywords -->
+                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                  {pillar.keywords.map((kw) => (
+                    <span
+                      class:list={[
+                        'rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] text-slate-600 transition-colors',
+                        style.chipHover,
+                      ]}
+                    >
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ROBOTIC PLATFORMS & TESTBEDS SPOTLIGHT -->
+  <section class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-robo-600">
+            Hardware &amp; Simulation Infrastructure
+          </span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            Robotic Platforms &amp; Testbeds
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm sm:text-base text-slate-600">
+            Field-validated autonomous platforms, custom end-effectors, edge-AI camera rails, and physics-based greenhouse simulators.
+          </p>
+        </div>
+        <a
+          href="/research/#platforms"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-robo-600 hover:text-robo-700 shrink-0"
+        >
+          <span>Platform Specifications</span>
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+
+      <div
+        class:list={[
+          'grid grid-cols-1 gap-6',
+          siteConfig.platforms.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3',
+        ]}
+      >
+        {
+          siteConfig.platforms.map((platform, idx) => {
+            const imgSrc =
+              platform.image || fallbackPlatformImages[idx % fallbackPlatformImages.length];
+            return (
+              <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card hover:shadow-card-hover transition-all duration-200">
+                <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-900">
+                  <img
+                    src={imgSrc}
+                    alt={platform.name}
+                    class="h-full w-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                  <div
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div class="absolute top-3 left-3">
+                    <span class="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-robo-200">
+                      <span class="h-1.5 w-1.5 rounded-full bg-robo-500" aria-hidden="true" />
+                      {platform.category}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-900 group-hover:text-agri-700 transition-colors">
+                      {platform.name}
+                    </h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                      {platform.description}
+                    </p>
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
+                    {platform.specs.map((spec) => (
+                      <span class="rounded bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-700">
+                        {spec}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TWO-COLUMN LIVE HIGHLIGHTS: RECENT AWARDS & FELLOWSHIPS + SELECTED PUBLICATIONS -->
+  <section class="py-16 sm:py-20 bg-sage-50/70 border-b border-slate-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Column: Recent Awards & Fellowships (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-agri-700">
+                  Honors &amp; Talent
+                </span>
+                <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900">
+                  Recent Awards &amp; Fellowships
+                </h2>
+              </div>
+              <a
+                href="/achievements/"
+                class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-agri-700 hover:text-agri-800 shrink-0"
+              >
+                <span>View All Achievements</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Highlighted Scholarships (e.g., 2026 AI SeoulTech Research Scholarship) -->
+              {
+                highlightedScholarships.map((sch) => (
+                  <article class="rounded-xl border border-robo-200/80 bg-white p-5 shadow-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-full bg-robo-50 border border-robo-200 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-robo-700">
+                        <span class="h-1.5 w-1.5 rounded-full bg-robo-600" aria-hidden="true" />
+                        FELLOWSHIP &middot; {sch.year}
+                      </span>
+                      <span class="font-mono text-[11px] font-semibold text-agri-700 bg-agri-50 border border-agri-200 rounded-md px-2 py-0.5">
+                        {sch.recipients.length}{' '}
+                        {sch.recipients.length === 1 ? 'Recipient' : 'Recipients'} Selected
+                      </span>
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 leading-snug">
+                      {sch.program}
+                    </h3>
+                    <p class="mt-0.5 text-xs font-medium text-slate-500">
+                      {sch.sponsor}
+                      {sch.grantSummary ? ` · ${sch.grantSummary}` : ''}
+                    </p>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                      {sch.description}
+                    </p>
+
+                    <div class="mt-3 flex flex-wrap gap-1.5">
+                      {sch.recipients.map((r) => (
+                        <span class="inline-flex items-center gap-1 rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                          <span class="font-semibold text-slate-900">{r.name}</span>
+                          <span class="text-slate-400">({r.degree})</span>
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))
+              }
+
+              <!-- Highlighted Awards (e.g., 36th Science & Technology Outstanding Paper Award) -->
+              {
+                highlightedAwards.map((award) => (
+                  <article class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-card hover:border-agri-600/30 transition-colors">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span
+                        class:list={[
+                          'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold',
+                          award.scope === 'International'
+                            ? 'bg-amber-50 border-amber-200 text-amber-800'
+                            : 'bg-agri-50 border-agri-200 text-agri-800',
+                        ]}
+                      >
+                        {award.scope.toUpperCase()} AWARD &middot; {award.year}
+                      </span>
+                      {award.date && (
+                        <span class="font-mono text-[11px] text-slate-400">{award.date}</span>
+                      )}
+                    </div>
+
+                    <h3 class="text-base font-bold text-slate-900 leading-snug">
+                      {award.title}
+                    </h3>
+                    <p class="mt-1 text-xs font-semibold text-slate-600">
+                      {award.organization}
+                    </p>
+                    <p class="mt-1 text-xs text-slate-500">
+                      Recipients: <span class="font-medium text-slate-700">{award.recipients}</span>
+                    </p>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                      {award.description}
+                    </p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <a
+              href="/achievements/"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-agri-700 hover:text-agri-800"
+            >
+              <span>View All Achievements &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Selected Publications (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="font-mono text-xs font-semibold uppercase tracking-widest text-robo-600">
+                  Peer-Reviewed Output
+                </span>
+                <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-slate-900">
+                  Selected Publications
+                </h2>
+              </div>
+              <a
+                href="/publications/"
+                class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-robo-600 hover:text-robo-700 shrink-0"
+              >
+                <span>View All Publications</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="space-y-4">
+              {
+                selectedPublications.map((pub) => {
+                  const externalHref = pub.doi
+                    ? getDoiUrl(pub.doi)
+                    : pub.url
+                      ? pub.url
+                      : undefined;
+
+                  return (
+                    <article class="group rounded-xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-card hover:shadow-card-hover hover:border-robo-600/30 transition-all duration-200">
+                      <!-- Metadata Badges -->
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="rounded bg-slate-900 px-2 py-0.5 font-mono text-xs font-bold text-white">
+                            {pub.year}
+                          </span>
+                          {pub.indexing && (
+                            <span class="rounded border border-robo-200 bg-robo-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-robo-700">
+                              {pub.indexing}
+                            </span>
+                          )}
+                          {pub.domains[0] && (
+                            <span
+                              class:list={[
+                                'rounded border px-2 py-0.5 font-mono text-[11px] font-medium',
+                                getDomainShortClass(pub.domains[0]),
+                              ]}
+                            >
+                              {pub.domains[0]}
+                            </span>
+                          )}
+                          {pub.award && (
+                            <span class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-800">
+                              ★ {pub.award}
+                            </span>
+                          )}
+                        </div>
+
+                        {externalHref && (
+                          <a
+                            href={externalHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-robo-50 hover:border-robo-200 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700 hover:text-robo-700 transition-colors"
+                          >
+                            <span>{pub.doi ? 'DOI' : pub.urlLabel || 'Paper'}</span>
+                            <svg
+                              class="h-3 w-3"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 17 17 7" />
+                              <path d="M7 7h10v10" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+
+                      <!-- Title -->
+                      <h3 class="text-base sm:text-[1.05rem] font-bold text-slate-900 leading-snug group-hover:text-robo-700 transition-colors">
+                        {externalHref ? (
+                          <a href={externalHref} target="_blank" rel="noopener noreferrer">
+                            {pub.title}
+                          </a>
+                        ) : (
+                          pub.title
+                        )}
+                      </h3>
+
+                      <!-- Authors -->
+                      <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        {pub.authors.map((author, idx) => {
+                          const highlight = isLabAuthor(author, pub.labAuthors);
+                          const isCorr = pub.correspondingAuthors?.includes(author);
+                          return (
+                            <>
+                              <span
+                                class:list={[
+                                  highlight
+                                    ? 'font-semibold text-slate-900 underline decoration-agri-500/60 decoration-2 underline-offset-2'
+                                    : 'text-slate-600',
+                                ]}
+                              >
+                                {author}
+                                {isCorr ? '*' : ''}
+                              </span>
+                              {idx < pub.authors.length - 1 ? ', ' : ''}
+                            </>
+                          );
+                        })}
+                      </p>
+
+                      <!-- Venue -->
+                      <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                        <span class="font-semibold italic text-slate-800">{pub.venue}</span>
+                        {pub.venueDetail && (
+                          <span class="font-mono text-[11px] text-slate-500">
+                            ({pub.venueDetail})
+                          </span>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <a
+              href="/publications/"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-robo-600 hover:text-robo-700"
+            >
+              <span>View All Publications &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FUNDING PARTNERS & RECRUITING CTA BANNER -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
+      <!-- Funding Partners Strip -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-500">
+            R&amp;D Sponsors &amp; Institutional Partners
+          </span>
+          <h2 class="mt-1.5 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            Supported by National &amp; Regional Funding Agencies
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          {
+            siteConfig.funders.map((funder) => (
+              <div class="flex flex-col items-center justify-center rounded-xl border border-slate-200/90 bg-slate-50/70 px-3.5 py-4 text-center hover:border-agri-600/30 hover:bg-white transition-colors">
+                <span class="font-mono text-sm sm:text-base font-extrabold tracking-tight text-slate-900">
+                  {funder.acronym}
+                </span>
+                <span class="mt-1 text-[11px] text-slate-500 leading-tight line-clamp-2">
+                  {funder.name}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Recruiting Callout Banner -->
+      <div
+        class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-agri-950 p-8 sm:p-10 lg:p-12 text-white shadow-xl"
+      >
+        <div class="pointer-events-none absolute inset-0 bg-hud-grid opacity-70" aria-hidden="true"></div>
+        <div
+          class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-robo-500/15 blur-3xl"
+          aria-hidden="true"
+        >
+        </div>
+        <div
+          class="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-agri-500/15 blur-3xl"
+          aria-hidden="true"
+        >
+        </div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 rounded-full border border-agri-500/40 bg-agri-950/80 px-3.5 py-1 font-mono text-xs font-semibold text-agri-200">
+              <span class="h-2 w-2 rounded-full bg-agri-500" aria-hidden="true"></span>
+              OPEN POSITIONS &middot; GRADUATE &amp; UNDERGRADUATE RESEARCHERS
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+              {siteConfig.recruiting.headline}
+            </h2>
+
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+              {siteConfig.recruiting.summary}
+            </p>
+
+            <div class="pt-1 flex flex-wrap gap-2">
+              {
+                siteConfig.recruiting.tracks.map((track) => (
+                  <span class="rounded-lg border border-slate-700/90 bg-slate-900/80 px-3 py-1 font-mono text-xs text-slate-200">
+                    {track}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <a
+              href="/contact/#join-us"
+              class="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-full bg-agri-600 hover:bg-agri-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-colors"
+            >
+              <span>Apply &amp; Join Our Lab</span>
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="/members/"
+              class="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/80 hover:bg-slate-800 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors"
+            >
+              <span>Meet Our People</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
