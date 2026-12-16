@@ -304,7 +304,8 @@ export const alumni: Alumnus[] = [
     photo: '/images/members/ahn-juyeon.jpg',
     initials: 'JA',
     researchTopic: 'Time-Series Forecasting of Greenhouse Environment and Crop Growth',
-    currentPosition: 'Korea Institute of Science and Technology (KIST)',
+    currentPosition:
+      'Gyeonggi-do Agricultural Research & Extension Services (GARES)',
     links: {
       linkedin: 'https://www.linkedin.com/in/주연-안-841b91214/',
     },
