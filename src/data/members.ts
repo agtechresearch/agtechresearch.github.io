@@ -79,7 +79,7 @@ export const piProfile: PIProfile = {
 };
 
 export const members: Member[] = [
-  // Ph.D. Students (4)
+  // Ph.D. Students (5)
   {
     id: 'yoel-kim',
     name: 'Yoel Kim',
@@ -152,6 +152,22 @@ export const members: Member[] = [
       github: 'https://github.com/juliuskwon',
     },
   },
+  {
+    id: 'hangyeol-lee',
+    name: 'Hangyeol Lee',
+    koreanName: '이한결',
+    group: 'phd',
+    role: 'Ph.D. Student',
+    period: 'Starting 2027.03',
+    initials: 'HL',
+    researchTopics: [
+      'Robotic Manipulation',
+      'Motion Planning & Reachability',
+    ],
+    links: {
+      github: 'https://github.com/tivorhee',
+    },
+  },
 
   // Master's Students (3)
   {
@@ -212,7 +228,7 @@ export const members: Member[] = [
     },
   },
 
-  // Undergraduate Researchers (4)
+  // Undergraduate Researchers (3)
   {
     id: 'hyeongseo-jeon',
     name: 'Hyeongseo Jeon',
@@ -228,22 +244,6 @@ export const members: Member[] = [
     ],
     links: {
       github: 'https://github.com/erichyengseojun',
-    },
-  },
-  {
-    id: 'hangyeol-lee',
-    name: 'Hangyeol Lee',
-    koreanName: '이한결',
-    group: 'undergrad',
-    role: 'Undergraduate Research Intern',
-    period: '2026.07 – Present',
-    initials: 'HL',
-    researchTopics: [
-      'Robotic Manipulation',
-      'Motion Planning & Reachability',
-    ],
-    links: {
-      github: 'https://github.com/tivorhee',
     },
   },
   {

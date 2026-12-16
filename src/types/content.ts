@@ -47,9 +47,11 @@ export interface RoboticPlatform {
   id: string;
   name: string;
   category: string;
+  kind?: 'hardware' | 'simulation';
   description: string;
   specs: string[];
   image?: string;
+  imageCaption?: string;
 }
 
 export interface SiteConfig {
@@ -165,7 +167,7 @@ export interface Publication {
   correspondingAuthors?: string[];
   venue: string;
   venueDetail?: string;
-  indexing?: 'SCIE' | 'ESCI' | 'Scopus' | 'IEEE' | 'ASABE' | 'ActaHortic' | 'KCI' | 'KCI / Domestic' | 'arXiv';
+  indexing?: 'SCIE' | 'WoS (ESCI) · Scopus' | 'ESCI' | 'Scopus' | 'IEEE' | 'ASABE' | 'ActaHortic' | 'KCI' | 'KCI / Domestic' | 'arXiv';
   domains: ResearchDomain[];
   doi?: string;
   url?: string;
@@ -220,9 +222,10 @@ export interface ScholarshipItem {
 
 export type MilestoneCategory =
   | 'Award & Honor'
-  | 'Scholarship & Fellowship'
+  | 'Scholarship'
   | 'Patent & Tech Transfer'
-  | 'Global Conference'
+  | 'International Conference'
+  | 'Domestic Conference'
   | 'Field & Robotics';
 
 export interface MilestoneItem {

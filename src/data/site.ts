@@ -24,16 +24,22 @@ export const siteConfig: SiteConfig = {
     'The AgTech Research Lab at Sejong University develops legged mobile manipulators, multi-camera edge perception, thermodynamic greenhouse co-simulation, and off-grid crop monitoring systems for protected agriculture.',
   heroPhotos: [
     {
-      src: '/images/home/chamdog-harvesting-field.jpg',
-      alt: 'ChamDog quadruped mobile manipulator harvesting Korean melons in a vertical greenhouse',
+      src: '/images/home/chamdog-hero-cutout.jpg',
+      alt: 'ChamDog autonomous quadruped mobile manipulator with 6-DoF arm and 3-finger peduncle cutter-gripper',
       caption:
-        'ChamDog legged mobile manipulator with a 6-DoF arm and 3-finger cutter-gripper in a commercial vertical Korean melon greenhouse (Seongju).',
+        'ChamDog integrated legged mobile manipulator combining Ghost Robotics Vision 60, Kinova 6-DoF arm, tri-fisheye and wrist stereo vision, and custom 3-finger cutter-gripper.',
     },
     {
       src: '/images/home/nexton-smartfarm-uav.jpg',
       alt: 'Autonomous scouting UAV flying along multi-tier strawberry beds at NextOn vertical smart farm',
       caption:
-        'Autonomous indoor quadrotor UAV conducting crop scouting along multi-tier hydroponic strawberry aisles at NextOn smart farm (Taebaek).',
+        'Autonomous indoor quadrotor UAV conducting crop scouting along multi-tier hydroponic strawberry aisles at NextOn vertical smart farm (Taebaek).',
+    },
+    {
+      src: '/images/home/seongju-greenhouse-group.jpg',
+      alt: 'Field trial with Prof. Hyun Kwon Suh, lab researchers, GBARES collaborator, and Vision 60 quadruped at Seongju Korean Melon & Vegetable Research Institute',
+      caption:
+        'Field trial at GBARES Seongju Korean Melon & Vegetable Research Institute with PI Prof. Hyun Kwon Suh, lab researchers, collaborating researcher, and Vision 60 platform.',
     },
     {
       src: '/images/home/lab-members-group.jpg',
@@ -139,6 +145,7 @@ export const siteConfig: SiteConfig = {
       id: 'chamdog-legged-manipulator',
       name: 'ChamDog Quadruped Manipulator',
       category: 'Legged Harvesting Robot',
+      kind: 'hardware',
       description:
         'A Ghost Robotics Vision 60 quadruped integrated with a Kinova 6-DoF robotic arm, custom 3-finger peduncle cutter-gripper, multi-camera vision suite, and NVIDIA Jetson AGX Orin running DLA INT8 perception and Behavior Tree harvesting control in vertical Korean melon greenhouses.',
       specs: [
@@ -152,6 +159,7 @@ export const siteConfig: SiteConfig = {
       id: 'greenhouse-uav-edge-rail',
       name: 'Autonomous Indoor UAV & Off-Grid Pest Imager',
       category: 'Aerial & Off-Grid Sensing Hardware',
+      kind: 'hardware',
       description:
         'Indoor scouting quadrotor UAVs equipped with VIO, optical-flow stabilization, and AprilTag visual servoing validated in NextOn multi-tier strawberry smart farms, paired with solar off-grid yellow sticky-trap imagers (Witty Pi scheduled power and YOLO11 ensemble) and rail-mounted strawberry growth trackers.',
       specs: [
@@ -162,27 +170,51 @@ export const siteConfig: SiteConfig = {
       image: '/images/home/nexton-smartfarm-uav.jpg',
     },
     {
-      id: 'energyplus-greenlight-digital-twin',
-      name: 'Crop–EnergyPlus Co-Simulation Framework',
-      category: 'Thermodynamic Simulation',
+      id: 'chamdog-isaac-gazebo-sim',
+      name: 'Quadruped Locomotion & Manipulation Simulation',
+      category: 'NVIDIA Isaac Sim · ROS 2 Gazebo · MuJoCo',
+      kind: 'simulation',
+      image: '/images/simulations/chamdog-isaac-sim.jpg',
+      imageCaption:
+        'Parallel quadruped step-obstacle traversal training across multi-world environments in NVIDIA Isaac Sim.',
       description:
-        'Dynamic greenhouse simulation coupling EnergyPlus building thermodynamics and GreenLight climate models with physiological crop sensible and latent heat exchange via the EnergyPlus Python API, supported by deep time-series microclimate forecasters.',
+        'Multi-physics simulation suite combining NVIDIA Isaac Sim parallel reinforcement learning for step-obstacle locomotion and posture control, ROS 2 Gazebo greenhouse digital twins, and MuJoCo/Bullet Physics peduncle cutting and transport dynamics.',
       specs: [
-        'EnergyPlus Python API Bidirectional Crop Coupling',
-        'GreenLight Yield–Energy Trade-Off Analysis',
-        'Transformer & LSTM Microclimate Forecasters',
+        'NVIDIA Isaac Sim Parallel RL Training',
+        'ROS 2 Gazebo Vertical Greenhouse Digital Twin',
+        'MuJoCo & Bullet Physics Manipulation Analysis',
       ],
     },
     {
-      id: 'physics-rl-sim-testbed',
-      name: 'Robotics Physics & Control Simulation Testbed',
-      category: 'Simulation & Control Testbed',
+      id: 'uav-gazebo-px4-sim',
+      name: 'Indoor Vertical-Farm UAV Simulation',
+      category: 'Gazebo Harmonic · PX4 SITL · PPO Wind Control',
+      kind: 'simulation',
+      image: '/images/simulations/uav-vertical-farm-sim.jpg',
+      imageCaption:
+        'Autonomous Starling 2 quadrotor navigating 75 cm multi-tier vertical strawberry aisles in Gazebo Harmonic + PX4 SITL.',
       description:
-        'Physics-based simulation environments in ROS 2 Gazebo, MuJoCo, and Bullet Physics for training PPO reinforcement learning posture controllers under manipulator payload disturbances, analyzing fruit transport shock, and evaluating peduncle cutter-gripper reachability.',
+        'Software-in-the-loop indoor flight simulator coupling Gazebo Harmonic 7-tier vertical farm geometry with PX4 SITL, VIO pose estimation, and surrogate-accelerated PPO crosswind compensation policies prior to field deployment.',
       specs: [
-        'ROS 2 Gazebo & MuJoCo Manipulation Simulators',
-        'PPO Reinforcement Learning Posture Control under Manipulator Payload',
-        'Bullet Physics Fruit Transport Shock & Gripper Reachability Analysis',
+        'Gazebo Harmonic + PX4 v1.15 SITL',
+        '7-Tier Narrow-Aisle (75 cm) VIO Navigation',
+        'Surrogate PPO Crosswind Compensation',
+      ],
+    },
+    {
+      id: 'energyplus-greenlight-digital-twin',
+      name: 'Crop–EnergyPlus Thermodynamic Co-Simulation',
+      category: 'EnergyPlus Python API · GreenLight',
+      kind: 'simulation',
+      image: '/images/simulations/greenhouse-energyplus-3d.jpg',
+      imageCaption:
+        'Multi-span Venlo glasshouse 3D thermodynamic zoning model coupled with physiological crop heat exchange.',
+      description:
+        'Dynamic greenhouse simulation coupling multi-zone EnergyPlus building energy models and GreenLight climate equations with physiological crop transpiration feedback via the EnergyPlus Python API.',
+      specs: [
+        'EnergyPlus Python API Bidirectional Coupling',
+        'Multi-Span 3D Microclimate Zoning',
+        'GreenLight & Deep Time-Series Forecasters',
       ],
     },
   ],
@@ -190,6 +222,10 @@ export const siteConfig: SiteConfig = {
     {
       acronym: 'MAFRA',
       name: 'Ministry of Agriculture, Food and Rural Affairs',
+    },
+    {
+      acronym: 'MSIT / IITP',
+      name: 'Ministry of Science and ICT & Institute of Information & Communications Technology Planning & Evaluation',
     },
     {
       acronym: 'RDA',
@@ -204,8 +240,12 @@ export const siteConfig: SiteConfig = {
       name: 'Gyeongsangbuk-do Agricultural Research & Extension Services',
     },
     {
-      acronym: 'IITP',
-      name: 'Institute of Information & Communications Technology Planning & Evaluation',
+      acronym: 'MOE / Jeonnam / DUH',
+      name: 'Ministry of Education, Jeonnam & Dong-A Health University ANCHOR-RISE',
+    },
+    {
+      acronym: 'EPIS',
+      name: 'Korea Agency of Education, Promotion and Information Service in Food, Agriculture, Forestry and Fisheries',
     },
     {
       acronym: 'Seoul Future Foundation',
