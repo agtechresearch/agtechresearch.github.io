@@ -102,8 +102,16 @@
   function initFigureLightbox() {
     const lightbox = document.getElementById('figure-lightbox');
     if (!lightbox || lightbox.dataset.bound === 'true') return;
-    lightbox.dataset.bound = 'true';
 
+    const triggers = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-fig-trigger]')
+    );
+    if (!triggers.length) {
+      figLbKeydownAbort?.abort();
+      return;
+    }
+
+    lightbox.dataset.bound = 'true';
     figLbKeydownAbort?.abort();
     figLbKeydownAbort = new AbortController();
 
@@ -125,11 +133,6 @@
     const nextBtn = document.getElementById(
       'fig-lb-next'
     ) as HTMLButtonElement | null;
-
-    const triggers = Array.from(
-      document.querySelectorAll<HTMLButtonElement>('[data-fig-trigger]')
-    );
-    if (!triggers.length) return;
 
     let currentIdx = 0;
     let lastFocusedTrigger: HTMLButtonElement | null = null;
@@ -235,6 +238,7 @@
         if (!lightbox || lightbox.classList.contains('hidden')) return;
         if (e.key === 'Escape') {
           e.preventDefault();
+          e.stopPropagation();
           closeLightbox();
           return;
         }
@@ -269,6 +273,14 @@
                 focusableControls.length;
           focusableControls[nextIdx].focus();
         }
+      },
+      { signal: figLbKeydownAbort.signal }
+    );
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        document.body.style.overflow = '';
       },
       { signal: figLbKeydownAbort.signal }
     );

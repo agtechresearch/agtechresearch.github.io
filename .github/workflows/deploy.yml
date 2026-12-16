@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Type-check data and pages
+        run: npx tsc --noEmit
+
       - name: Build with Astro
         run: npm run build
 

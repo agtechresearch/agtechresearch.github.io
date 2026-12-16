@@ -21,6 +21,8 @@ export default {
           50: '#F0FDFA',
           100: '#CCFBF1',
           200: '#99F6E4',
+          300: '#5eead4',
+          400: '#2dd4bf',
           500: '#03B5AF', // Official AgTech AR Logo Teal (graphic lines/accents only)
           600: '#02948F',
           700: '#007A75', // WCAG AA Accessible Deep Teal for links & eyebrows on white

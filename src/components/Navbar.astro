@@ -199,6 +199,7 @@ const isCurrent = (href: string): boolean => {
           event.key === 'Escape' &&
           toggleBtn.getAttribute('aria-expanded') === 'true'
         ) {
+          if (document.querySelector('[role="dialog"]:not(.hidden)')) return;
           setMenuState(false);
           toggleBtn.focus();
         }

@@ -37,12 +37,6 @@
   }
 }
 
-@layer utilities {
-  .outline-brand-400 {
-    outline-color: #2dd4bf;
-  }
-}
-
 input[type="search"]::-webkit-search-cancel-button,
 input[type="search"]::-webkit-search-decoration {
   -webkit-appearance: none;
