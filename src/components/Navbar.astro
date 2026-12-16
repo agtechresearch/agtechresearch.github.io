@@ -28,7 +28,7 @@ const isCurrent = (href: string): boolean => {
 };
 ---
 
-<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-ink-200">
+<header class="no-print sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-ink-200">
   <div class="mx-auto max-w-6xl px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between gap-6">
       <!-- Left Brand -->
@@ -39,7 +39,8 @@ const isCurrent = (href: string): boolean => {
       >
         <img
           src="/images/logo/logo-mark-light.png"
-          alt="AgTech Research Lab"
+          alt=""
+          aria-hidden="true"
           width="54"
           height="32"
           decoding="async"

@@ -1,4 +1,5 @@
 import type { SiteConfig } from '../types/content';
+import { milestones } from './achievements';
 import { projects } from './projects';
 import { publications } from './publications';
 
@@ -8,6 +9,10 @@ const publishedPaperCount = publications.filter((p) =>
 
 const conferencePresentationCount = publications.filter((p) =>
   ['oral', 'poster'].includes(p.format || '')
+).length;
+
+const patentTransferCount = milestones.filter(
+  (m) => m.category === 'Patent & Tech Transfer'
 ).length;
 
 export const siteConfig: SiteConfig = {
@@ -65,7 +70,7 @@ export const siteConfig: SiteConfig = {
       sublabel: 'National & Regional R&D Programs',
     },
     {
-      value: '5',
+      value: String(patentTransferCount),
       label: 'Patents & Transfers',
       sublabel: 'Patent Filings & Industry Licensing',
     },

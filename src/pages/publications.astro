@@ -147,6 +147,13 @@ function getDoiHref(doi: string): string {
   return `https://doi.org/${trimmed.replace(/^doi:\s*/i, '')}`;
 }
 
+function escapeBibtexText(value: string): string {
+  return value
+    .replace(/(?<!\\)&/g, '\\&')
+    .replace(/(?<!\\)%/g, '\\%')
+    .replace(/(?<!\\)_/g, '\\_');
+}
+
 function buildBibtex(pub: Publication): string {
   if (pub.bibtex && pub.bibtex.trim().length > 0) {
     return pub.bibtex.trim();
@@ -178,9 +185,9 @@ function buildBibtex(pub: Publication): string {
 
   const lines = [
     `@${entryType}{${citeKey},`,
-    `  title = {${pub.title}},`,
-    `  author = {${pub.authors.map(cleanAuthorDisplay).join(' and ')}},`,
-    `  ${venueKey} = {${pub.venue}${pub.venueDetail ? `, ${pub.venueDetail}` : ''}},`,
+    `  title = {${escapeBibtexText(pub.title)}},`,
+    `  author = {${escapeBibtexText(pub.authors.map(cleanAuthorDisplay).join(' and '))}},`,
+    `  ${venueKey} = {${escapeBibtexText(`${pub.venue}${pub.venueDetail ? `, ${pub.venueDetail}` : ''}`)}},`,
     `  year = {${pub.year}},`,
   ];
   if (cleanDoi) {
@@ -217,7 +224,7 @@ function buildBibtex(pub: Publication): string {
   </div>
 
   <!-- Non-Sticky Slim Underline Filter & Search Control Bar -->
-  <div id="pub-controls" class="border-b border-ink-200 bg-white">
+  <div id="pub-controls" class="no-print border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         <!-- Left: Underline Format Tabs -->
@@ -233,7 +240,7 @@ function buildBibtex(pub: Publication): string {
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 data-format-btn={tab.id}
                 class:list={[
-                  'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
+                  'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
                   idx === 0
                     ? 'border-ink-950 font-medium text-ink-950'
                     : 'border-transparent text-ink-500 hover:text-ink-900',
@@ -249,9 +256,9 @@ function buildBibtex(pub: Publication): string {
         </div>
 
         <!-- Right: Simple Scope Text Toggle + Minimal Bottom-Border Search -->
-        <div class="flex flex-wrap items-center justify-between gap-5 pb-2.5 lg:justify-end">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-2 lg:justify-end">
           <div
-            class="inline-flex items-center gap-2 text-xs"
+            class="inline-flex items-center gap-0.5 text-xs"
             role="group"
             aria-label="Filter by scope"
           >
@@ -266,7 +273,7 @@ function buildBibtex(pub: Publication): string {
                     data-scope-btn={opt.id}
                     aria-pressed={idx === 0 ? 'true' : 'false'}
                     class:list={[
-                      'pub-scope-btn transition-colors cursor-pointer',
+                      'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 transition-colors cursor-pointer',
                       idx === 0
                         ? 'font-medium text-ink-950 underline underline-offset-4'
                         : 'text-ink-500 hover:text-ink-900',
@@ -279,22 +286,22 @@ function buildBibtex(pub: Publication): string {
             }
           </div>
 
-          <div class="relative w-full sm:w-52">
+          <div class="relative w-full sm:w-56">
             <label for="pub-search" class="sr-only">
-              Filter publications by title, author, or venue
+              Filter publications by title, author, venue, DOI, or grant number
             </label>
             <input
               id="pub-search"
               type="search"
-              placeholder="Filter by title, author, venue..."
+              placeholder="Filter by title, author, DOI, grant..."
               autocomplete="off"
-              class="w-full border-b border-ink-300 bg-transparent py-1 pr-6 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
+              class="min-h-[34px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
             />
             <button
               id="pub-search-clear"
               type="button"
               aria-label="Clear search"
-              class="hidden absolute right-0 top-1/2 -translate-y-1/2 p-1 font-mono text-xs text-ink-500 hover:text-ink-950 cursor-pointer"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-mono text-sm text-ink-500 hover:text-ink-950 cursor-pointer"
             >
               &times;
             </button>
@@ -307,6 +314,16 @@ function buildBibtex(pub: Publication): string {
   <!-- Main Year-Grouped & Dual Sub-Grouped Bibliography -->
   <section class="bg-white py-12 lg:py-16">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <p
+        id="pub-filter-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="sr-only"
+      >
+        {totalCount} of {totalCount} outputs shown
+      </p>
+
       <!-- Empty Filter State -->
       <div
         id="pub-empty-state"
@@ -321,7 +338,7 @@ function buildBibtex(pub: Publication): string {
         <button
           id="pub-empty-reset"
           type="button"
-          class="mt-4 inline-flex items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
+          class="mt-4 inline-flex min-h-[34px] items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
         >
           Reset filters
         </button>
@@ -401,6 +418,12 @@ function buildBibtex(pub: Publication): string {
                                 ...pub.domains,
                                 fmt,
                                 String(pub.year),
+                                pub.doi || '',
+                                pub.url || '',
+                                linkedProject?.grantNo || '',
+                                linkedProject?.shortTitle || '',
+                                linkedProject?.funder || '',
+                                linkedProject?.title || '',
                               ]
                                 .join(' ')
                                 .toLowerCase();
@@ -412,7 +435,7 @@ function buildBibtex(pub: Publication): string {
                                   data-format={fmt}
                                   data-scope={scope}
                                   data-search={searchableText}
-                                  class="py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                                  class="print-avoid-break py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
                                 >
                                   <!-- Left 96px Micro-Label Column (0% background fill) -->
                                   <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
@@ -499,13 +522,18 @@ function buildBibtex(pub: Publication): string {
                                     </p>
 
                                     <!-- Inline Actions -->
-                                    <div class="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-xs text-ink-500">
+                                    <div
+                                      class:list={[
+                                        'mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs text-ink-500 print:ml-0',
+                                        !linkedProject && 'print:hidden',
+                                      ]}
+                                    >
                                       {pub.doi && (
                                         <a
                                           href={getDoiHref(pub.doi)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:hidden"
                                         >
                                           DOI &#8599;
                                         </a>
@@ -516,7 +544,7 @@ function buildBibtex(pub: Publication): string {
                                           href={pub.url}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:hidden"
                                         >
                                           {pub.urlLabel || 'Link'} &nearr;
                                         </a>
@@ -525,7 +553,7 @@ function buildBibtex(pub: Publication): string {
                                       <button
                                         type="button"
                                         data-copy-bibtex={bibtexString}
-                                        class="transition-colors hover:text-brand-700 hover:underline underline-offset-4 cursor-pointer"
+                                        class="no-print print:hidden inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 cursor-pointer"
                                       >
                                         <span data-bibtex-label>BibTeX</span>
                                       </button>
@@ -533,12 +561,21 @@ function buildBibtex(pub: Publication): string {
                                       {linkedProject && (
                                         <a
                                           href={`/research/#${pub.projectId}`}
-                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:min-h-0 print:px-0 print:py-0"
                                         >
-                                          Grant: {linkedProject.shortTitle} &rarr;
+                                          Grant: {linkedProject.shortTitle}
+                                          <span class="print:hidden">&nbsp;&rarr;</span>
                                         </a>
                                       )}
                                     </div>
+
+                                    {(pub.doi || pub.url) && (
+                                      <p class="hidden print:block text-[10pt] font-mono text-ink-700 mt-1 break-all">
+                                        {pub.doi
+                                          ? `DOI: ${getDoiHref(pub.doi)}`
+                                          : `URL: ${pub.url}`}
+                                      </p>
+                                    )}
                                   </div>
                                 </article>
                               );
@@ -561,7 +598,7 @@ function buildBibtex(pub: Publication): string {
     id="bibtex-toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-sm border border-ink-800 bg-ink-950 px-3.5 py-2 font-mono text-xs text-white opacity-0 transition-all duration-150"
+    class="no-print pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-sm border border-ink-800 bg-ink-950 px-3.5 py-2 font-mono text-xs text-white opacity-0 transition-all duration-150"
   >
     BibTeX citation copied to clipboard
   </div>
@@ -584,6 +621,8 @@ function buildBibtex(pub: Publication): string {
         document.querySelector<HTMLButtonElement>('#pub-empty-reset');
       const emptyStateEl =
         document.querySelector<HTMLElement>('#pub-empty-state');
+      const filterStatusEl =
+        document.querySelector<HTMLElement>('#pub-filter-status');
       const yearSections =
         document.querySelectorAll<HTMLElement>('[data-year-section]');
       const cards = document.querySelectorAll<HTMLElement>('[data-pub-card]');
@@ -591,31 +630,102 @@ function buildBibtex(pub: Publication): string {
 
       if (!cards.length) return;
 
+      const validFormats = new Set(
+        Array.from(formatButtons).map((btn) => btn.dataset.formatBtn || '')
+      );
+      const formatAliases: Record<string, string> = {
+        journals: 'journal',
+        workshops: 'workshop',
+        preprints: 'preprint',
+        posters: 'poster',
+        orals: 'oral',
+      };
+
+      const validScopes = new Set(['all', 'international', 'domestic']);
+      const scopeAliases: Record<string, string> = {
+        intl: 'international',
+        dom: 'domestic',
+      };
+
       let activeFormat = 'all';
       let activeScope = 'all';
       let searchQuery = '';
       let toastTimer: number | undefined;
+
+      function readUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const rawFormat = (params.get('format') || '').trim().toLowerCase();
+        const normalizedFormat = formatAliases[rawFormat] || rawFormat;
+        activeFormat = validFormats.has(normalizedFormat)
+          ? normalizedFormat
+          : 'all';
+
+        const rawScope = (params.get('scope') || '').trim().toLowerCase();
+        const normalizedScope = scopeAliases[rawScope] || rawScope;
+        activeScope = validScopes.has(normalizedScope)
+          ? normalizedScope
+          : 'all';
+
+        const rawQuery = params.get('q') || '';
+        searchQuery = rawQuery;
+        if (searchInput) {
+          searchInput.value = rawQuery;
+        }
+      }
+
+      function syncUrlQuery() {
+        const params = new URLSearchParams(window.location.search);
+        if (activeFormat && activeFormat !== 'all') {
+          params.set('format', activeFormat);
+        } else {
+          params.delete('format');
+        }
+
+        if (activeScope && activeScope !== 'all') {
+          params.set('scope', activeScope);
+        } else {
+          params.delete('scope');
+        }
+
+        const trimmedQ = searchQuery.trim();
+        if (trimmedQ.length > 0) {
+          params.set('q', trimmedQ);
+        } else {
+          params.delete('q');
+        }
+
+        const qs = params.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl !== currentUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
 
       function updateControlStyles() {
         formatButtons.forEach((btn) => {
           const isSelected = btn.dataset.formatBtn === activeFormat;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
-            : 'pub-format-tab inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+            ? 'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
+            : 'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
 
         scopeButtons.forEach((btn) => {
           const isSelected = btn.dataset.scopeBtn === activeScope;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-scope-btn font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer'
-            : 'pub-scope-btn text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+            ? 'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer'
+            : 'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
       }
 
-      function applyFilters() {
+      function applyFilters(syncUrl = false) {
         const normalizedQuery = searchQuery.trim().toLowerCase();
+        const tokens = normalizedQuery
+          .replace(/[,;]+/g, ' ')
+          .split(/\s+/)
+          .filter(Boolean);
         let totalVisible = 0;
 
         yearSections.forEach((section) => {
@@ -638,7 +748,8 @@ function buildBibtex(pub: Publication): string {
               const matchScope =
                 activeScope === 'all' || cardScope === activeScope;
               const matchSearch =
-                !normalizedQuery || cardSearch.includes(normalizedQuery);
+                tokens.length === 0 ||
+                tokens.every((tok) => cardSearch.includes(tok));
 
               const isVisible = matchFormat && matchScope && matchSearch;
               card.classList.toggle('hidden', !isVisible);
@@ -667,13 +778,31 @@ function buildBibtex(pub: Publication): string {
 
         clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
         emptyStateEl?.classList.toggle('hidden', totalVisible > 0);
+
+        if (filterStatusEl) {
+          const nextStatus =
+            totalVisible === 0
+              ? `No entries match the current filter criteria (0 of ${cards.length} outputs shown)`
+              : `${totalVisible} of ${cards.length} ${totalVisible === 1 ? 'output' : 'outputs'} shown`;
+          if (filterStatusEl.textContent?.trim() !== nextStatus) {
+            filterStatusEl.textContent = nextStatus;
+          }
+        }
+
+        if (syncUrl) {
+          syncUrlQuery();
+        }
       }
+
+      readUrlState();
+      updateControlStyles();
+      applyFilters(true);
 
       formatButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeFormat = btn.dataset.formatBtn || 'all';
           updateControlStyles();
-          applyFilters();
+          applyFilters(true);
         });
       });
 
@@ -681,13 +810,13 @@ function buildBibtex(pub: Publication): string {
         btn.addEventListener('click', () => {
           activeScope = btn.dataset.scopeBtn || 'all';
           updateControlStyles();
-          applyFilters();
+          applyFilters(true);
         });
       });
 
       searchInput?.addEventListener('input', () => {
         searchQuery = searchInput.value;
-        applyFilters();
+        applyFilters(true);
       });
 
       clearSearchBtn?.addEventListener('click', () => {
@@ -695,7 +824,7 @@ function buildBibtex(pub: Publication): string {
         searchInput.value = '';
         searchQuery = '';
         searchInput.focus();
-        applyFilters();
+        applyFilters(true);
       });
 
       emptyResetBtn?.addEventListener('click', () => {
@@ -704,7 +833,7 @@ function buildBibtex(pub: Publication): string {
         searchQuery = '';
         if (searchInput) searchInput.value = '';
         updateControlStyles();
-        applyFilters();
+        applyFilters(true);
       });
 
       const copyButtons =

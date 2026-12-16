@@ -12,10 +12,10 @@ const sortedMilestones = [...milestones].sort((a, b) =>
 type FilterTabId =
   | 'all'
   | 'field'
-  | 'intl-conf'
-  | 'dom-conf'
-  | 'honors'
-  | 'patents';
+  | 'intl-conference'
+  | 'domestic-conference'
+  | 'honor'
+  | 'patent';
 
 function getFilterGroup(
   category: MilestoneCategory
@@ -24,14 +24,14 @@ function getFilterGroup(
     case 'Field & Robotics':
       return 'field';
     case 'International Conference':
-      return 'intl-conf';
+      return 'intl-conference';
     case 'Domestic Conference':
-      return 'dom-conf';
+      return 'domestic-conference';
     case 'Award & Honor':
     case 'Scholarship':
-      return 'honors';
+      return 'honor';
     case 'Patent & Tech Transfer':
-      return 'patents';
+      return 'patent';
   }
 }
 
@@ -81,31 +81,31 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       .length,
   },
   {
-    id: 'intl-conf',
+    id: 'intl-conference',
     label: 'International Conferences',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'intl-conf'
+      (m) => getFilterGroup(m.category) === 'intl-conference'
     ).length,
   },
   {
-    id: 'dom-conf',
+    id: 'domestic-conference',
     label: 'Domestic Conferences',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'dom-conf'
+      (m) => getFilterGroup(m.category) === 'domestic-conference'
     ).length,
   },
   {
-    id: 'honors',
+    id: 'honor',
     label: 'Honors & Scholarships',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'honors'
+      (m) => getFilterGroup(m.category) === 'honor'
     ).length,
   },
   {
-    id: 'patents',
+    id: 'patent',
     label: 'Patents & Tech Transfer',
     count: sortedMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'patents'
+      (m) => getFilterGroup(m.category) === 'patent'
     ).length,
   },
 ];
@@ -123,7 +123,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
   />
 
   <!-- Flat Underline Category Filter Bar -->
-  <div id="gallery-controls" class="border-b border-ink-200 bg-white">
+  <div id="gallery-controls" class="no-print border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div
         class="flex items-center gap-6 overflow-x-auto"
@@ -137,7 +137,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
               aria-pressed={idx === 0 ? 'true' : 'false'}
               data-gallery-tab={tab.id}
               class:list={[
-                'inline-flex shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
+                'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
                 idx === 0
                   ? 'border-ink-950 font-medium text-ink-950'
                   : 'border-transparent text-ink-500 hover:text-ink-900',
@@ -172,6 +172,8 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
             data-section-count
             data-singular="photograph"
             data-plural="photographs"
+            aria-live="polite"
+            aria-atomic="true"
             class="font-mono text-xs tabular-nums text-ink-500"
           >
             {visualMilestones.length}{' '}
@@ -179,37 +181,42 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           </span>
         </div>
 
-        <div class="columns-1 md:columns-2 lg:columns-3 gap-x-7">
+        <div class="columns-1 md:columns-2 lg:columns-3 gap-x-7 print:grid print:grid-cols-2 print:gap-6">
           {
             visualMilestones.map((item) => {
               const dims = item.image
                 ? getPublicImageDimensions(item.image)
                 : undefined;
+              const photoContext = item.organization
+                ? `${item.organization}, ${item.date}`
+                : `${item.category}, ${item.date}`;
+              const photoAlt = `${item.title} (${photoContext})`;
 
               return (
                 <figure
                   id={item.id}
                   data-milestone-item
                   data-filter-group={getFilterGroup(item.category)}
-                  class="mb-9 break-inside-avoid"
+                  class="print-avoid-break mb-9 break-inside-avoid print:mb-0"
                 >
                   <button
                     type="button"
                     data-lb-trigger
                     data-lb-image={item.image}
                     data-lb-title={item.title}
+                    data-lb-alt={photoAlt}
                     data-lb-date={item.date}
                     data-lb-category={item.category}
                     data-lb-org={item.organization || ''}
                     data-lb-description={item.description}
                     data-lb-people={item.people ? item.people.join(', ') : ''}
                     class="group block w-full text-left cursor-pointer"
-                    aria-label={`Open photograph: ${item.title}`}
+                    aria-label={`Open photograph: ${item.title} (${item.date})`}
                   >
                     <div class="overflow-hidden rounded-sm bg-ink-100">
                       <img
                         src={item.image}
-                        alt={item.title}
+                        alt={photoAlt}
                         width={dims?.width}
                         height={dims?.height}
                         loading="lazy"
@@ -274,6 +281,8 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                 data-section-count
                 data-singular="record"
                 data-plural="records"
+                aria-live="polite"
+                aria-atomic="true"
                 class="font-mono text-xs tabular-nums text-ink-500"
               >
                 {section.items.length}{' '}
@@ -287,7 +296,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                   id={item.id}
                   data-milestone-item
                   data-filter-group={getFilterGroup(item.category)}
-                  class="grid grid-cols-1 md:grid-cols-[130px_1fr_220px] gap-2 md:gap-6 py-4"
+                  class="print-avoid-break grid grid-cols-1 md:grid-cols-[130px_1fr_220px] gap-2 md:gap-6 py-4"
                 >
                   <!-- Left: Date & Category -->
                   <div class="font-mono text-xs tabular-nums text-ink-500">
@@ -344,6 +353,8 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       <!-- Empty Filter Fallback -->
       <div
         id="gallery-empty-state"
+        role="status"
+        aria-live="polite"
         class="hidden border-y border-ink-200 py-14 text-center"
       >
         <p class="text-sm font-medium text-ink-900">
@@ -359,72 +370,95 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     role="dialog"
     aria-modal="true"
     aria-labelledby="lb-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/95 p-6 lg:p-10"
+    aria-describedby="lb-desc"
+    class="no-print fixed inset-0 z-50 hidden flex-col items-center justify-between bg-ink-950/95 px-4 pt-14 pb-4 md:justify-center md:px-20 md:py-10"
   >
     <button
       id="lb-close"
       type="button"
       aria-label="Close photograph viewer"
-      class="absolute top-5 right-5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer"
+      class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer"
     >
       &times;
     </button>
 
-    <button
-      id="lb-prev"
-      type="button"
-      aria-label="Previous photograph"
-      class="absolute left-4 sm:left-6 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer"
-    >
-      &larr;
-    </button>
-
-    <button
-      id="lb-next"
-      type="button"
-      aria-label="Next photograph"
-      class="absolute right-4 sm:right-6 top-1/2 z-20 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer"
-    >
-      &rarr;
-    </button>
-
     <div
       id="lb-content"
-      class="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col items-center overflow-y-auto"
+      class="relative z-10 flex min-h-0 w-full max-w-5xl flex-1 flex-col items-center overflow-y-auto md:max-h-[86vh] md:flex-initial"
     >
-      <img
-        id="lb-img"
-        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-        alt=""
-        class="max-h-[55vh] sm:max-h-[70vh] w-auto max-w-full rounded-sm object-contain"
-      />
+      <div class="my-auto flex w-full flex-col items-center">
+        <img
+          id="lb-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          class="max-h-[45vh] sm:max-h-[54vh] md:max-h-[68vh] w-auto max-w-full rounded-sm object-contain"
+        />
 
-      <div class="mt-4 w-full max-w-3xl text-left">
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-400">
-          <p>
-            <span id="lb-date" class="tabular-nums text-brand-500"></span>
-            <span class="text-ink-600" aria-hidden="true"> &middot; </span>
-            <span id="lb-category"></span>
-            <span id="lb-org-wrap">
+        <div class="mt-3 md:mt-4 w-full max-w-3xl text-left">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-400">
+            <p>
+              <span id="lb-date" class="tabular-nums text-brand-500"></span>
               <span class="text-ink-600" aria-hidden="true"> &middot; </span>
-              <span id="lb-org"></span>
-            </span>
-          </p>
-          <span id="lb-counter" class="tabular-nums text-ink-400"></span>
-        </div>
+              <span id="lb-category"></span>
+              <span id="lb-org-wrap">
+                <span class="text-ink-600" aria-hidden="true"> &middot; </span>
+                <span id="lb-org"></span>
+              </span>
+            </p>
+            <span
+              id="lb-counter"
+              aria-live="polite"
+              aria-atomic="true"
+              class="sr-only md:not-sr-only tabular-nums text-ink-400"
+            ></span>
+          </div>
 
-        <h3
-          id="lb-title"
-          class="mt-1.5 text-base sm:text-lg font-semibold text-white"
-        >
-        </h3>
-        <p
-          id="lb-desc"
-          class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-300"
-        >
-        </p>
-        <p id="lb-people" class="mt-1.5 text-[11px] text-ink-400"></p>
+          <h2
+            id="lb-title"
+            class="mt-1.5 text-base sm:text-lg font-semibold text-white"
+          >
+            Photograph Viewer
+          </h2>
+          <p
+            id="lb-desc"
+            class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-300"
+          >
+          </p>
+          <p id="lb-people" class="mt-1.5 text-[11px] text-ink-400"></p>
+        </div>
       </div>
+    </div>
+
+    <!-- Mobile (<768px): Bottom Non-Overlapping Control Bar | Desktop (md+): Side Gutter Controls -->
+    <div
+      id="lb-nav-bar"
+      class="relative z-20 mt-3 flex w-full max-w-3xl shrink-0 items-center justify-between gap-3 border-t border-ink-800 pt-3 md:contents"
+    >
+      <button
+        id="lb-prev"
+        type="button"
+        aria-label="Previous photograph"
+        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span class="md:hidden">Prev</span>
+      </button>
+
+      <span
+        id="lb-counter-mobile"
+        aria-hidden="true"
+        class="font-mono text-xs tabular-nums text-ink-300 md:hidden"
+      ></span>
+
+      <button
+        id="lb-next"
+        type="button"
+        aria-label="Next photograph"
+        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+      >
+        <span class="md:hidden">Next</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
     </div>
   </div>
 
@@ -440,9 +474,49 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         document.querySelectorAll<HTMLElement>('[data-gallery-section]');
       const emptyState = document.getElementById('gallery-empty-state');
 
+      const validTabs = new Set(
+        Array.from(tabButtons).map((btn) => btn.dataset.galleryTab || '')
+      );
+      const catAliases: Record<string, string> = {
+        'intl-conf': 'intl-conference',
+        international: 'intl-conference',
+        'dom-conf': 'domestic-conference',
+        domestic: 'domestic-conference',
+        honors: 'honor',
+        awards: 'honor',
+        scholarships: 'honor',
+        patents: 'patent',
+        ip: 'patent',
+      };
+
       let activeTab = 'all';
 
-      function applyFilter() {
+      function updateTabStyles() {
+        tabButtons.forEach((b) => {
+          const selected = b.dataset.galleryTab === activeTab;
+          b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          b.className = selected
+            ? 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
+            : 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+        });
+      }
+
+      function syncUrlQuery() {
+        const params = new URLSearchParams(window.location.search);
+        if (activeTab && activeTab !== 'all') {
+          params.set('cat', activeTab);
+        } else {
+          params.delete('cat');
+        }
+        const qs = params.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl !== currentUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
+
+      function applyFilter(syncUrl = false) {
         let totalVisible = 0;
 
         sections.forEach((section) => {
@@ -467,32 +541,43 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           if (countEl) {
             const singular = countEl.dataset.singular || 'item';
             const plural = countEl.dataset.plural || 'items';
-            countEl.textContent = `${sectionVisible} ${
+            const nextText = `${sectionVisible} ${
               sectionVisible === 1 ? singular : plural
             }`;
+            if (countEl.textContent?.trim() !== nextText) {
+              countEl.textContent = nextText;
+            }
           }
         });
 
         emptyState?.classList.toggle('hidden', totalVisible > 0);
+
+        if (syncUrl) {
+          syncUrlQuery();
+        }
       }
+
+      const initialParams = new URLSearchParams(window.location.search);
+      const rawCat = (initialParams.get('cat') || '').trim().toLowerCase();
+      const normalizedCat = catAliases[rawCat] || rawCat;
+      if (validTabs.has(normalizedCat)) {
+        activeTab = normalizedCat;
+      }
+      updateTabStyles();
+      applyFilter(true);
 
       tabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeTab = btn.dataset.galleryTab || 'all';
-          tabButtons.forEach((b) => {
-            const selected = b === btn;
-            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
-            b.className = selected
-              ? 'inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
-              : 'inline-flex shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
-          });
-          applyFilter();
+          updateTabStyles();
+          applyFilter(true);
         });
       });
 
       // Lightbox
       const lightbox = document.getElementById('gallery-lightbox');
       const lbContent = document.getElementById('lb-content');
+      const lbNavBar = document.getElementById('lb-nav-bar');
       const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
       const lbTitle = document.getElementById('lb-title');
       const lbDate = document.getElementById('lb-date');
@@ -502,6 +587,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       const lbDesc = document.getElementById('lb-desc');
       const lbPeople = document.getElementById('lb-people');
       const lbCounter = document.getElementById('lb-counter');
+      const lbCounterMobile = document.getElementById('lb-counter-mobile');
       const lbClose = document.getElementById('lb-close') as HTMLButtonElement | null;
       const lbPrev = document.getElementById('lb-prev') as HTMLButtonElement | null;
       const lbNext = document.getElementById('lb-next') as HTMLButtonElement | null;
@@ -525,7 +611,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         lbImg.src =
           trigger.dataset.lbImage ||
           'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
-        lbImg.alt = trigger.dataset.lbTitle || '';
+        lbImg.alt = trigger.dataset.lbAlt || trigger.dataset.lbTitle || '';
 
         if (lbTitle) lbTitle.textContent = trigger.dataset.lbTitle || '';
         if (lbDate) lbDate.textContent = trigger.dataset.lbDate || '';
@@ -544,10 +630,13 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           lbPeople.classList.toggle('hidden', !peopleText);
         }
 
-        if (lbCounter)
-          lbCounter.textContent = `${currentIdx + 1} / ${list.length}`;
+        const counterText = `${currentIdx + 1} / ${list.length}`;
+        if (lbCounter) lbCounter.textContent = counterText;
+        if (lbCounterMobile) lbCounterMobile.textContent = counterText;
 
         const hasMultiple = list.length > 1;
+        lbNavBar?.classList.toggle('hidden', !hasMultiple);
+        lbNavBar?.classList.toggle('md:contents', hasMultiple);
         lbPrev?.classList.toggle('hidden', !hasMultiple);
         lbNext?.classList.toggle('hidden', !hasMultiple);
       }
@@ -587,7 +676,13 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         renderLightbox(getVisibleTriggers(), currentIdx + 1);
       });
       lightbox?.addEventListener('click', (e) => {
-        if (lbContent && !lbContent.contains(e.target as Node)) {
+        const target = e.target as Node;
+        if (
+          lbContent &&
+          !lbContent.contains(target) &&
+          (!lbNavBar || !lbNavBar.contains(target)) &&
+          (!lbClose || !lbClose.contains(target))
+        ) {
           closeLightbox();
         }
       });

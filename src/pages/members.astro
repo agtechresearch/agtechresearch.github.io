@@ -133,7 +133,7 @@ function getMemberLinkEntries(links?: Member['links']): {
   <nav
     id="members-anchor-bar"
     aria-label="Directory section navigation"
-    class="border-b border-ink-200 bg-white"
+    class="no-print border-b border-ink-200 bg-white"
   >
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex items-center gap-6 overflow-x-auto">
@@ -141,7 +141,7 @@ function getMemberLinkEntries(links?: Member['links']): {
           navItems.map((item) => (
             <a
               href={item.href}
-              class="inline-flex shrink-0 items-baseline gap-1.5 py-3 text-xs font-medium text-ink-600 transition-colors hover:text-ink-950"
+              class="inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 py-3 text-xs font-medium text-ink-600 transition-colors hover:text-ink-950"
             >
               <span>{item.label}</span>
               <span class="font-mono text-xs tabular-nums text-ink-500">
@@ -170,10 +170,16 @@ function getMemberLinkEntries(links?: Member['links']): {
 
         <div class="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
           <!-- Left 240px Column: Portrait & Contact -->
-          <div>
+          <div class="print-avoid-break">
             <div class="relative aspect-[4/5] w-full max-w-[240px] overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100">
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
+              <div
+                class="absolute inset-0 flex items-center justify-center"
+                aria-hidden="true"
+              >
+                <span
+                  aria-hidden="true"
+                  class="font-mono text-lg tracking-[0.18em] text-ink-600"
+                >
                   {piInitials}
                 </span>
               </div>
@@ -293,7 +299,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.education.map((edu) => (
-                    <div class="grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
+                    <div class="print-avoid-break grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
                       <dt class="font-mono text-xs font-medium text-ink-600">
                         {edu.degree}
                       </dt>
@@ -321,7 +327,7 @@ function getMemberLinkEntries(links?: Member['links']): {
               <dl class="divide-y divide-ink-100">
                 {
                   piProfile.experience.map((exp) => (
-                    <div class="grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
+                    <div class="print-avoid-break grid grid-cols-1 sm:grid-cols-[128px_1fr] gap-x-4 gap-y-0.5 py-2">
                       <dt class="font-mono text-[11px] tabular-nums text-ink-500 pt-0.5">
                         {exp.period}
                       </dt>
@@ -367,7 +373,7 @@ function getMemberLinkEntries(links?: Member['links']): {
                     ? getPublicImageDimensions(member.photo)
                     : undefined;
                   return (
-                    <article id={member.id}>
+                    <article id={member.id} class="print-avoid-break">
                       <!-- Clean 4:5 Portrait or Muted Neutral Initials -->
                       {member.links?.website ? (
                         <a
@@ -377,7 +383,10 @@ function getMemberLinkEntries(links?: Member['links']): {
                           aria-label={`Visit ${member.name}'s personal website`}
                           class="group relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center transition-colors hover:border-ink-500"
                         >
-                          <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
+                          <span
+                            aria-hidden="true"
+                            class="font-mono text-lg tracking-[0.18em] text-ink-600"
+                          >
                             {member.initials}
                           </span>
                           {member.photo && (
@@ -394,7 +403,10 @@ function getMemberLinkEntries(links?: Member['links']): {
                         </a>
                       ) : (
                         <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
-                          <span class="font-mono text-lg tracking-[0.18em] text-ink-600">
+                          <span
+                            aria-hidden="true"
+                            class="font-mono text-lg tracking-[0.18em] text-ink-600"
+                          >
                             {member.initials}
                           </span>
                           {member.photo && (
@@ -496,12 +508,15 @@ function getMemberLinkEntries(links?: Member['links']): {
               return (
                 <article
                   id={alumnus.id}
-                  class="grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
+                  class="print-avoid-break grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
                 >
                   <!-- 44x44 Square Portrait + Name / Degree / Cohort -->
                   <div class="flex items-center gap-3.5">
                     <div class="relative h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
-                      <span class="font-mono text-xs tracking-wider text-ink-600">
+                      <span
+                        aria-hidden="true"
+                        class="font-mono text-xs tracking-wider text-ink-600"
+                      >
                         {alumnus.initials}
                       </span>
                       {alumnus.photo && (
@@ -579,7 +594,7 @@ function getMemberLinkEntries(links?: Member['links']): {
       </section>
 
       <!-- 4. Prospective Students — 3-Line Editorial Note -->
-      <section class="border-t border-ink-200 pt-10">
+      <section class="print-avoid-break border-t border-ink-200 pt-10">
         <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
           Prospective Students
         </h2>
