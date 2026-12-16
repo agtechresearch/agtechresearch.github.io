@@ -1199,13 +1199,13 @@ export const publications: Publication[] = [
       'Hyun Kwon Suh',
     ],
     labAuthors: ['Hyun Kwon Suh'],
-    correspondingAuthors: ['Hyun Kwon Suh'],
     venue:
       '2023 14th International Conference on Information and Communication Technology Convergence (ICTC)',
     venueDetail: 'IEEE · pp. 1755–1758',
     indexing: 'IEEE',
     domains: ['Computer Vision', 'Sensing & AI'],
     doi: 'https://doi.org/10.1109/ICTC58733.2023.10393247',
+    projectId: 'alarad-iitp',
     bibtex: `@inproceedings{oh2023yield,
   title={Yield Monitoring Service with Time Series Representation of Growth from Crop Images},
   author={Oh, Seungtaek and Kim, Sung Kyeom and Moon, Jaewon and Choi, Seungwook and Lee, Soonho and Kum, Seungwoo and Suh, Hyun Kwon},
@@ -1437,7 +1437,7 @@ export const publications: Publication[] = [
     title:
       'Counting Strawberry Achene: Comparison of Object Detection Based on Deep Learning and OpenCV Image Processing',
     authors: ['Doyeon Kim', 'Yoel Kim', 'Hyeonji Park', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
-    labAuthors: ['Ju Yeon Ahn', 'Hyeonji Park', 'Hyun Kwon Suh'],
+    labAuthors: ['Yoel Kim', 'Hyeonji Park', 'Ju Yeon Ahn', 'Hyun Kwon Suh'],
     correspondingAuthors: ['Hyun Kwon Suh'],
     venue: '2022 Korea Software Congress (KSC 2022) — Korean Institute of Information Scientists and Engineers (KIISE)',
     venueDetail: 'pp. 467–469 · Dec 2022',

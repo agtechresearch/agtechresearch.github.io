@@ -8,14 +8,14 @@ export const awards: AwardItem[] = [
   {
     id: 'kofst-2026',
     year: 2026,
-    date: '2026.07',
+    date: '2026.09',
     scope: 'National',
     title: '36th Science and Technology Outstanding Paper Award',
     organization:
       'Korean Federation of Science and Technology Societies (KOFST) & Korean Society for Agricultural Machinery (KSAM)',
-    recipients: 'Prof. Hyun Kwon Suh, Hyeonji Park et al.',
+    recipients: 'Prof. Hyun Kwon Suh',
     description:
-      'Awarded by KOFST and KSAM for the Journal of Biosystems Engineering paper on deep-learning multi-stage strawberry growth monitoring systems.',
+      'Awarded to Prof. Hyun Kwon Suh by KOFST (recommended by KSAM) on September 30, 2026 for the Journal of Biosystems Engineering paper co-authored with Hyeonji Park, Nala Shin, Yoel Kim, and collaborators on multi-stage strawberry growth monitoring.',
     relatedPaperTitle:
       'Development and Evaluation of Automated Monitoring Systems for Multi-stage Strawberry Growth Detection Using Advanced Deep Learning Models',
     relatedDoi: 'https://doi.org/10.1007/s42853-025-00282-z',
@@ -189,15 +189,15 @@ export const milestones: MilestoneItem[] = [
   {
     id: 'milestone-kofst-award-2026',
     year: 2026,
-    date: '2026.07',
+    date: '2026.09',
     category: 'Award & Honor',
-    title: '36th KOFST Science and Technology Outstanding Paper Award',
+    title: '36th Science and Technology Outstanding Paper Award',
     subtitle: 'Journal of Biosystems Engineering (Springer)',
     organization: 'KOFST & Korean Society for Agricultural Machinery (KSAM)',
-    people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'Yoel Kim'],
+    people: ['Prof. Hyun Kwon Suh'],
     badge: 'National Award',
     description:
-      'Awarded to Prof. Hyun Kwon Suh, Hyeonji Park, and co-authors by KOFST and KSAM for the Journal of Biosystems Engineering study on multi-stage strawberry growth monitoring.',
+      'Awarded to Prof. Hyun Kwon Suh by KOFST (recommended by KSAM) on September 30, 2026 for the Journal of Biosystems Engineering paper co-authored with Hyeonji Park, Nala Shin, Yoel Kim, and collaborators on multi-stage strawberry growth monitoring.',
     linkUrl: 'https://doi.org/10.1007/s42853-025-00282-z',
     linkLabel: 'Awarded Paper (DOI)',
     featured: true,
@@ -401,7 +401,7 @@ export const milestones: MilestoneItem[] = [
     people: ['DongSeok Shin', 'DoHyeon Lee', 'SeungUn Ha', 'Hyeonji Park'],
     badge: 'ROSCon KR 2026',
     description:
-      'DongSeok Shin operating a leader–follower robotic arm teleoperation and imitation learning workstation during the technical workshop at ROSCon KR 2026 in Pangyo, joined by DoHyeon Lee, SeungUn Ha, and Hyeonji Park.',
+      'DongSeok Shin (foreground right) operating a leader–follower robotic arm teleoperation workstation alongside SeungUn Ha (background left) during the technical workshop at ROSCon KR 2026 in Pangyo, attended by four AgTech Research Lab researchers.',
     image: '/images/gallery/roscon-kr-2026-pangyo-workshop.jpg',
   },
 

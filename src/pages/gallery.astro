@@ -377,7 +377,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       id="lb-close"
       type="button"
       aria-label="Close photograph viewer"
-      class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-sm text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer"
+      class="absolute top-3 right-4 md:top-5 md:right-5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-ink-700 bg-ink-900/80 font-mono text-base text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer"
     >
       &times;
     </button>
@@ -394,7 +394,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           class="max-h-[45vh] sm:max-h-[54vh] md:max-h-[68vh] w-auto max-w-full rounded-sm object-contain"
         />
 
-        <div class="mt-3 md:mt-4 w-full max-w-3xl text-left">
+        <div id="lb-meta" class="mt-3 md:mt-4 w-full max-w-3xl text-left">
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-400">
             <p>
               <span id="lb-date" class="tabular-nums text-brand-500"></span>
@@ -438,7 +438,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         id="lb-prev"
         type="button"
         aria-label="Previous photograph"
-        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+        class="inline-flex h-11 min-w-[92px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:left-5 md:top-1/2 md:z-20 md:w-11 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
       >
         <span aria-hidden="true">&larr;</span>
         <span class="md:hidden">Prev</span>
@@ -454,7 +454,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         id="lb-next"
         type="button"
         aria-label="Next photograph"
-        class="inline-flex h-10 min-w-[88px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-10 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
+        class="inline-flex h-11 min-w-[92px] items-center justify-center gap-1.5 rounded-sm border border-ink-700 bg-ink-900/80 px-3 font-mono text-xs text-ink-200 transition-colors hover:border-ink-400 hover:text-white focus-visible:outline-brand-400 cursor-pointer md:absolute md:right-5 md:top-1/2 md:z-20 md:w-11 md:min-w-0 md:-translate-y-1/2 md:px-0 md:text-sm"
       >
         <span class="md:hidden">Next</span>
         <span aria-hidden="true">&rarr;</span>
@@ -624,7 +624,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
 
       // Lightbox
       const lightbox = document.getElementById('gallery-lightbox');
-      const lbContent = document.getElementById('lb-content');
+      const lbMeta = document.getElementById('lb-meta');
       const lbNavBar = document.getElementById('lb-nav-bar');
       const lbImg = document.getElementById('lb-img') as HTMLImageElement | null;
       const lbTitle = document.getElementById('lb-title');
@@ -726,8 +726,8 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       lightbox?.addEventListener('click', (e) => {
         const target = e.target as Node;
         if (
-          lbContent &&
-          !lbContent.contains(target) &&
+          (!lbImg || !lbImg.contains(target)) &&
+          (!lbMeta || !lbMeta.contains(target)) &&
           (!lbNavBar || !lbNavBar.contains(target)) &&
           (!lbClose || !lbClose.contains(target))
         ) {
@@ -736,11 +736,24 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       });
       document.addEventListener('keydown', (e) => {
         if (!lightbox || lightbox.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft')
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeLightbox();
+          return;
+        }
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          e.stopPropagation();
           renderLightbox(getVisibleTriggers(), currentIdx - 1);
-        if (e.key === 'ArrowRight')
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          e.stopPropagation();
           renderLightbox(getVisibleTriggers(), currentIdx + 1);
+          return;
+        }
         if (e.key === 'Tab') {
           const focusableControls = [lbClose, lbPrev, lbNext].filter(
             (el): el is HTMLButtonElement =>
@@ -763,6 +776,14 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           focusableControls[nextIdx].focus();
         }
       }, { signal: galleryGlobalAbort.signal });
+
+      window.addEventListener(
+        'pagehide',
+        () => {
+          document.body.style.overflow = '';
+        },
+        { signal: galleryGlobalAbort.signal }
+      );
     }
 
     initGalleryPage();

@@ -559,7 +559,7 @@ function buildBibtex(pub: Publication): string {
                                         data-copy-bibtex={bibtexString}
                                         class="no-print print:hidden inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 cursor-pointer"
                                       >
-                                        <span data-bibtex-label>BibTeX</span>
+                                        <span data-bibtex-label data-default-label="BibTeX">BibTeX</span>
                                       </button>
 
                                       {linkedProject && (
@@ -867,6 +867,7 @@ function buildBibtex(pub: Publication): string {
         applyFilters(true);
       });
 
+      const copyTimers = new WeakMap<HTMLElement, number>();
       const copyButtons =
         document.querySelectorAll<HTMLButtonElement>('[data-copy-bibtex]');
       copyButtons.forEach((btn) => {
@@ -876,27 +877,50 @@ function buildBibtex(pub: Publication): string {
           const labelSpan =
             btn.querySelector<HTMLElement>('[data-bibtex-label]');
 
+          let copiedOk = false;
           try {
-            await navigator.clipboard.writeText(bibtex);
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(bibtex);
+              copiedOk = true;
+            }
           } catch {
+            copiedOk = false;
+          }
+
+          if (!copiedOk) {
             const textarea = document.createElement('textarea');
             textarea.value = bibtex;
+            textarea.readOnly = true;
             textarea.style.position = 'fixed';
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
             textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
+            textarea.setSelectionRange(0, bibtex.length);
+            try {
+              copiedOk = document.execCommand('copy');
+            } catch {
+              copiedOk = false;
+            } finally {
+              textarea.remove();
+            }
           }
 
+          if (!copiedOk) return;
+
           if (labelSpan) {
-            const original = labelSpan.textContent;
+            const prevTimer = copyTimers.get(btn);
+            if (prevTimer !== undefined) {
+              window.clearTimeout(prevTimer);
+            }
+            const defaultLabel = labelSpan.dataset.defaultLabel || 'BibTeX';
             labelSpan.textContent = 'Copied';
             btn.classList.add('text-brand-700');
-            window.setTimeout(() => {
-              labelSpan.textContent = original || 'BibTeX';
+            const timerId = window.setTimeout(() => {
+              labelSpan.textContent = defaultLabel;
               btn.classList.remove('text-brand-700');
+              copyTimers.delete(btn);
             }, 1600);
+            copyTimers.set(btn, timerId);
           }
 
           if (toast) {
