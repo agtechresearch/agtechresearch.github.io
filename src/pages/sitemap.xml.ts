@@ -1,10 +1,5 @@
 import type { APIRoute } from 'astro';
 
-const SITE = (import.meta.env.SITE || 'https://www.agtechlab.kr').replace(
-  /\/$/,
-  ''
-);
-
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/research/', priority: '0.9', changefreq: 'monthly' },
@@ -13,13 +8,17 @@ const ROUTES = [
   { path: '/gallery/', priority: '0.8', changefreq: 'monthly' },
 ];
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = ({ site }) => {
+  const baseUrl = (site?.origin ?? 'https://www.agtechlab.kr').replace(
+    /\/$/,
+    ''
+  );
   const lastmod = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Seoul',
   }).format(new Date());
   const urls = ROUTES.map(
     (r) => `  <url>
-    <loc>${SITE}${r.path}</loc>
+    <loc>${baseUrl}${r.path}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
