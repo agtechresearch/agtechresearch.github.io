@@ -112,7 +112,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
 ---
 
 <BaseLayout
-  title="Gallery & Milestones — AgTech Research Lab"
+  title="Gallery & Milestones"
   description="Photographic archive of field robotics trials, international conferences, and domestic conferences, alongside academic honors, scholarships, patents, and technology transfers at AgTech Research Lab, Sejong University."
   currentPath="/gallery/"
 >
@@ -122,7 +122,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     subtitle="Photographic documentation from greenhouse robotics deployments and international and domestic conferences, paired with separate records of honors, scholarships, and intellectual property."
   />
 
-  <!-- Flat Underline Category Filter Bar -->
+  {/* Flat Underline Category Filter Bar */}
   <div id="gallery-controls" class="no-print border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div
@@ -154,10 +154,10 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     </div>
   </div>
 
-  <!-- Three-Section Editorial Archive -->
+  {/* Three-Section Editorial Archive */}
   <div class="bg-white py-14 lg:py-20">
     <div class="mx-auto max-w-6xl px-6 lg:px-8 space-y-20">
-      <!-- Section 01: Field & Conference Visual Archive (items with photographs) -->
+      {/* Section 01: Field & Conference Visual Archive (items with photographs) */}
       <section id="gallery-visual-section" data-gallery-section="visual">
         <div class="mb-8 flex items-baseline justify-between border-b border-ink-200 pb-3">
           <div>
@@ -261,7 +261,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         </div>
       </section>
 
-      <!-- Section 02 (Honors & Scholarships) & Section 03 (Patents & Tech Transfer) -->
+      {/* Section 02 (Honors & Scholarships) & Section 03 (Patents & Tech Transfer) */}
       {
         ledgerSections.map((section) => (
           <section
@@ -298,7 +298,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                   data-filter-group={getFilterGroup(item.category)}
                   class="print-avoid-break grid grid-cols-1 md:grid-cols-[130px_1fr_220px] gap-2 md:gap-6 py-4"
                 >
-                  <!-- Left: Date & Category -->
+                  {/* Left: Date & Category */}
                   <div class="font-mono text-xs tabular-nums text-ink-500">
                     <span class="block font-medium text-ink-800">
                       {item.date}
@@ -308,7 +308,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                     </span>
                   </div>
 
-                  <!-- Center: Title & Description -->
+                  {/* Center: Title & Description */}
                   <div class="min-w-0">
                     <h3 class="text-[15px] font-semibold leading-snug text-ink-950">
                       {item.title}
@@ -318,7 +318,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                     </p>
                   </div>
 
-                  <!-- Right: Organization, Participants & Optional Link -->
+                  {/* Right: Organization, Participants & Optional Link */}
                   <div class="space-y-1 text-xs text-ink-600">
                     {item.organization && (
                       <p class="font-medium leading-snug text-ink-800">
@@ -350,7 +350,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         ))
       }
 
-      <!-- Empty Filter Fallback -->
+      {/* Empty Filter Fallback */}
       <div
         id="gallery-empty-state"
         role="status"
@@ -364,7 +364,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     </div>
   </div>
 
-  <!-- Frameless Pure Dark Gallery Lightbox -->
+  {/* Frameless Pure Dark Gallery Lightbox */}
   <div
     id="gallery-lightbox"
     role="dialog"
@@ -429,7 +429,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
       </div>
     </div>
 
-    <!-- Mobile (<768px): Bottom Non-Overlapping Control Bar | Desktop (md+): Side Gutter Controls -->
+    {/* Mobile (<768px): Bottom Non-Overlapping Control Bar | Desktop (md+): Side Gutter Controls */}
     <div
       id="lb-nav-bar"
       class="relative z-20 mt-3 flex w-full max-w-3xl shrink-0 items-center justify-between gap-3 border-t border-ink-800 pt-3 md:contents"

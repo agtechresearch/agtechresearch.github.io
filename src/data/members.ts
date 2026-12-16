@@ -11,7 +11,7 @@ export const piProfile: PIProfile = {
   email: 'davidsuh79@sejong.ac.kr',
   phone: '+82-2-3408-3879',
   office: 'Chungmugwan Room 502B, Sejong University',
-  bio: 'Dr. Hyun Kwon Suh is an Associate Professor in the Department of Integrative Biological Sciences and Industry at Sejong University (2022–Present), where he directs the AgTech Research Lab, and Founder & CEO of Digilog Inc. Prior to joining Sejong University, he served as an Assistant Professor in the Department of Applied Bioscience at Dong-A University (2020–2022), a Research Professor in the Department of Biosystems Machinery Engineering at Chungnam National University, and a Postdoctoral Researcher in AgroFood Robotics & Greenhouse Horticulture at Wageningen University & Research, where he earned his Ph.D. in Biosystems Engineering. His research focuses on agricultural robotics, crop computer vision, and greenhouse energy and microclimate simulation.',
+  bio: 'Dr. Hyun Kwon Suh is an Associate Professor in the Department of Integrative Biological Sciences and Industry at Sejong University (2022–Present), where he directs the AgTech Research Lab, and is the Founder & CEO of Digilog Inc. Prior to joining Sejong University, he served as an Assistant Professor in the Department of Applied Bioscience at Dong-A University (2020–2022), a Research Professor in the Department of Biosystems Machinery Engineering at Chungnam National University, and a Postdoctoral Researcher in AgroFood Robotics & Greenhouse Horticulture at Wageningen University & Research, where he earned his Ph.D. in Biosystems Engineering. His research focuses on agricultural robotics, crop computer vision, and greenhouse energy and microclimate simulation.',
   researchInterests: [
     'Agricultural Robotics & Physical AI',
     '3D & Deep Learning Crop Vision',
@@ -303,7 +303,7 @@ export const alumni: Alumnus[] = [
     period: '2021.09 – 2023.08',
     photo: '/images/members/ahn-juyeon.jpg',
     initials: 'JA',
-    researchTopic: 'Time-Series Forecasting of Greenhouse Environment and Crop Growth',
+    researchTopic: 'Time-Series Forecasting of Greenhouse Environments and Crop Growth',
     currentPosition:
       'Gyeonggi-do Agricultural Research & Extension Services (GARES)',
     links: {

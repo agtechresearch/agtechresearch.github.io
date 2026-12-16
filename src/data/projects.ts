@@ -5,7 +5,7 @@ export const projects: Project[] = [
   {
     id: 'sprout-ai-duh-anchor',
     title:
-      'Development of a Precision Cultivation, Growth Monitoring, and Generative Garden Design AI Platform for Native Horticultural Plants (SPROUT-AI)',
+      'Development of a Generative Garden Design AI Engine and Regional Horticultural Platform (SPROUT-AI)',
     shortTitle: 'SPROUT-AI Garden Platform (2026-ANCHOR-14-013)',
     status: 'ongoing',
     domain: 'Computer Vision',
@@ -31,7 +31,7 @@ export const projects: Project[] = [
     shortTitle: 'Unmanned Pest & Disease AI (RS-2025-02307287)',
     status: 'ongoing',
     domain: 'Sensing & AI',
-    funder: 'MAFRA / MSIT / RDA (IPET)',
+    funder: 'MAFRA / MSIT / RDA (IPET · KoSFarm)',
     grantNo: 'RS-2025-02307287',
     period: '2025.04 – 2027.12',
   },
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     shortTitle: 'Intelligent Vertical Farming (RS-2024-00400250)',
     status: 'ongoing',
     domain: 'Computer Vision',
-    funder: 'MAFRA / MSIT / RDA (IPET)',
+    funder: 'MAFRA / MSIT / RDA (IPET · KoSFarm)',
     grantNo: 'RS-2024-00400250',
     period: '2024.04 – 2027.12',
   },
@@ -103,11 +103,11 @@ export const projects: Project[] = [
   {
     id: 'auto-control-ipet',
     title:
-      'Development of an Autonomous Environment Control Platform for Greenhouses Using Artificial Intelligence',
+      'Development of an Autonomous Environmental Control Platform for Greenhouses Using Artificial Intelligence',
     shortTitle: 'Autonomous Greenhouse AI Control (421026-04)',
     status: 'completed',
     domain: 'Greenhouse & Energy',
-    funder: 'MAFRA / MSIT / RDA (IPET)',
+    funder: 'MAFRA / MSIT / RDA (IPET · KoSFarm)',
     grantNo: '421026-04',
     period: '2021.04 – 2024.12',
   },

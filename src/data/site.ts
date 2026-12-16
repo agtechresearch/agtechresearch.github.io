@@ -42,7 +42,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       src: '/images/home/seongju-greenhouse-group.jpg',
-      alt: 'Field trial with Prof. Hyun Kwon Suh, lab researchers, GBARES collaborator, and Vision 60 quadruped at Seongju Korean Melon & Vegetable Research Institute',
+      alt: 'Field trial with Prof. Hyun Kwon Suh, lab researchers, a GBARES collaborator, and Vision 60 quadruped at Seongju Korean Melon & Vegetable Research Institute',
       caption:
         'Field trial at the GBARES Seongju Korean Melon & Vegetable Research Institute with PI Prof. Hyun Kwon Suh, lab researchers, a GBARES collaborating researcher, and the Vision 60 platform.',
     },
@@ -57,7 +57,7 @@ export const siteConfig: SiteConfig = {
     {
       value: String(publishedPaperCount),
       label: 'Published Papers',
-      sublabel: 'Journals, Workshops & Full Proceedings',
+      sublabel: 'Journals, Workshops & Proceedings Papers',
     },
     {
       value: String(conferencePresentationCount),
@@ -173,6 +173,8 @@ export const siteConfig: SiteConfig = {
         'Rail-Mounted Multi-Stage Strawberry Growth Tracker',
       ],
       image: '/images/home/nexton-smartfarm-uav.jpg',
+      imageCaption:
+        'Autonomous quadrotor UAV conducting GPS-denied aisle navigation inside the NextOn Taebaek vertical smart farm.',
     },
     {
       id: 'chamdog-isaac-gazebo-sim',

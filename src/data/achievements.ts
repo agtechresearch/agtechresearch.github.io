@@ -205,7 +205,7 @@ export const milestones: MilestoneItem[] = [
   {
     id: 'milestone-icra-2026-chamdog',
     year: 2026,
-    date: '2026.06.01',
+    date: '2026.06',
     category: 'International Conference',
     title: 'ChamDog Workshop Paper & Poster Pitch at IEEE ICRA 2026',
     subtitle: 'Workshop on Agricultural Robotics: Dealing with the Complex Agricultural Environment (June 1, 2026)',
@@ -234,8 +234,8 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'CIGR–EurAgEng World Congress 2026 — Oral Presentation in Turin, Italy',
     subtitle: 'Edge DLA Multi-Camera Perception for Quadruped Harvesting Robots',
-    organization: 'Politecnico di Torino, Italy',
-    people: ['DoHyeon Lee', 'Prof. Hyun Kwon Suh'],
+    organization: 'CIGR–EurAgEng World Congress 2026 · Politecnico di Torino, Italy',
+    people: ['DoHyeon Lee'],
     badge: 'Oral Presentation',
     description:
       'DoHyeon Lee presented an oral paper in Turin evaluating INT8 Deep Learning Accelerator offloading on NVIDIA Jetson AGX Orin for multi-camera perception, reducing YOLO11x power consumption by 82.7%.',
@@ -249,8 +249,8 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'Four Research Papers Presented at CIGR–EurAgEng World Congress 2026',
     subtitle: 'Quadruped Behavior Trees, Indoor UAV Visual Servoing & EnergyPlus Co-Simulation',
-    organization: 'Politecnico di Torino, Italy',
-    people: ['DoHyeon Lee', 'SeungUn Ha', 'Yoel Kim', 'Hyeongseo Jeon', 'Prof. Hyun Kwon Suh'],
+    organization: 'CIGR–EurAgEng World Congress 2026 · Politecnico di Torino, Italy',
+    people: ['DoHyeon Lee', 'SeungUn Ha', 'Yoel Kim', 'Hyeongseo Jeon'],
     badge: '4 International Papers',
     description:
       'Lab members presented four papers in Turin covering perception-triggered Behavior Tree harvesting transitions (Paper ID 740), edge DLA multi-camera perception, AprilTag-based indoor UAV alignment, and coupled crop–EnergyPlus greenhouse simulation.',
@@ -263,7 +263,7 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'Integrated Crop–EnergyPlus Co-Simulation Poster at CIGR–EurAgEng 2026',
     subtitle: 'Bidirectional Greenhouse Heat & Transpiration Coupling',
-    organization: 'CIGR–EurAgEng World Congress 2026 · Turin, Italy',
+    organization: 'CIGR–EurAgEng World Congress 2026 · Politecnico di Torino, Italy',
     people: ['Yoel Kim'],
     badge: 'Paper ID 721',
     description:
@@ -277,7 +277,7 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'AprilTag-Based Autonomous Indoor UAV Visual Servoing Poster at CIGR–EurAgEng 2026',
     subtitle: 'GPS-Denied Vertical Farm Corridor Alignment',
-    organization: 'CIGR–EurAgEng World Congress 2026 · Turin, Italy',
+    organization: 'CIGR–EurAgEng World Congress 2026 · Politecnico di Torino, Italy',
     people: ['Hyeongseo Jeon'],
     badge: 'Paper ID 774',
     description:
@@ -292,10 +292,10 @@ export const milestones: MilestoneItem[] = [
     title: 'ChamDog Quadruped Manipulator Demonstrated at 2026 Agricultural Technology Expo',
     subtitle: 'Live Hardware & Multi-Camera Harvesting Platform Exhibition',
     organization: '2026 Agricultural Technology Expo · Cheongju, Korea',
-    people: ['Prof. Hyun Kwon Suh', 'DoHyeon Lee'],
+    people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'SeungUn Ha', 'DoHyeon Lee', 'Hyeongjin Park'],
     badge: 'Public Expo Demo',
     description:
-      'Prof. Hyun Kwon Suh and DoHyeon Lee demonstrating the ChamDog quadruped mobile manipulator equipped with a 6-DoF Kinova arm, custom 3-finger cutter-gripper, and multi-camera perception suite at the 2026 Agricultural Technology Expo in Cheongju.',
+      'Prof. Hyun Kwon Suh and lab researchers demonstrating the ChamDog quadruped mobile manipulator equipped with a 6-DoF Kinova arm, custom 3-finger cutter-gripper, and multi-camera perception suite at the 2026 Agricultural Technology Expo in Cheongju.',
     image: '/images/gallery/agtech-expo-2026-cheongju-chamdog-suh.jpg',
   },
   {
@@ -323,7 +323,7 @@ export const milestones: MilestoneItem[] = [
     people: ['DoHyeon Lee', 'SeungUn Ha', 'DongSeok Shin', 'Yoel Kim', 'Hyeonji Park'],
     badge: 'Domestic Conference',
     description:
-      'DoHyeon Lee, SeungUn Ha, DongSeok Shin, Yoel Kim, and Hyeonji Park at the plenary hall of the 2026 KSPIS Conference in Byeonsan, where Prof. Hyun Kwon Suh delivered an invited Plenary Lecture on diffusion models for plant disease diagnosis.',
+      'DoHyeon Lee, SeungUn Ha, DongSeok Shin, Yoel Kim, and Hyeonji Park at the plenary hall of the 2026 KSPIS Conference in Byeonsan, where Prof. Hyun Kwon Suh delivered an invited plenary lecture on diffusion models for plant disease diagnosis.',
     image: '/images/gallery/kisp-2026-byeonsan-group.jpg',
   },
   {
@@ -333,8 +333,16 @@ export const milestones: MilestoneItem[] = [
     category: 'Domestic Conference',
     title: 'Four Robotics Papers Presented at 21st Korea Robotics Society Annual Conference (KRoC 2026)',
     subtitle: 'RL Posture Balance Control, Multi-Task Depth/Segmentation, Multi-Camera Vision & Indoor UAVs',
-    organization: 'Korea Robotics Society · Alpensia, Pyeongchang',
-    people: ['Hyeonji Park', 'DongSeok Shin', 'DoHyeon Lee', 'SeungUn Ha', 'Prof. Hyun Kwon Suh'],
+    organization: 'Korea Robotics Society · Alpensia, Pyeongchang, Korea',
+    people: [
+      'Hyeonji Park',
+      'DongSeok Shin',
+      'DoHyeon Lee',
+      'SeungUn Ha',
+      'Yoel Kim',
+      'Hyeongseo Jeon',
+      'Prof. Hyun Kwon Suh',
+    ],
     badge: '4 Domestic Papers',
     description:
       'Presented four studies in Pyeongchang on PPO curriculum balance control for quadruped manipulators (Hyeonji Park), multi-task segmentation and depth estimation, multi-camera melon perception, and marker-based indoor UAV flight.',
@@ -347,7 +355,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Domestic Conference',
     title: 'Multi-Task Navigation Segmentation & Depth Estimation Poster at KRoC 2026',
     subtitle: 'Poster FP1-5 · Greenhouse Quadruped Perception',
-    organization: 'KRoC 2026 · Alpensia, Pyeongchang',
+    organization: 'KRoC 2026 · Alpensia, Pyeongchang, Korea',
     people: ['DongSeok Shin'],
     badge: 'Poster FP1-5',
     description:
@@ -361,7 +369,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Domestic Conference',
     title: 'Multi-Camera Vision System for Melon Harvesting Poster at KRoC 2026',
     subtitle: 'Poster WP2-14 · Quadruped Multi-Camera Synchronization',
-    organization: 'KRoC 2026 · Alpensia, Pyeongchang',
+    organization: 'KRoC 2026 · Alpensia, Pyeongchang, Korea',
     people: ['DoHyeon Lee'],
     badge: 'Poster WP2-14',
     description:
@@ -375,7 +383,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Domestic Conference',
     title: 'Autonomous Indoor UAV & Strawberry Detection Pipeline Poster at KRoC 2026',
     subtitle: 'Poster FP1-7 · Vertical Farm Drone Automation',
-    organization: 'KRoC 2026 · Alpensia, Pyeongchang',
+    organization: 'KRoC 2026 · Alpensia, Pyeongchang, Korea',
     people: ['SeungUn Ha'],
     badge: 'Poster FP1-7',
     description:
@@ -390,10 +398,10 @@ export const milestones: MilestoneItem[] = [
     title: 'Leader–Follower Teleoperation Imitation Learning Workshop at ROSCon KR 2026',
     subtitle: 'Hands-On Robotic Arm Teleoperation & ROS 2 Pipeline Session',
     organization: 'ROSCon KR 2026 · Pangyo, Korea',
-    people: ['DongSeok Shin', 'DoHyeon Lee', 'SeungUn Ha'],
+    people: ['DongSeok Shin', 'DoHyeon Lee', 'SeungUn Ha', 'Hyeonji Park'],
     badge: 'ROSCon KR 2026',
     description:
-      'DongSeok Shin operating a leader–follower robotic arm teleoperation and imitation learning workstation during the technical workshop at ROSCon KR 2026 in Pangyo, joined by DoHyeon Lee and SeungUn Ha.',
+      'DongSeok Shin operating a leader–follower robotic arm teleoperation and imitation learning workstation during the technical workshop at ROSCon KR 2026 in Pangyo, joined by DoHyeon Lee, SeungUn Ha, and Hyeonji Park.',
     image: '/images/gallery/roscon-kr-2026-pangyo-workshop.jpg',
   },
 
@@ -408,7 +416,7 @@ export const milestones: MilestoneItem[] = [
     title:
       'Industry Technology Transfer — Edge BEV Mapping & Object Detection for Quadruped Harvesting',
     subtitle: 'Contract No. TL-2025-052 (Royalty Licensing Agreement)',
-    organization: 'Sejong University IACF & TTLT Co., Ltd.',
+    organization: 'Sejong University Industry-Academic Cooperation Foundation (IACF) & TTLT Co., Ltd.',
     people: ['Prof. Hyun Kwon Suh', 'AgTech Research Lab'],
     badge: 'Technology Transfer',
     description:
@@ -430,6 +438,8 @@ export const milestones: MilestoneItem[] = [
       'Yoel Kim',
       'DongSeok Shin',
       'DoHyeon Lee',
+      'EunGyu Lee',
+      'GBARES Co-Inventors',
     ],
     badge: 'Patent Application',
     description:
@@ -448,6 +458,20 @@ export const milestones: MilestoneItem[] = [
     badge: 'Patent Application',
     description:
       'Filed Korean Patent Application No. 10-2025-0189974 on artificial intelligence-based multi-objective integrated environmental control methods and systems for controlled-environment agriculture facilities.',
+  },
+  {
+    id: 'milestone-quadruped-lab-testbed',
+    year: 2025,
+    date: '2025.11',
+    category: 'Field & Robotics',
+    title: 'Indoor Quadruped Manipulation & Multi-Sensor Calibration Testbed',
+    subtitle: 'Compliant 3-Finger Cutter-Gripper Prototyping & Visual Servoing Bench',
+    organization: 'AgTech Research Lab, Sejong University',
+    people: ['Hyeonji Park', 'SeungUn Ha', 'DongSeok Shin', 'DoHyeon Lee'],
+    badge: 'Robotics Testbed',
+    description:
+      'Constructed indoor mock-vine harvesting rigs, AprilTag calibration setups, and quadruped manipulation testbeds with the Kinova 6-DoF arm and 3-finger gripper at Sejong University.',
+    image: '/images/gallery/indoor-harvesting-testbed.jpg',
   },
   {
     id: 'milestone-naju-agri-expo-2025',
@@ -493,6 +517,8 @@ export const milestones: MilestoneItem[] = [
       'Yoel Kim',
       'DongSeok Shin',
       'DoHyeon Lee',
+      'EunGyu Lee',
+      'GBARES Co-Inventors',
     ],
     badge: 'Patent Application',
     description:
@@ -514,6 +540,8 @@ export const milestones: MilestoneItem[] = [
       'Yoel Kim',
       'DongSeok Shin',
       'DoHyeon Lee',
+      'EunGyu Lee',
+      'GBARES Co-Inventors',
     ],
     badge: 'Patent Application',
     description:
@@ -526,7 +554,7 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'Oral Presentation on Quadruped Fruit-Transport Stability at 2025 ASABE (Toronto)',
     subtitle: 'Bullet Physics Walking Stability & Melon Damage Risk Analysis',
-    organization: 'ASABE Annual International Meeting · Sheraton Centre Toronto, Canada',
+    organization: 'ASABE Annual International Meeting · Toronto, Canada',
     people: ['DongSeok Shin'],
     badge: 'ASABE 2025 Oral',
     description:
@@ -542,7 +570,7 @@ export const milestones: MilestoneItem[] = [
     category: 'International Conference',
     title: 'YOLOv11 Korean Melon Instance Segmentation Poster at 2025 ASABE (Toronto)',
     subtitle: 'Poster No. 12 · Real-Time Crop Detection for Quadruped Harvesting',
-    organization: 'American Society of Agricultural and Biological Engineers (ASABE) · Toronto, Canada',
+    organization: 'ASABE Annual International Meeting · Toronto, Canada',
     people: ['DoHyeon Lee'],
     badge: 'ASABE 2025 Poster',
     description:
@@ -552,32 +580,33 @@ export const milestones: MilestoneItem[] = [
     linkLabel: 'ASABE DOI',
   },
   {
+    id: 'milestone-sejong-festival-2024',
+    year: 2025,
+    date: '2025.06',
+    category: 'Field & Robotics',
+    title: 'ChamDog Quadruped Manipulator Exhibited at Gyeongju Agricultural Exhibition',
+    subtitle: 'Joint GBARES Agricultural Robotics Booth & Real-Time Melon Detection Showcase',
+    organization:
+      'Gyeongsangbuk-do Agricultural Research & Extension Services (GBARES) Booth · Gyeongju, Korea',
+    people: ['AgTech Research Lab', 'GBARES Collaborators'],
+    badge: 'Robotics Exhibition',
+    description:
+      'Exhibited the ChamDog quadruped mobile manipulator equipped with a 6-DoF Kinova arm, wrist RGB-D camera, and live Korean melon detection display at the Gyeongsangbuk-do Agricultural Research & Extension Services (GBARES) booth in Gyeongju.',
+    image: '/images/gallery/sejong-festival.jpg',
+  },
+  {
     id: 'milestone-seongju-field-trial-2025',
     year: 2025,
     date: '2025.05',
     category: 'Field & Robotics',
-    title: 'On-Site Vertical Korean Melon Greenhouse Field Trials in Seongju',
+    title: 'On-Site Korean Melon Greenhouse Locomotion & Perception Trials in Seongju',
     subtitle: 'Joint Field Deployment with GBARES Seongju Korean Melon & Vegetable Research Institute',
     organization: 'Seongju Smart Greenhouse Testbed, Gyeongsangbuk-do',
     people: ['AgTech Robotics Team', 'GBARES Collaborators'],
     badge: 'Field Deployment',
     description:
-      'Conducted multi-season RGB-D data acquisition, aisle segmentation evaluations, and 3-finger gripper harvesting tests in vertical hydroponic Korean melon greenhouses in Seongju.',
+      'Conducted multi-season RGB-D data acquisition, row-aisle segmentation evaluations, and autonomous quadruped locomotion trials inside commercial Korean melon greenhouses in Seongju.',
     image: '/images/gallery/chamoe-greenhouse-field.jpg',
-  },
-  {
-    id: 'milestone-quadruped-lab-testbed',
-    year: 2025,
-    date: '2025.05',
-    category: 'Field & Robotics',
-    title: 'Indoor Quadruped Manipulation & Multi-Sensor Calibration Testbed',
-    subtitle: 'Compliant 3-Finger Cutter-Gripper Prototyping & Visual Servoing Bench',
-    organization: 'AgTech Research Lab, Sejong University',
-    people: ['Hyeonji Park', 'SeungUn Ha', 'DongSeok Shin', 'DoHyeon Lee'],
-    badge: 'Robotics Testbed',
-    description:
-      'Constructed indoor mock-vine harvesting rigs, AprilTag calibration setups, and quadruped manipulation testbeds with the Kinova 6-DoF arm and 3-finger gripper at Sejong University.',
-    image: '/images/gallery/indoor-harvesting-testbed.jpg',
   },
   {
     id: 'milestone-seongju-field-group-2025',
@@ -605,20 +634,6 @@ export const milestones: MilestoneItem[] = [
   // ============================================================================
   // 2024
   // ============================================================================
-  {
-    id: 'milestone-sejong-festival-2024',
-    year: 2024,
-    date: '2024.10',
-    category: 'Field & Robotics',
-    title: 'Sejong University Campus Agricultural Robotics Demonstration',
-    subtitle: 'Quadruped Locomotion & Real-Time Crop Detection Demo',
-    organization: 'Sejong University Campus, Seoul',
-    people: ['AgTech Research Lab Members'],
-    badge: 'Campus Showcase',
-    description:
-      'Demonstrated quadruped robot locomotion and real-time crop detection pipelines during the Sejong University campus academic event.',
-    image: '/images/gallery/sejong-festival.jpg',
-  },
   {
     id: 'milestone-agc-2024-wageningen',
     year: 2024,
@@ -672,7 +687,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Domestic Conference',
     title: 'Greenhouse Climate Forecasting Poster at 2023 KSBEC Autumn Conference',
     subtitle: 'Poster P-18 · LSTM Microclimate Prediction Across Time Intervals',
-    organization: 'Korean Society for Bio-Environment Control (KSBEC) · SNU Siheung Campus',
+    organization: 'Korean Society for Bio-Environment Control (KSBEC) · SNU Siheung Campus, Korea',
     people: ['Junhee Cho', 'Yoel Kim', 'Hyeonji Park', 'Ju Yeon Ahn'],
     badge: 'Poster P-18',
     description:
