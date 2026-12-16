@@ -28,84 +28,34 @@ const isCurrent = (href: string): boolean => {
 };
 ---
 
-<header class="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-colors">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-20 items-center justify-between gap-4">
+<header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-ink-200">
+  <div class="mx-auto max-w-6xl px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between gap-6">
       <!-- Left Brand -->
       <a
         href="/"
-        class="group flex items-center gap-3.5 rounded-lg py-1 focus:outline-none"
+        class="inline-flex items-center gap-3"
         aria-label="AgTech Research Lab Home"
       >
-        <div
-          class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-agri-50 via-white to-robo-50 border border-slate-200/90 shadow-sm group-hover:border-agri-600/40 transition-colors"
-        >
-          <!-- Botanical Leaf + Robotics Sensor Frame Dual-Accent Icon -->
-          <svg
-            class="h-6 w-6"
-            viewBox="0 0 28 28"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <!-- Robotics HUD Corner Brackets (Cyan) -->
-            <path
-              d="M4 9V5.5C4 4.67157 4.67157 4 5.5 4H9"
-              stroke="#0284c7"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <path
-              d="M19 4H22.5C23.3284 4 24 4.67157 24 5.5V9"
-              stroke="#0284c7"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <path
-              d="M24 19V22.5C24 23.3284 23.3284 24 22.5 24H19"
-              stroke="#0284c7"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <path
-              d="M9 24H5.5C4.67157 24 4 23.3284 4 22.5V19"
-              stroke="#0284c7"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <!-- Botanical Leaf & Vein (Agri Green) -->
-            <path
-              d="M9.5 18.5C9.5 12.8 13.4 9.2 19.5 8.5C19.2 14.6 15.7 18.5 9.5 18.5Z"
-              fill="#dcfce7"
-              stroke="#15803d"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M9 19L15.5 12.5"
-              stroke="#15803d"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
-            <!-- Sensor Node Dot -->
-            <circle cx="19.5" cy="8.5" r="1.6" fill="#0284c7" />
-          </svg>
-        </div>
-
+        <img
+          src="/images/logo/logo-mark-light.png"
+          alt="AgTech Research Lab"
+          width="54"
+          height="32"
+          class="h-7 sm:h-8 w-auto object-contain"
+        />
         <div class="flex flex-col">
-          <div class="flex items-center gap-2">
-            <span class="text-base sm:text-[1.08rem] font-extrabold tracking-tight text-slate-900 group-hover:text-agri-700 transition-colors">
-              AgTech Research Lab
-            </span>
-          </div>
-          <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-tight">
-            Sejong University <span class="text-robo-600 font-semibold">&middot;</span> Agricultural Robotics &amp; AI
+          <span class="text-[16px] font-semibold tracking-[-0.018em] text-ink-950 leading-tight">
+            AgTech Research Lab
+          </span>
+          <span class="text-[11px] text-ink-500 leading-tight mt-0.5">
+            Sejong University
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+      <nav class="hidden lg:flex h-16 items-center gap-7" aria-label="Main navigation">
         {
           navItems.map((item) => {
             const active = isCurrent(item.href);
@@ -114,16 +64,16 @@ const isCurrent = (href: string): boolean => {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'relative rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-150',
+                  'relative inline-flex h-full items-center text-sm transition-colors',
                   active
-                    ? 'text-agri-800 bg-agri-50/90 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70',
+                    ? 'text-ink-950 font-medium'
+                    : 'text-ink-600 hover:text-ink-950',
                 ]}
               >
                 {item.label}
                 {active && (
                   <span
-                    class="absolute inset-x-3.5 -bottom-[1.05rem] h-0.5 rounded-full bg-gradient-to-r from-agri-700 to-robo-600"
+                    class="absolute inset-x-0 -bottom-px h-[2px] bg-brand-500"
                     aria-hidden="true"
                   />
                 )}
@@ -134,11 +84,11 @@ const isCurrent = (href: string): boolean => {
       </nav>
 
       <!-- Mobile Menu Toggle -->
-      <div class="flex items-center gap-2.5 lg:hidden">
+      <div class="flex items-center lg:hidden">
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="inline-flex lg:hidden items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5 text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition-colors"
+          class="inline-flex items-center justify-center rounded p-2 text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
@@ -149,7 +99,7 @@ const isCurrent = (href: string): boolean => {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -164,7 +114,7 @@ const isCurrent = (href: string): boolean => {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.8"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
@@ -180,9 +130,9 @@ const isCurrent = (href: string): boolean => {
   <!-- Mobile Navigation Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md shadow-lg"
+    class="hidden lg:hidden border-t border-ink-200 bg-white"
   >
-    <nav class="mx-auto max-w-7xl px-4 py-4 sm:px-6 space-y-1" aria-label="Mobile navigation">
+    <nav class="mx-auto max-w-6xl px-6 py-3 divide-y divide-ink-100" aria-label="Mobile navigation">
       {
         navItems.map((item) => {
           const active = isCurrent(item.href);
@@ -191,26 +141,17 @@ const isCurrent = (href: string): boolean => {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'mobile-nav-link flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
+                'mobile-nav-link block py-2.5 text-sm transition-colors',
                 active
-                  ? 'bg-agri-50 text-agri-800 font-semibold border-l-2 border-agri-700'
-                  : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
+                  ? 'text-ink-950 font-medium border-l-2 border-brand-500 pl-3'
+                  : 'text-ink-600 hover:text-ink-950 pl-3.5',
               ]}
             >
-              <span>{item.label}</span>
-              {active && (
-                <span class="font-mono text-[10px] uppercase tracking-wider text-agri-700">Active</span>
-              )}
+              {item.label}
             </a>
           );
         })
       }
-
-      <div class="pt-3 mt-2 border-t border-slate-100">
-        <p class="px-2 text-center font-mono text-[11px] text-slate-400">
-          Sejong University &middot; Chungmugwan 502B
-        </p>
-      </div>
     </nav>
   </div>
 </header>

@@ -32,7 +32,6 @@ export interface ResearchPillar {
   domain: ResearchDomain;
   description: string;
   keywords: string[];
-  accent: 'green' | 'blue' | 'teal' | 'amber';
 }
 
 export interface RoboticPlatform {
@@ -64,7 +63,6 @@ export interface SiteConfig {
     addressLines: string[];
     email: string;
     phone: string;
-    mapEmbedUrl: string;
     googleScholarUrl: string;
     orcidUrl: string;
     githubOrgUrl: string;
@@ -73,8 +71,6 @@ export interface SiteConfig {
     headline: string;
     summary: string;
     tracks: string[];
-    benefits: string[];
-    howToApply: string[];
   };
 }
 
@@ -174,13 +170,10 @@ export interface Project {
   title: string;
   shortTitle: string;
   status: 'ongoing' | 'completed';
-  domain: ResearchDomain;
+  domain?: ResearchDomain;
   funder: string;
-  funderFull: string;
+  grantNo?: string;
   period: string;
-  summary: string;
-  highlights: string[];
-  image?: string;
 }
 
 export interface AwardItem {
@@ -209,17 +202,6 @@ export interface ScholarshipItem {
     note?: string;
   }[];
   description: string;
-}
-
-export interface ActivityItem {
-  id: string;
-  year: number;
-  date: string;
-  category: 'Conference' | 'Field & Robotics' | 'Greenhouse & Vision' | 'Lab Culture';
-  title: string;
-  location: string;
-  description: string;
-  image?: string;
 }
 
 export type MilestoneCategory =

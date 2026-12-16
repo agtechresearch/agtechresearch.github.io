@@ -3,47 +3,32 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { siteConfig } from '@/data/site';
 import { piProfile, members, alumni } from '@/data/members';
-import type { Member, MemberGroup, Alumnus } from '@/types/content';
+import type { Member, MemberGroup } from '@/types/content';
 
 const groupConfigs: {
   id: MemberGroup;
   navLabel: string;
   title: string;
-  subtitle: string;
-  accentGradient: string;
-  badgeClass: string;
 }[] = [
   {
     id: 'phd',
-    navLabel: 'Ph.D. Researchers',
-    title: 'Ph.D. Researchers',
-    subtitle: 'Doctoral candidates leading core research in agricultural robotics, physical AI, and autonomous crop systems.',
-    accentGradient: 'from-agri-950 via-agri-800 to-slate-900',
-    badgeClass: 'bg-agri-50 text-agri-800 ring-agri-200',
+    navLabel: 'Ph.D. Students',
+    title: 'Ph.D. Students',
   },
   {
     id: 'masters',
-    navLabel: 'M.S. Researchers',
-    title: 'M.S. Researchers',
-    subtitle: 'Graduate researchers developing deep vision perception, robotic manipulation, and smart greenhouse modeling.',
-    accentGradient: 'from-slate-900 via-agri-900 to-robo-900',
-    badgeClass: 'bg-robo-50 text-robo-700 ring-robo-200',
+    navLabel: 'M.S. Students',
+    title: 'M.S. Students',
   },
   {
     id: 'undergrad',
     navLabel: 'Undergraduate Interns',
-    title: 'Undergraduate Research Interns',
-    subtitle: 'Undergraduate scholars gaining hands-on experience in field robotics prototyping, embedded sensing, and AI.',
-    accentGradient: 'from-slate-800 via-agri-800 to-slate-900',
-    badgeClass: 'bg-sage-100 text-agri-900 ring-agri-200/80',
+    title: 'Undergraduate Interns',
   },
   {
     id: 'staff',
     navLabel: 'Staff',
-    title: 'Research & Administrative Staff',
-    subtitle: 'Project coordination, laboratory operations, and engineering support.',
-    accentGradient: 'from-slate-900 via-slate-800 to-agri-950',
-    badgeClass: 'bg-slate-100 text-slate-700 ring-slate-200',
+    title: 'Staff',
   },
 ];
 
@@ -53,16 +38,18 @@ const groupedMembers = groupConfigs.map((cfg) => ({
 }));
 
 const navItems = [
-  { href: '#pi', label: 'Principal Investigator', count: 1 },
+  { href: '#pi', id: 'pi', label: 'Faculty', count: 1 },
   ...groupedMembers.map((g) => ({
     href: `#${g.id}`,
+    id: g.id,
     label: g.navLabel,
     count: g.items.length,
   })),
-  { href: '#alumni', label: 'Alumni & Former Members', count: alumni.length },
+  { href: '#alumni', id: 'alumni', label: 'Alumni', count: alumni.length },
 ];
 
-const piScholarUrl = piProfile.links.googleScholar || siteConfig.contact.googleScholarUrl;
+const piScholarUrl =
+  piProfile.links.googleScholar || siteConfig.contact.googleScholarUrl;
 const piOrcidUrl = piProfile.links.orcid || siteConfig.contact.orcidUrl;
 const piGithubUrl = piProfile.links.github || siteConfig.contact.githubOrgUrl;
 
@@ -73,57 +60,72 @@ const piInitials = piProfile.name
   .map((part) => part[0]?.toUpperCase() || '')
   .join('');
 
-function getAlumniDegreeBadge(degree: Alumnus['degree']): string {
-  switch (degree) {
-    case 'Postdoc':
-      return 'bg-robo-50 text-robo-700 ring-1 ring-inset ring-robo-200';
-    case 'Ph.D.':
-      return 'bg-agri-50 text-agri-800 ring-1 ring-inset ring-agri-200';
-    case 'M.S.':
-      return 'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-200';
-    case 'B.S. / Research Intern':
-      return 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200';
+function getMemberLinkEntries(links?: Member['links']): {
+  label: string;
+  href: string;
+  external: boolean;
+}[] {
+  if (!links) return [];
+  const entries: { label: string; href: string; external: boolean }[] = [];
+  if (links.email) {
+    entries.push({
+      label: 'Email',
+      href: `mailto:${links.email}`,
+      external: false,
+    });
   }
+  if (links.scholar) {
+    entries.push({
+      label: 'Scholar',
+      href: links.scholar,
+      external: true,
+    });
+  }
+  if (links.github) {
+    entries.push({
+      label: 'GitHub',
+      href: links.github,
+      external: true,
+    });
+  }
+  if (links.linkedin) {
+    entries.push({
+      label: 'LinkedIn',
+      href: links.linkedin,
+      external: true,
+    });
+  }
+  return entries;
 }
 ---
 
 <BaseLayout
-  title="People | AgTech Research Lab"
-  description="Meet the faculty, Ph.D. and M.S. researchers, undergraduate interns, staff, and alumni of the AgTech Research Lab at Sejong University."
+  title="People — AgTech Research Lab"
+  description="Faculty, Ph.D. and M.S. students, undergraduate research interns, staff, and alumni of the AgTech Research Lab at Sejong University."
   currentPath="/members/"
 >
   <PageHeader
-    badge="OUR TEAM"
-    title="People & Alumni"
-    subtitle="An interdisciplinary team of roboticists, biosystems engineers, and AI researchers building intelligent machines for sustainable future agriculture."
+    badge="People"
+    title="People"
+    subtitle="Faculty, graduate researchers, undergraduate interns, staff, and alumni advancing agricultural robotics, crop computer vision, and greenhouse modeling at Sejong University."
   />
 
-  <!-- Sticky Group Navigation Bar -->
+  <!-- Flat Underline Anchor Bar -->
   <nav
-    aria-label="Member groups navigation"
-    class="sticky top-20 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-sm"
+    id="members-anchor-bar"
+    aria-label="Directory section navigation"
+    class="border-b border-ink-200 bg-white"
   >
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-1.5 overflow-x-auto py-3 no-scrollbar">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="flex items-center gap-6 overflow-x-auto">
         {
-          navItems.map((item, idx) => (
+          navItems.map((item) => (
             <a
               href={item.href}
-              data-member-nav={item.href.slice(1)}
-              class:list={[
-                'member-nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all',
-                idx === 0
-                  ? 'bg-agri-700 text-white shadow-sm'
-                  : 'bg-slate-100/90 text-slate-600 hover:bg-sage-100 hover:text-agri-900',
-              ]}
+              class="inline-flex shrink-0 items-baseline gap-1.5 py-3 text-xs font-medium text-ink-600 transition-colors hover:text-ink-950"
             >
               <span>{item.label}</span>
-              <span
-                class:list={[
-                  'member-nav-count rounded-full px-1.5 py-0.2 font-mono text-[11px]',
-                  idx === 0 ? 'bg-white/20 text-white' : 'bg-white text-slate-500',
-                ]}
-              >
+              <span class="font-mono text-xs tabular-nums text-ink-400">
                 {item.count}
               </span>
             </a>
@@ -133,681 +135,412 @@ function getAlumniDegreeBadge(degree: Alumnus['degree']): string {
     </div>
   </nav>
 
-  <div class="bg-sage-50/40 py-12 sm:py-16">
-    <div class="mx-auto max-w-7xl space-y-16 sm:space-y-20 px-4 sm:px-6 lg:px-8">
-      <!-- 1) Principal Investigator (#pi) -->
-      <section id="pi" data-member-section="pi" class="scroll-mt-40">
-        <div class="mb-6 flex items-center gap-3">
-          <span class="h-6 w-1.5 rounded-full bg-agri-600" aria-hidden="true"></span>
-          <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Principal Investigator
+  <!-- Main Open Directory -->
+  <div class="bg-white py-14 lg:py-20">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8 space-y-16 lg:space-y-20">
+      <!-- 1. Faculty / Principal Investigator (#pi) -->
+      <section id="pi" data-member-section="pi" class="scroll-mt-24">
+        <div class="mb-8 flex items-baseline justify-between border-b border-ink-200 pb-3">
+          <h2 class="text-lg font-semibold tracking-tight text-ink-950">
+            Faculty
           </h2>
+          <span class="font-mono text-xs text-ink-400">
+            Principal Investigator
+          </span>
         </div>
 
-        <div class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-card">
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <!-- Left Column: Portrait & Contact Profile -->
-            <div class="border-b border-slate-200/80 bg-gradient-to-b from-sage-50/90 via-white to-sage-50/50 p-6 sm:p-8 lg:col-span-4 lg:border-b-0 lg:border-r">
-              <div class="mx-auto max-w-xs lg:max-w-none">
-                <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-br from-agri-900 via-agri-800 to-slate-900 shadow-md">
-                  {
-                    piProfile.photo ? (
-                      <>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
-                          <span class="font-mono text-4xl font-bold tracking-wider text-white/90">
-                            {piInitials}
-                          </span>
-                        </div>
-                        <img
-                          src={piProfile.photo}
-                          alt={`${piProfile.name} (${piProfile.koreanName})`}
-                          class="relative z-10 h-full w-full object-cover object-top"
-                          onerror="this.style.display='none'"
-                        />
-                      </>
-                    ) : (
-                      <div class="flex h-full w-full items-center justify-center">
-                        <span class="font-mono text-4xl font-bold tracking-wider text-white">
-                          {piInitials}
-                        </span>
-                      </div>
-                    )
-                  }
-                </div>
-
-                <div class="mt-6">
-                  <div class="flex flex-wrap items-baseline gap-2">
-                    <h3 class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                      {piProfile.name}
-                    </h3>
-                    <span class="text-sm font-medium text-slate-500">{piProfile.koreanName}</span>
-                  </div>
-
-                  <p class="mt-1 text-sm font-semibold text-agri-700">{piProfile.title}</p>
-                  <p class="mt-0.5 text-xs text-slate-600">
-                    {piProfile.department}, {piProfile.university}
-                  </p>
-
-                  {
-                    piProfile.secondaryRole && (
-                      <div class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-agri-200 bg-agri-50/80 px-2.5 py-1 text-xs font-semibold text-agri-800">
-                        <svg class="h-3.5 w-3.5 shrink-0 text-agri-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                        </svg>
-                        <span>{piProfile.secondaryRole}</span>
-                      </div>
-                    )
-                  }
-                </div>
-
-                <!-- Contact Info -->
-                <dl class="mt-6 space-y-2.5 border-t border-slate-200/80 pt-5 text-xs sm:text-sm">
-                  <div class="flex items-start gap-2.5 text-slate-600">
-                    <dt class="sr-only">Email</dt>
-                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-agri-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                    <dd>
-                      <a
-                        href={`mailto:${piProfile.email}`}
-                        class="font-mono text-xs font-medium text-slate-700 hover:text-agri-700 hover:underline"
-                      >
-                        {piProfile.email}
-                      </a>
-                    </dd>
-                  </div>
-
-                  <div class="flex items-start gap-2.5 text-slate-600">
-                    <dt class="sr-only">Office</dt>
-                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-agri-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <dd class="text-xs text-slate-700">{piProfile.office}</dd>
-                  </div>
-
-                  <div class="flex items-start gap-2.5 text-slate-600">
-                    <dt class="sr-only">Phone</dt>
-                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-agri-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                    </svg>
-                    <dd>
-                      <a
-                        href={`tel:${piProfile.phone.replace(/\s+/g, '')}`}
-                        class="font-mono text-xs text-slate-700 hover:text-agri-700"
-                      >
-                        {piProfile.phone}
-                      </a>
-                    </dd>
-                  </div>
-                </dl>
-
-                <!-- Academic Profile Official Links -->
-                <div class="mt-6 flex flex-wrap gap-2">
-                  {
-                    piScholarUrl && (
-                      <a
-                        href={piScholarUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-agri-700"
-                      >
-                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                        </svg>
-                        <span>Google Scholar</span>
-                      </a>
-                    )
-                  }
-
-                  {
-                    piOrcidUrl && (
-                      <a
-                        href={piOrcidUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-agri-200 bg-agri-50 px-3 py-2 text-xs font-semibold text-agri-800 transition hover:border-agri-600 hover:bg-agri-600 hover:text-white"
-                      >
-                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <circle cx="12" cy="12" r="10" />
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M8 9v7M8 6.5h.01M11.5 16V9h2.8a3.5 3.5 0 0 1 0 7h-2.8z" />
-                        </svg>
-                        <span>ORCID</span>
-                      </a>
-                    )
-                  }
-
-                  {
-                    piGithubUrl && (
-                      <a
-                        href={piGithubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                      >
-                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                        </svg>
-                        <span>GitHub</span>
-                      </a>
-                    )
-                  }
-                </div>
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
+          <!-- Left 240px Column: Portrait & Contact -->
+          <div>
+            <div class="relative aspect-[4/5] w-full max-w-[240px] overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                  {piInitials}
+                </span>
               </div>
+              {
+                piProfile.photo && (
+                  <img
+                    src={piProfile.photo}
+                    alt={`${piProfile.name} (${piProfile.koreanName})`}
+                    class="relative z-10 h-full w-full object-cover object-top"
+                  />
+                )
+              }
             </div>
 
-            <!-- Right Column: Bio, Research Interests & 2-Column Education / Experience Timeline -->
-            <div class="p-6 sm:p-8 lg:col-span-8 lg:p-10">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-agri-700">
-                  Biography
-                </h4>
-                <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-700">
-                  {piProfile.bio}
-                </p>
+            <div class="mt-4">
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <h3 class="text-base font-semibold tracking-tight text-ink-950">
+                  {piProfile.name}
+                </h3>
+                <span class="text-xs text-ink-400">
+                  {piProfile.koreanName}
+                </span>
               </div>
+              <p class="mt-1 text-xs font-medium text-ink-800">
+                {piProfile.title}
+              </p>
+              <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                {piProfile.department}, {piProfile.university}
+              </p>
+              {
+                piProfile.secondaryRole && (
+                  <p class="mt-1 text-xs text-ink-500">
+                    {piProfile.secondaryRole}
+                  </p>
+                )
+              }
+            </div>
 
-              <!-- Core Research Interests -->
-              <div class="mt-7">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-agri-700">
-                  Core Research Interests
-                </h4>
-                <div class="mt-3 flex flex-wrap gap-2">
-                  {
-                    piProfile.researchInterests.map((interest) => (
-                      <span class="inline-flex items-center rounded-full border border-agri-200/80 bg-sage-50 px-3 py-1 text-xs font-semibold text-agri-900">
-                        {interest}
-                      </span>
-                    ))
-                  }
-                </div>
-              </div>
+            <div class="mt-4 border-t border-ink-200 pt-3 space-y-1.5 text-xs text-ink-600">
+              <p>
+                <a
+                  href={`mailto:${piProfile.email}`}
+                  class="font-mono text-xs text-ink-800 transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                >
+                  {piProfile.email}
+                </a>
+              </p>
+              <p>{piProfile.office}</p>
+              <p class="font-mono text-xs tabular-nums text-ink-500">
+                {piProfile.phone}
+              </p>
 
-              <!-- 2-Column Education & Professional Experience Timeline -->
-              <div class="mt-8 grid grid-cols-1 gap-8 border-t border-slate-200/80 pt-8 md:grid-cols-2">
-                <!-- Education Timeline -->
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-agri-50 text-agri-700 ring-1 ring-inset ring-agri-200">
-                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                      </svg>
-                    </span>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900">
-                      Education
-                    </h4>
-                  </div>
+              <p class="pt-1.5 font-mono text-xs text-brand-700">
+                {piScholarUrl && (
+                  <a
+                    href={piScholarUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4"
+                  >
+                    Google Scholar
+                  </a>
+                )}
+                {piScholarUrl && piOrcidUrl && (
+                  <span class="text-ink-300"> &middot; </span>
+                )}
+                {piOrcidUrl && (
+                  <a
+                    href={piOrcidUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4"
+                  >
+                    ORCID
+                  </a>
+                )}
+                {(piScholarUrl || piOrcidUrl) && piGithubUrl && (
+                  <span class="text-ink-300"> &middot; </span>
+                )}
+                {piGithubUrl && (
+                  <a
+                    href={piGithubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline underline-offset-4"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </p>
+            </div>
+          </div>
 
-                  <ol class="relative mt-4 ml-3.5 space-y-5 border-l-2 border-agri-200/80 pl-5">
-                    {
-                      piProfile.education.map((edu) => (
-                        <li class="relative">
-                          <span
-                            class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-agri-600 ring-2 ring-agri-100"
-                            aria-hidden="true"
-                          />
-                          <p class="text-sm font-bold text-slate-900">
-                            {edu.degree}{' '}
-                            <span class="font-medium text-slate-600">in {edu.field}</span>
-                          </p>
-                          <p class="mt-0.5 text-xs font-medium text-slate-500">
-                            {edu.institution}
-                            {edu.country ? `, ${edu.country}` : ''}
-                          </p>
-                        </li>
-                      ))
-                    }
-                  </ol>
-                </div>
+          <!-- Right Column: Bio, Research Interests, Education & Appointments -->
+          <div>
+            <p class="text-[15px] leading-relaxed text-ink-700">
+              {piProfile.bio}
+            </p>
 
-                <!-- Professional Experience Timeline -->
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-robo-50 text-robo-700 ring-1 ring-inset ring-robo-200">
-                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
-                      </svg>
-                    </span>
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900">
-                      Professional Experience
-                    </h4>
-                  </div>
+            <div class="mt-6">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500">
+                Research Interests
+              </h4>
+              <p class="mt-2 text-sm leading-relaxed text-ink-800">
+                {piProfile.researchInterests.join(' · ')}
+              </p>
+            </div>
 
-                  <ol class="relative mt-4 ml-3.5 space-y-5 border-l-2 border-robo-200/80 pl-5">
-                    {
-                      piProfile.experience.map((exp) => (
-                        <li class="relative">
-                          <span
-                            class="absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-robo-600 ring-2 ring-robo-100"
-                            aria-hidden="true"
-                          />
-                          <span class="inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600">
-                            {exp.period}
-                          </span>
-                          <p class="mt-1 text-sm font-bold text-slate-900">{exp.role}</p>
-                          <p class="mt-0.5 text-xs font-medium text-slate-500">
-                            {exp.organization}
-                          </p>
-                        </li>
-                      ))
-                    }
-                  </ol>
-                </div>
-              </div>
+            <!-- Education Key-Value CV Table -->
+            <div class="mt-8 border-t border-ink-200 pt-6">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500 mb-3">
+                Education
+              </h4>
+              <dl class="divide-y divide-ink-100">
+                {
+                  piProfile.education.map((edu) => (
+                    <div class="grid grid-cols-[96px_1fr] gap-x-4 py-2">
+                      <dt class="font-mono text-xs font-medium text-ink-600">
+                        {edu.degree}
+                      </dt>
+                      <dd class="text-sm text-ink-900">
+                        <span class="font-medium text-ink-950">
+                          {edu.field}
+                        </span>
+                        <span class="text-ink-500">
+                          {' '}
+                          — {edu.institution}
+                          {edu.country ? `, ${edu.country}` : ''}
+                        </span>
+                      </dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+
+            <!-- Appointments Key-Value CV Table -->
+            <div class="mt-7 border-t border-ink-200 pt-6">
+              <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500 mb-3">
+                Appointments
+              </h4>
+              <dl class="divide-y divide-ink-100">
+                {
+                  piProfile.experience.map((exp) => (
+                    <div class="grid grid-cols-[96px_1fr] gap-x-4 py-2">
+                      <dt class="font-mono text-[11px] tabular-nums text-ink-500 pt-0.5">
+                        {exp.period}
+                      </dt>
+                      <dd class="text-sm text-ink-900">
+                        <span class="font-medium text-ink-950">
+                          {exp.role}
+                        </span>
+                        <span class="text-ink-500">
+                          , {exp.organization}
+                        </span>
+                      </dd>
+                    </div>
+                  ))
+                }
+              </dl>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2) Current Researchers Grouped by Role (#phd, #masters, #undergrad, #staff) -->
+      <!-- 2. Researchers (#phd, #masters, #undergrad, #staff) -->
       {
         groupedMembers.map((group) => (
-          <section id={group.id} data-member-section={group.id} class="scroll-mt-40">
-            <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div class="flex items-center gap-3">
-                  <span class="h-6 w-1.5 rounded-full bg-agri-600" aria-hidden="true" />
-                  <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                    {group.title}
-                  </h2>
-                  <span
-                    class:list={[
-                      'inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-xs font-bold ring-1 ring-inset',
-                      group.badgeClass,
-                    ]}
-                  >
-                    {group.items.length}
-                  </span>
-                </div>
-                <p class="mt-1.5 text-sm text-slate-600">{group.subtitle}</p>
-              </div>
+          <section
+            id={group.id}
+            data-member-section={group.id}
+            class="scroll-mt-24"
+          >
+            <div class="mb-8 flex items-baseline justify-between border-b border-ink-200 pb-3">
+              <h2 class="text-lg font-semibold tracking-tight text-ink-950">
+                {group.title}
+              </h2>
+              <span class="font-mono text-xs tabular-nums text-ink-400">
+                {group.items.length}
+              </span>
             </div>
 
             {group.items.length > 0 ? (
-              <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {group.items.map((member) => (
-                  <article
-                    id={member.id}
-                    class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-agri-500/40 hover:shadow-card-hover"
-                  >
-                    <!-- 4:5 Portrait or Monospace Initials Botanical Avatar -->
-                    <div
-                      class:list={[
-                        'relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br',
-                        group.accentGradient,
-                      ]}
-                    >
-                      <!-- Subtle technical dot pattern -->
-                      <div
-                        class="pointer-events-none absolute inset-0 opacity-20"
-                        style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 16px 16px;"
-                        aria-hidden="true"
-                      />
-
-                      <!-- Always-present clean initials layer (acts as primary when !photo or seamless fallback) -->
-                      <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                        <div class="flex h-24 w-24 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-inner backdrop-blur-sm">
-                          <span class="font-mono text-3xl font-extrabold tracking-wider text-white">
-                            {member.initials}
-                          </span>
-                        </div>
-                        <span class="mt-4 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-agri-200/80">
-                          AgTech Research Lab
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+                {group.items.map((member) => {
+                  const linkEntries = getMemberLinkEntries(member.links);
+                  return (
+                    <article id={member.id}>
+                      <!-- Clean 4:5 Portrait or Muted Neutral Initials -->
+                      <div class="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
+                        <span class="font-mono text-lg tracking-[0.18em] text-ink-400">
+                          {member.initials}
                         </span>
+                        {member.photo && (
+                          <img
+                            src={member.photo}
+                            alt={`${member.name} (${member.koreanName})`}
+                            loading="lazy"
+                            class="absolute inset-0 z-10 h-full w-full object-cover object-top"
+                          />
+                        )}
                       </div>
 
-                      {member.photo && (
-                        <img
-                          src={member.photo}
-                          alt={`${member.name} (${member.koreanName})`}
-                          loading="lazy"
-                          class="relative z-10 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                          onerror="this.style.display='none'"
-                        />
-                      )}
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="flex flex-1 flex-col p-5">
-                      <div>
+                      <!-- Understated Caption Text -->
+                      <div class="mt-3">
                         <div class="flex flex-wrap items-baseline gap-1.5">
-                          <h3 class="text-base font-bold text-slate-900">{member.name}</h3>
-                          <span class="text-xs font-medium text-slate-500">
+                          <h3 class="text-[15px] font-semibold text-ink-950">
+                            {member.name}
+                          </h3>
+                          <span class="text-xs text-ink-400">
                             {member.koreanName}
                           </span>
                         </div>
-                        <p class="mt-0.5 text-xs font-semibold text-agri-700">{member.role}</p>
-                        <p class="mt-1 font-mono text-[11px] font-medium text-slate-500">
+
+                        <p class="mt-0.5 text-xs text-ink-500">
+                          {member.role}
+                        </p>
+                        <p class="mt-0.5 font-mono text-[11px] tabular-nums text-ink-400">
                           {member.period}
                         </p>
-                      </div>
 
-                      <!-- Highlights Badges -->
-                      {member.highlights && member.highlights.length > 0 && (
-                        <div class="mt-3 flex flex-wrap gap-1.5">
-                          {member.highlights.map((highlight) => (
-                            <span class="inline-flex items-center gap-1 rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-300/80">
-                              <span aria-hidden="true">🏅</span>
-                              <span>{highlight}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <!-- Research Topics -->
-                      <div class="mt-3.5 flex flex-wrap gap-1.5">
-                        {member.researchTopics.map((topic) => (
-                          <span class="inline-flex items-center rounded-md border border-slate-200/80 bg-sage-50/70 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                            {topic}
-                          </span>
-                        ))}
-                      </div>
-
-                      <!-- Micro Social / Contact Links -->
-                      {member.links &&
-                        (member.links.email ||
-                          member.links.github ||
-                          member.links.linkedin ||
-                          member.links.scholar) && (
-                          <div class="mt-auto flex items-center gap-1.5 border-t border-slate-100 pt-3.5 mt-4">
-                            {member.links.email && (
-                              <a
-                                href={`mailto:${member.links.email}`}
-                                aria-label={`Email ${member.name}`}
-                                title={member.links.email}
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-agri-600 hover:bg-agri-600 hover:text-white"
-                              >
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                </svg>
-                              </a>
-                            )}
-
-                            {member.links.github && (
-                              <a
-                                href={member.links.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${member.name} GitHub`}
-                                title="GitHub"
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                              >
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                                </svg>
-                              </a>
-                            )}
-
-                            {member.links.linkedin && (
-                              <a
-                                href={member.links.linkedin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${member.name} LinkedIn`}
-                                title="LinkedIn"
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-robo-600 hover:bg-robo-600 hover:text-white"
-                              >
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                                </svg>
-                              </a>
-                            )}
-
-                            {member.links.scholar && (
-                              <a
-                                href={member.links.scholar}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${member.name} Google Scholar`}
-                                title="Google Scholar"
-                                class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-agri-700 hover:bg-agri-700 hover:text-white"
-                              >
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                                </svg>
-                              </a>
-                            )}
-                          </div>
+                        {member.highlights && member.highlights.length > 0 && (
+                          <p class="mt-1.5 text-[11px] font-medium text-brand-700">
+                            {member.highlights.join(' · ')}
+                          </p>
                         )}
-                    </div>
-                  </article>
-                ))}
+
+                        {member.researchTopics.length > 0 && (
+                          <p class="mt-1.5 text-xs leading-relaxed text-ink-500">
+                            {member.researchTopics.join(' · ')}
+                          </p>
+                        )}
+
+                        {linkEntries.length > 0 && (
+                          <p class="mt-2 font-mono text-[11px] text-ink-500">
+                            {linkEntries.map((entry, idx) => (
+                              <>
+                                {idx > 0 && (
+                                  <span class="text-ink-300"> &middot; </span>
+                                )}
+                                <a
+                                  href={entry.href}
+                                  target={entry.external ? '_blank' : undefined}
+                                  rel={
+                                    entry.external
+                                      ? 'noopener noreferrer'
+                                      : undefined
+                                  }
+                                  class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                >
+                                  {entry.label}
+                                </a>
+                              </>
+                            ))}
+                          </p>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             ) : (
-              <div class="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-6 text-sm text-slate-500">
-                Interested in joining our team? Reach out directly via{' '}
-                <a href={`mailto:${piProfile.email}`} class="font-semibold text-agri-700 underline">
-                  {piProfile.email}
-                </a>
-                .
-              </div>
+              <p class="text-sm text-ink-500">
+                No members currently listed in this category.
+              </p>
             )}
           </section>
         ))
       }
 
-      <!-- 3) Alumni & Former Members (#alumni) -->
-      <section id="alumni" data-member-section="alumni" class="scroll-mt-40 border-t border-slate-200/80 pt-12">
-        <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div class="flex items-center gap-3">
-              <span class="h-6 w-1.5 rounded-full bg-robo-600" aria-hidden="true"></span>
-              <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                Alumni &amp; Former Members
-              </h2>
-              <span class="inline-flex items-center rounded-full bg-robo-50 px-2.5 py-0.5 font-mono text-xs font-bold text-robo-700 ring-1 ring-inset ring-robo-200">
-                {alumni.length}
-              </span>
-            </div>
-            <p class="mt-1.5 text-sm text-slate-600">
-              Graduates, former postdoctoral scholars, and research interns continuing our impact across national institutes, industry, and academia.
-            </p>
-          </div>
+      <!-- 3. Alumni (#alumni) — Single-Row Directory List -->
+      <section
+        id="alumni"
+        data-member-section="alumni"
+        class="scroll-mt-24"
+      >
+        <div class="mb-6 flex items-baseline justify-between">
+          <h2 class="text-lg font-semibold tracking-tight text-ink-950">
+            Alumni
+          </h2>
+          <span class="font-mono text-xs tabular-nums text-ink-400">
+            {alumni.length}
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="divide-y divide-ink-200 border-y border-ink-200">
           {
             alumni.map((alumnus) => (
               <article
                 id={alumnus.id}
-                class="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-5 shadow-card transition-all duration-200 hover:border-agri-500/40 hover:shadow-card-hover"
+                class="grid grid-cols-1 gap-3 py-4 md:grid-cols-[minmax(240px,1.1fr)_1.1fr_1.3fr_auto] md:items-center md:gap-6"
               >
-                <div>
-                  <!-- Top Header: Avatar + Name + Degree Badge -->
-                  <div class="flex items-start gap-3.5">
-                    <div class="relative h-13 w-13 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-agri-800 to-slate-900 flex items-center justify-center h-12 w-12 shadow-sm">
-                      <span class="font-mono text-sm font-bold tracking-wider text-white">
-                        {alumnus.initials}
-                      </span>
-                      {alumnus.photo && (
-                        <img
-                          src={alumnus.photo}
-                          alt={`${alumnus.name} (${alumnus.koreanName})`}
-                          loading="lazy"
-                          class="absolute inset-0 h-full w-full object-cover object-top"
-                          onerror="this.style.display='none'"
-                        />
-                      )}
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                      <div class="flex flex-wrap items-baseline gap-1.5">
-                        <h3 class="text-base font-bold text-slate-900">{alumnus.name}</h3>
-                        <span class="text-xs font-medium text-slate-500">
-                          {alumnus.koreanName}
-                        </span>
-                      </div>
-
-                      <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span
-                          class:list={[
-                            'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold',
-                            getAlumniDegreeBadge(alumnus.degree),
-                          ]}
-                        >
-                          {alumnus.degree}
-                        </span>
-                        <span class="font-mono text-[11px] font-semibold text-slate-500">
-                          {alumnus.cohort}
-                        </span>
-                        <span class="text-slate-300">&middot;</span>
-                        <span class="font-mono text-[11px] text-slate-500">
-                          {alumnus.period}
-                        </span>
-                      </div>
-                    </div>
-
-                    {alumnus.links && (alumnus.links.linkedin || alumnus.links.github) && (
-                      <div class="flex shrink-0 items-center gap-1">
-                        {alumnus.links.linkedin && (
-                          <a
-                            href={alumnus.links.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${alumnus.name} LinkedIn`}
-                            class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-robo-600 hover:bg-robo-600 hover:text-white"
-                          >
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                            </svg>
-                          </a>
-                        )}
-                        {alumnus.links.github && (
-                          <a
-                            href={alumnus.links.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${alumnus.name} GitHub`}
-                            class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
-                          >
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                            </svg>
-                          </a>
-                        )}
-                      </div>
+                <!-- 44x44 Square Portrait + Name / Degree / Cohort -->
+                <div class="flex items-center gap-3.5">
+                  <div class="relative h-11 w-11 shrink-0 overflow-hidden rounded-sm border border-ink-200/80 bg-ink-100 flex items-center justify-center">
+                    <span class="font-mono text-xs tracking-wider text-ink-400">
+                      {alumnus.initials}
+                    </span>
+                    {alumnus.photo && (
+                      <img
+                        src={alumnus.photo}
+                        alt={`${alumnus.name} (${alumnus.koreanName})`}
+                        loading="lazy"
+                        class="absolute inset-0 z-10 h-full w-full object-cover object-top"
+                      />
                     )}
                   </div>
 
-                  <!-- Research Topic -->
-                  <p class="mt-3.5 text-xs leading-relaxed text-slate-600">
-                    <span class="font-semibold text-slate-700">Research:</span>{' '}
-                    {alumnus.researchTopic}
-                  </p>
-                </div>
-
-                <!-- Current Position Affiliation Highlight Badge -->
-                {alumnus.currentPosition && (
-                  <div class="mt-4 flex items-start gap-2 rounded-xl border border-agri-200/80 bg-agri-50/70 px-3 py-2">
-                    <svg
-                      class="mt-0.5 h-3.5 w-3.5 shrink-0 text-agri-700"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                      />
-                    </svg>
-                    <div class="min-w-0">
-                      <span class="block text-[10px] font-bold uppercase tracking-wider text-agri-700">
-                        Current Affiliation
-                      </span>
-                      <span class="block text-xs font-semibold text-agri-950">
-                        {alumnus.currentPosition}
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-baseline gap-1.5">
+                      <h3 class="text-[15px] font-semibold text-ink-950">
+                        {alumnus.name}
+                      </h3>
+                      <span class="text-xs text-ink-400">
+                        {alumnus.koreanName}
                       </span>
                     </div>
+                    <p class="mt-0.5 text-xs text-ink-500">
+                      {alumnus.degree} &middot; {alumnus.cohort}{' '}
+                      <span class="font-mono text-[11px] tabular-nums text-ink-400">
+                        ({alumnus.period})
+                      </span>
+                    </p>
                   </div>
-                )}
+                </div>
+
+                <!-- Research Topic -->
+                <p class="text-xs leading-relaxed text-ink-600">
+                  {alumnus.researchTopic}
+                </p>
+
+                <!-- Current Affiliation -->
+                <p class="text-xs font-medium leading-relaxed text-ink-900">
+                  {alumnus.currentPosition || ''}
+                </p>
+
+                <!-- Inline Profile Links -->
+                <div class="font-mono text-xs text-ink-500 md:text-right">
+                  {alumnus.links?.github && (
+                    <a
+                      href={alumnus.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {alumnus.links?.github && alumnus.links?.linkedin && (
+                    <span class="text-ink-300"> &middot; </span>
+                  )}
+                  {alumnus.links?.linkedin && (
+                    <a
+                      href={alumnus.links.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                    >
+                      LinkedIn
+                    </a>
+                  )}
+                </div>
               </article>
             ))
           }
         </div>
       </section>
 
-      <!-- Recruiting CTA Banner at Bottom -->
-      <section class="rounded-3xl bg-gradient-to-r from-agri-950 via-agri-900 to-slate-900 p-8 sm:p-10 text-white shadow-card">
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="max-w-2xl">
-            <span class="inline-flex items-center rounded-full bg-agri-500/20 px-3 py-1 font-mono text-xs font-semibold text-agri-200 ring-1 ring-inset ring-agri-500/30">
-              OPEN POSITIONS
-            </span>
-            <h2 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Join the AgTech Research Lab
-            </h2>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              We are recruiting motivated Ph.D., M.S., and undergraduate research interns passionate about agricultural robotics, deep computer vision, and smart farm automation.
-            </p>
-          </div>
-          <div class="shrink-0">
-            <a
-              href={`mailto:${piProfile.email}?subject=Prospective%20Researcher%20Inquiry%20-%20AgTech%20Research%20Lab`}
-              class="inline-flex items-center gap-2 rounded-xl bg-agri-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-agri-200"
-            >
-              <span>Inquire via Email</span>
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-        </div>
+      <!-- 4. Prospective Students — 3-Line Editorial Note -->
+      <section class="border-t border-ink-200 pt-10">
+        <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
+          Prospective Students
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-ink-700">
+          We welcome inquiries from motivated prospective Ph.D. and M.S. students as well as Sejong University undergraduate interns interested in agricultural robotics, computer vision, and greenhouse modeling.
+        </p>
+        <p class="mt-1.5 text-sm text-ink-600">
+          Please send your CV, academic transcripts, and a brief summary of research interests directly to{' '}
+          <a
+            href={`mailto:${piProfile.email}`}
+            class="font-mono text-xs font-medium text-brand-700 hover:underline underline-offset-4"
+          >
+            {piProfile.email}
+          </a>.
+        </p>
       </section>
     </div>
   </div>
-
-  <script>
-    function initMembersNav() {
-      const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-member-nav]');
-      const sections = document.querySelectorAll<HTMLElement>('[data-member-section]');
-      if (!navLinks.length || !sections.length) return;
-
-      function setActiveLink(id: string) {
-        navLinks.forEach((link) => {
-          const isCurrent = link.dataset.memberNav === id;
-          const countEl = link.querySelector('.member-nav-count');
-          if (isCurrent) {
-            link.className =
-              'member-nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-agri-700 text-white shadow-sm';
-            if (countEl) {
-              countEl.className =
-                'member-nav-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white/20 text-white';
-            }
-          } else {
-            link.className =
-              'member-nav-pill inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all bg-slate-100/90 text-slate-600 hover:bg-sage-100 hover:text-agri-900';
-            if (countEl) {
-              countEl.className =
-                'member-nav-count rounded-full px-1.5 py-0.2 font-mono text-[11px] bg-white text-slate-500';
-            }
-          }
-        });
-      }
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = (entry.target as HTMLElement).dataset.memberSection;
-              if (id) setActiveLink(id);
-            }
-          });
-        },
-        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
-      );
-
-      sections.forEach((section) => observer.observe(section));
-    }
-
-    initMembersNav();
-    document.addEventListener('astro:after-swap', initMembersNav);
-  </script>
 </BaseLayout>

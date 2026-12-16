@@ -1,5 +1,4 @@
 import type {
-  ActivityItem,
   AwardItem,
   MilestoneItem,
   ScholarshipItem,
@@ -16,7 +15,7 @@ export const awards: AwardItem[] = [
       'Korean Federation of Science and Technology Societies (KOFST) & Korean Society for Agricultural Machinery (KSAM)',
     recipients: 'Prof. Hyun Kwon Suh, Hyeonji Park et al.',
     description:
-      'National scientific honor recognizing excellence in deep-learning multi-stage strawberry growth monitoring systems published in the Journal of Biosystems Engineering.',
+      'Awarded by KOFST and KSAM for the Journal of Biosystems Engineering paper on deep-learning multi-stage strawberry growth monitoring systems.',
     relatedPaperTitle:
       'Development and Evaluation of Automated Monitoring Systems for Multi-stage Strawberry Growth Detection Using Advanced Deep Learning Models',
     relatedDoi: 'https://doi.org/10.1007/s42853-025-00282-z',
@@ -27,12 +26,11 @@ export const awards: AwardItem[] = [
     year: 2022,
     date: '2022',
     scope: 'International',
-    title:
-      'International Autonomous Greenhouse Challenge — Finalist Track Record',
+    title: 'International Autonomous Greenhouse Challenge — Finalist',
     organization: 'Wageningen University & Research (Netherlands)',
     recipients: 'Prof. Hyun Kwon Suh & Digilog AI Control Team',
     description:
-      'Demonstrated autonomous AI-based climate and crop management strategies in the flagship global smart greenhouse competition hosted by Wageningen University & Research.',
+      'Participated as a finalist team demonstrating closed-loop climate and crop management algorithms in the Autonomous Greenhouse Challenge hosted by Wageningen University & Research.',
     featured: true,
   },
 ];
@@ -62,27 +60,25 @@ export const scholarships: ScholarshipItem[] = [
       },
     ],
     description:
-      'Three AgTech Lab graduate researchers were simultaneously selected for Seoul’s premier AI talent fellowship supporting high-impact agricultural robotics, computer vision, and smart greenhouse research.',
+      'Three graduate researchers in the lab were selected for the 2026 Seoul AI Tech Research Fellowship supporting graduate research in agricultural robotics, computer vision, and greenhouse modeling.',
   },
   {
     id: 'seoul-aitech-2025',
     year: 2025,
     program: '2025 Seoul AI Tech Research Fellowship (AI Seoul Tech Scholarship)',
     sponsor: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
-    grantSummary: 'KRW 40M/yr Competitive Doctoral Fellowship',
+    grantSummary: 'KRW 40M/yr (Ph.D.)',
     recipients: [
       {
         name: 'Hyeonji Park',
         degree: 'Ph.D. Student',
-        note: 'Inaugural Doctoral Fellow',
+        note: '2025 Doctoral Fellow',
       },
     ],
     description:
-      'Competitive metropolitan doctoral research grant awarded for autonomous quadruped greenhouse harvesting and deep crop monitoring research.',
+      'Doctoral research fellowship awarded by the Seoul Scholarship Foundation for research on quadruped greenhouse harvesting and deep crop growth monitoring.',
   },
 ];
-
-export const activities: ActivityItem[] = [];
 
 export const milestones: MilestoneItem[] = [
   {
@@ -91,12 +87,12 @@ export const milestones: MilestoneItem[] = [
     date: '2026.07',
     category: 'Award & Honor',
     title: '36th KOFST Science and Technology Outstanding Paper Award',
-    subtitle: 'National Best Research Paper Recognition',
+    subtitle: 'Journal of Biosystems Engineering (Springer)',
     organization: 'KOFST & Korean Society for Agricultural Machinery (KSAM)',
     people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'Yoel Kim'],
     badge: 'National Award',
     description:
-      'Honored by the Korean Federation of Science and Technology Societies (KOFST) for our Springer Journal of Biosystems Engineering paper on multi-stage strawberry growth monitoring with deep learning.',
+      'Awarded to Prof. Hyun Kwon Suh, Hyeonji Park, and co-authors by KOFST and KSAM for the Journal of Biosystems Engineering study on multi-stage strawberry growth monitoring.',
     linkUrl: 'https://doi.org/10.1007/s42853-025-00282-z',
     linkLabel: 'Awarded Paper (DOI)',
     featured: true,
@@ -107,12 +103,12 @@ export const milestones: MilestoneItem[] = [
     date: '2026.10',
     category: 'Scholarship & Fellowship',
     title: 'Three Researchers Selected for 2026 Seoul AI Tech Research Fellowship',
-    subtitle: 'KRW 100M Total Annual Fellowship Support Across Lab Recipients',
+    subtitle: '2026 AI Seoul Tech Scholarship Recipients',
     organization: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
     people: ['Hyeonji Park (Ph.D., 2nd Yr)', 'Yoel Kim (Ph.D.)', 'DoHyeon Lee (M.S.)'],
     badge: 'KRW 40M / 20M Fellowship',
     description:
-      'Three AgTech Lab graduate students—including Hyeonji Park for a second consecutive year—were awarded the prestigious AI Seoul Tech Scholarship (KRW 40M/yr for Ph.D., KRW 20M/yr for M.S.).',
+      'Three graduate researchers (Hyeonji Park, Yoel Kim, and DoHyeon Lee) were selected for the 2026 Seoul AI Tech Research Fellowship (KRW 40M/yr for Ph.D., KRW 20M/yr for M.S.).',
     featured: true,
   },
   {
@@ -126,7 +122,7 @@ export const milestones: MilestoneItem[] = [
     people: ['DoHyeon Lee', 'Prof. Hyun Kwon Suh'],
     badge: 'Oral Presentation',
     description:
-      'Presented hardware-accelerated multi-camera perception on NVIDIA Jetson AGX Orin DLA for Ghost Robotics Vision 60, demonstrating an 82.7% power reduction for real-time YOLO11x inference.',
+      'DoHyeon Lee presented an oral paper in Turin evaluating INT8 Deep Learning Accelerator offloading on NVIDIA Jetson AGX Orin for multi-camera perception, reducing YOLO11x power consumption by 82.7%.',
     image: '/images/gallery/cigr-2026-turin-oral.jpg',
     featured: true,
   },
@@ -141,7 +137,7 @@ export const milestones: MilestoneItem[] = [
     people: ['DoHyeon Lee', 'SeungUn Ha', 'Yoel Kim', 'Hyeongseo Jeon', 'Prof. Hyun Kwon Suh'],
     badge: '4 International Papers',
     description:
-      'Our delegation presented four studies in Turin spanning perception-triggered Behavior Tree harvesting transitions, AprilTag-based GPS-denied greenhouse UAV alignment, and dynamic crop–EnergyPlus co-simulation.',
+      'Lab members presented four papers in Turin covering perception-triggered Behavior Tree harvesting transitions, AprilTag-based indoor UAV alignment, and coupled crop–EnergyPlus greenhouse simulation.',
     image: '/images/gallery/cigr-2026-turin-poster.jpg',
   },
   {
@@ -149,13 +145,13 @@ export const milestones: MilestoneItem[] = [
     year: 2026,
     date: '2026.06',
     category: 'Field & Robotics',
-    title: 'ChamDog Quadruped Harvester Featured at IEEE ICRA 2026 Agri-Food Robotics Workshop',
+    title: 'ChamDog Quadruped Harvester Presented at IEEE ICRA 2026 Agri-Food Robotics Workshop',
     subtitle: 'End-to-End Legged Mobile Manipulation in Vertical Hydroponic Greenhouses',
     organization: 'IEEE ICRA 2026 Workshop (Vienna, Austria) & GreenTech Europe',
     people: ['Hyeonji Park', 'SeungUn Ha', 'DoHyeon Lee', 'DongSeok Shin', 'Prof. Hyun Kwon Suh'],
     badge: 'IEEE ICRA 2026 Workshop',
     description:
-      'Unveiled ChamDog—our Ghost Robotics Vision 60 quadruped integrated with a 6-DoF manipulator and custom cutter-gripper—validating pipe-following navigation, visual servoing, stem cutting, and fruit placement in real vertical Korean melon greenhouses.',
+      'Presented the ChamDog legged mobile manipulator (Ghost Robotics Vision 60 with a 6-DoF arm and 3-finger cutter-gripper) at the IEEE ICRA 2026 Workshop, demonstrating autonomous navigation, visual servoing, and stem cutting in vertical Korean melon greenhouses.',
     image: '/images/gallery/chamdog-vertical-greenhouse.jpg',
     featured: true,
   },
@@ -170,7 +166,7 @@ export const milestones: MilestoneItem[] = [
     people: ['Hyeonji Park', 'DongSeok Shin', 'DoHyeon Lee', 'SeungUn Ha', 'Prof. Hyun Kwon Suh'],
     badge: '4 Robotics Papers',
     description:
-      'Presented PPO curriculum balance stabilization for quadruped manipulators, monocular multi-task segmentation & depth estimation, multi-camera melon perception, and autonomous indoor vertical-farm drone pipelines.',
+      'Presented four studies in Pyeongchang on PPO curriculum balance control for quadruped manipulators, multi-task segmentation and depth estimation, multi-camera melon perception, and marker-based indoor UAV flight.',
     image: '/images/gallery/kroc-2026-robotics.jpg',
   },
   {
@@ -179,25 +175,25 @@ export const milestones: MilestoneItem[] = [
     date: '2026.01',
     category: 'Patent & Tech Transfer',
     title: 'Industry Technology Transfer: Edge BEV Mapping & Object Detection for Quadruped Harvesting',
-    subtitle: 'Commercial Know-How Licensing Agreement with TTLT',
+    subtitle: 'Know-How Licensing Agreement with TTLT',
     organization: 'Sejong University Industry-Academy Cooperation Foundation → TTLT',
     people: ['Prof. Hyun Kwon Suh', 'AgTech Robotics Team'],
     badge: 'Technology Transfer',
     description:
-      'Transferred integrated edge-based Bird’s-Eye-View (BEV) spatial mapping and real-time crop detection technology for quadruped Korean melon harvesting robots to industry partner TTLT.',
+      'Licensed edge-based Bird’s-Eye-View (BEV) spatial mapping and real-time crop detection software for quadruped Korean melon harvesting robots to TTLT via the Sejong University Industry-Academy Cooperation Foundation.',
   },
   {
     id: 'milestone-patents-2025',
     year: 2025,
     date: '2025.12',
     category: 'Patent & Tech Transfer',
-    title: 'Two Core Patents Filed on Quadruped Manipulator Stabilization & Multi-Objective Greenhouse AI',
+    title: 'Two Korean Patent Applications Filed on Quadruped Stabilization & Greenhouse Climate Control',
     subtitle: 'Korean Patent Applications 10-2025-0189974 & SP25-0147',
     organization: 'Korean Intellectual Property Office (KIPO)',
     people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park'],
     badge: '2 Patent Filings',
     description:
-      'Filed domestic patents covering (1) real-time posture stabilization control for a quadruped robot equipped with a Korean melon harvesting manipulator, and (2) AI-based multi-objective integrated climate control for CEA facilities.',
+      'Filed Korean patent applications covering posture stabilization control for a manipulator-equipped quadruped harvesting robot (10-2025-0189974) and multi-objective integrated climate control for controlled-environment agriculture (SP25-0147).',
   },
   {
     id: 'milestone-seoul-aitech-2025',
@@ -205,12 +201,12 @@ export const milestones: MilestoneItem[] = [
     date: '2025.09',
     category: 'Scholarship & Fellowship',
     title: '2025 Seoul AI Tech Doctoral Research Fellowship Awarded',
-    subtitle: 'KRW 40M/yr Competitive Metropolitan AI Research Grant',
+    subtitle: '2025 AI Seoul Tech Scholarship (Ph.D.)',
     organization: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
     people: ['Hyeonji Park (Ph.D. Student)'],
     badge: 'KRW 40M Fellowship',
     description:
-      'Selected for Seoul’s flagship doctoral AI scholarship recognizing pioneering research in autonomous greenhouse robotics and deep crop growth monitoring.',
+      'Ph.D. student Hyeonji Park was selected for the 2025 Seoul AI Tech Research Fellowship (KRW 40M/yr) for doctoral work on quadruped greenhouse robotics and deep crop monitoring.',
   },
   {
     id: 'milestone-asabe-2025-toronto',
@@ -223,7 +219,7 @@ export const milestones: MilestoneItem[] = [
     people: ['DoHyeon Lee', 'DongSeok Shin', 'Hyeonji Park', 'SoonDuk Kwon', 'SeungUn Ha'],
     badge: 'ASABE 2025 Toronto',
     description:
-      'Presented full peer-reviewed conference papers in Toronto on YOLOv11 instance segmentation for hanging Korean melon cultivation and Bullet Physics simulation of quadruped walking stability and fruit transport damage risk.',
+      'Presented two proceedings papers in Toronto covering YOLOv11 instance segmentation for vertically trained Korean melons and Bullet Physics simulation of quadruped walking stability and fruit transport bruising risk.',
     image: '/images/gallery/asabe-presentation.jpg',
     linkUrl: 'https://doi.org/10.13031/aim.202500882',
     linkLabel: 'ASABE DOI',
@@ -239,7 +235,7 @@ export const milestones: MilestoneItem[] = [
     people: ['AgTech Robotics Team', 'GBARES Collaborators'],
     badge: 'Field Deployment',
     description:
-      'Conducted multi-season RGB-D data acquisition, aisle centerline segmentation tests, and 3-finger gripper harvesting trials in vertical hydroponic Korean melon greenhouses.',
+      'Conducted multi-season RGB-D data acquisition, aisle segmentation evaluations, and 3-finger gripper harvesting tests in vertical hydroponic Korean melon greenhouses in Seongju.',
     image: '/images/gallery/chamoe-greenhouse-field.jpg',
   },
   {
@@ -248,12 +244,12 @@ export const milestones: MilestoneItem[] = [
     date: '2025.10',
     category: 'Field & Robotics',
     title: 'Automated Smart Pest Monitoring System Exhibited at 2025 International Agricultural Exhibition',
-    subtitle: 'Off-Grid Yellow Sticky-Trap Camera & Edge AI Pest Detection Showcase',
+    subtitle: 'Off-Grid Yellow Sticky-Trap Imaging & Edge Detection System',
     organization: '2025 International Agricultural Exhibition (Naju) & Commercial Greenhouses',
     people: ['Yoel Kim', 'DoHyeon Lee', 'DongSeok Shin', 'Prof. Hyun Kwon Suh'],
     badge: 'Public Exhibition & Trial',
     description:
-      'Demonstrated our solar/battery-operated smart trap imaging device and deep-learning greenhouse insect monitoring pipeline to growers and industry stakeholders.',
+      'Demonstrated the solar- and battery-powered yellow sticky-trap imaging unit and deep-learning insect counting pipeline at the 2025 International Agricultural Exhibition in Naju.',
     image: '/images/gallery/pest-monitoring.jpg',
   },
   {
@@ -267,7 +263,7 @@ export const milestones: MilestoneItem[] = [
     people: ['Hyeonji Park', 'SeungUn Ha', 'DongSeok Shin', 'DoHyeon Lee'],
     badge: 'Robotics Testbed',
     description:
-      'Established indoor mock-vine harvesting rigs, stereo/multi-camera calibration pipelines, and tilting-table RL balance testbeds at Sejong University.',
+      'Constructed indoor mock-vine harvesting rigs, multi-camera calibration setups, and tilting-platform balance testbeds for quadruped manipulation experiments at Sejong University.',
     image: '/images/gallery/chamoe-robot-lab.jpg',
   },
   {
@@ -275,13 +271,13 @@ export const milestones: MilestoneItem[] = [
     year: 2024,
     date: '2024.10',
     category: 'Field & Robotics',
-    title: 'Sejong University Academic Showcase & Live Agricultural Robot Demo',
-    subtitle: 'Campus Outreach & Student Robotics Demonstration',
+    title: 'Sejong University Campus Agricultural Robotics Demonstration',
+    subtitle: 'Quadruped Locomotion & Real-Time Crop Detection Demo',
     organization: 'Sejong University Campus, Seoul',
     people: ['AgTech Research Lab Members'],
     badge: 'Campus Showcase',
     description:
-      'Hosted live demonstrations of quadruped locomotion and real-time crop detection models for prospective engineering and biosystems students.',
+      'Demonstrated quadruped robot locomotion and real-time crop detection pipelines during the Sejong University campus academic event.',
     image: '/images/gallery/sejong-festival.jpg',
   },
   {
@@ -289,12 +285,12 @@ export const milestones: MilestoneItem[] = [
     year: 2022,
     date: '2022.06',
     category: 'Award & Honor',
-    title: 'International Autonomous Greenhouse Challenge — Finalist Team Track Record',
-    subtitle: 'Global AI Climate & Crop Management Competition',
+    title: 'International Autonomous Greenhouse Challenge — Finalist',
+    subtitle: 'Autonomous Climate & Crop Management Competition',
     organization: 'Wageningen University & Research (Netherlands)',
     people: ['Prof. Hyun Kwon Suh', 'Digilog Inc. Team'],
     badge: 'Global AI Competition',
     description:
-      'Competed among top international autonomous horticulture teams at Wageningen University & Research, validating closed-loop AI climate and crop optimization.',
+      'Competed as a finalist team in the Autonomous Greenhouse Challenge hosted by Wageningen University & Research, evaluating closed-loop climate and crop management models.',
   },
 ];
