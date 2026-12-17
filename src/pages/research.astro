@@ -5,6 +5,7 @@ import FigureLightbox from '@/components/FigureLightbox.astro';
 import { siteConfig } from '@/data/site';
 import { projects } from '@/data/projects';
 import { getPublicImageDimensions } from '@/utils/imageMeta';
+import type { RoboticPlatform } from '@/types/content';
 
 const fieldPlatforms = siteConfig.platforms.filter(
   (p) => p.kind !== 'simulation'
@@ -13,8 +14,35 @@ const simPlatforms = siteConfig.platforms.filter(
   (p) => p.kind === 'simulation'
 );
 
-const ongoingProjects = projects.filter((p) => p.status === 'ongoing');
-const completedProjects = projects.filter((p) => p.status === 'completed');
+const platformSections = [
+  {
+    id: 'systems',
+    wrapperId: 'platforms',
+    title: 'Robots & Sensing Systems',
+    ariaPrefix: 'View larger photograph',
+    items: fieldPlatforms,
+  },
+  {
+    id: 'simulation',
+    wrapperId: undefined,
+    title: 'Simulation & Digital Twins',
+    ariaPrefix: 'View larger simulation figure',
+    items: simPlatforms,
+  },
+].filter((section) => section.items.length > 0);
+
+const projectGroups = [
+  { title: 'Current Projects', items: projects.filter((p) => p.status === 'ongoing') },
+  { title: 'Completed Projects', items: projects.filter((p) => p.status === 'completed') },
+];
+
+const platformImagePositions: Record<string, string> = {
+  'chamdog-legged-manipulator': 'object-[center_38%]',
+  'greenhouse-uav-edge-rail': 'object-[center_85%]',
+};
+
+const getPlatformCaption = (platform: RoboticPlatform): string =>
+  platform.imageCaption || platform.name;
 ---
 
 <BaseLayout
@@ -24,331 +52,250 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
 >
   <PageHeader title="Research" />
 
-  {/* 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID WITH ACADEMIC FIGURES) */}
-  <section id="areas" class="pt-8 pb-16 lg:pt-10 lg:pb-20 border-b border-ink-200 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <div class="lg:col-span-3">
-          <div class="lg:sticky lg:top-24">
-            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
-              Research Areas
-            </h2>
+  {/* INLINE SECTION JUMP BAR */}
+  <nav
+    aria-label="Research sections"
+    class="no-print bg-white border-b border-ink-200"
+  >
+    <div class="mx-auto max-w-5xl px-6 sm:px-8 pb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] font-medium">
+      <a
+        href="#areas"
+        class="text-brand-700 hover:underline underline-offset-4"
+      >
+        Research Areas
+      </a>
+      <span class="text-ink-300" aria-hidden="true">&middot;</span>
+      <a
+        href="#systems"
+        class="text-brand-700 hover:underline underline-offset-4"
+      >
+        Robots &amp; Sensing Systems
+      </a>
+      <span class="text-ink-300" aria-hidden="true">&middot;</span>
+      <a
+        href="#simulation"
+        class="text-brand-700 hover:underline underline-offset-4"
+      >
+        Simulation &amp; Digital Twins
+      </a>
+      <span class="text-ink-300" aria-hidden="true">&middot;</span>
+      <a
+        href="#projects"
+        class="text-brand-700 hover:underline underline-offset-4"
+      >
+        Research Projects
+      </a>
+    </div>
+  </nav>
 
-            <nav
-              id="research-toc"
-              aria-label="Research area sections"
-              class="no-print hidden lg:block mt-5 border-t border-ink-200 pt-4"
-            >
-              <ul class="space-y-2.5">
-                {
-                  siteConfig.pillars.map((pillar) => (
-                    <li>
-                      <a
-                        href={`#${pillar.id}`}
-                        class="block text-[14px] leading-snug text-ink-600 hover:text-brand-700 transition-colors"
-                      >
-                        {pillar.title}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </nav>
-          </div>
-        </div>
+  {/* 1. RESEARCH AREAS */}
+  <section id="areas" class="bg-white py-12 scroll-mt-24">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+        Research Areas
+      </h2>
 
-        <div class="lg:col-span-9 divide-y divide-ink-200 border-t border-ink-200">
-          {
-            siteConfig.pillars.map((pillar) => {
-              const figDims = getPublicImageDimensions(pillar.figure);
+      <div class="mt-6 divide-y divide-ink-200 border-t border-ink-200">
+        {
+          siteConfig.pillars.map((pillar) => {
+            const figDims = getPublicImageDimensions(pillar.figure);
+            return (
+              <article
+                id={pillar.id}
+                class="print-avoid-break scroll-mt-24 py-10 first:pt-8 last:pb-0"
+              >
+                <h3 class="text-[20px] font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
+                  {pillar.title}
+                </h3>
+                <p class="mt-0.5 text-[14px] text-ink-500">
+                  {pillar.subtitle}
+                </p>
+
+                <p class="mt-3 text-[15.5px] leading-[1.75] text-ink-800">
+                  {pillar.description}
+                </p>
+
+                <figure class="mt-6">
+                  <button
+                    type="button"
+                    data-fig-trigger
+                    data-fig-src={pillar.figure}
+                    data-fig-alt={pillar.figureCaption}
+                    data-fig-label={pillar.title}
+                    data-fig-title={pillar.title}
+                    data-fig-caption={pillar.figureCaption}
+                    aria-label={`View larger figure: ${pillar.title}`}
+                    class="cursor-zoom-in block w-full py-2 transition-opacity hover:opacity-90"
+                  >
+                    <img
+                      src={pillar.figure}
+                      alt=""
+                      width={figDims?.width}
+                      height={figDims?.height}
+                      class="w-full max-h-[460px] h-auto object-contain mx-auto block"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                  <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                    {pillar.figureCaption}
+                  </figcaption>
+                </figure>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 2. ROBOTS & SENSING SYSTEMS + 3. SIMULATION & DIGITAL TWINS */}
+  {
+    platformSections.map((section) => (
+      <section
+        id={section.id}
+        class="bg-white py-12 border-t border-ink-200 scroll-mt-24"
+      >
+        <div
+          id={section.wrapperId}
+          class="mx-auto max-w-5xl px-6 sm:px-8 scroll-mt-24"
+        >
+          <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+            {section.title}
+          </h2>
+
+          <div class="mt-6 divide-y divide-ink-200 border-t border-ink-200">
+            {section.items.map((platform) => {
+              const imgDims = platform.image
+                ? getPublicImageDimensions(platform.image)
+                : undefined;
+              const captionText = getPlatformCaption(platform);
+              const posClass =
+                platformImagePositions[platform.id] || 'object-center';
+
               return (
                 <article
-                  id={pillar.id}
-                  class="print-avoid-break scroll-mt-24 py-10 first:pt-8 last:pb-0"
+                  id={platform.id}
+                  class="print-avoid-break scroll-mt-24 py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[280px_1fr] lg:grid-cols-[360px_1fr] gap-7 items-start"
                 >
-                  <h3 class="text-[20px] sm:text-[21px] font-semibold tracking-[-0.01em] text-ink-950">
-                    {pillar.title}
-                  </h3>
-                  <p class="mt-0.5 text-[14px] text-ink-500">
-                    {pillar.subtitle}
-                  </p>
+                  {platform.image && (
+                    <figure class="w-full">
+                      <button
+                        type="button"
+                        data-fig-trigger
+                        data-fig-src={platform.image}
+                        data-fig-alt={captionText}
+                        data-fig-label={section.title}
+                        data-fig-title={platform.name}
+                        data-fig-caption={captionText}
+                        aria-label={`${section.ariaPrefix}: ${platform.name}`}
+                        class="cursor-zoom-in block w-full text-left transition-opacity hover:opacity-90"
+                      >
+                        <img
+                          src={platform.image}
+                          alt=""
+                          width={imgDims?.width}
+                          height={imgDims?.height}
+                          class:list={[
+                            'aspect-[16/10] w-full object-cover block rounded-none',
+                            posClass,
+                          ]}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </button>
+                      <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
+                        {captionText}
+                      </figcaption>
+                    </figure>
+                  )}
 
-                  <p class="mt-3 text-[15.5px] leading-[1.7] text-ink-700">
-                    {pillar.description}
-                  </p>
-
-                  <figure class="mt-5">
-                    <button
-                      type="button"
-                      data-fig-trigger
-                      data-fig-src={pillar.figure}
-                      data-fig-alt={pillar.figureCaption}
-                      data-fig-label={pillar.title}
-                      data-fig-title={pillar.title}
-                      data-fig-caption={pillar.figureCaption}
-                      aria-label={`View larger figure: ${pillar.title}`}
-                      class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface p-4 sm:p-5 transition-colors hover:border-brand-700"
-                    >
-                      <img
-                        src={pillar.figure}
-                        alt=""
-                        width={figDims?.width}
-                        height={figDims?.height}
-                        class="max-h-80 w-full h-auto object-contain mx-auto block"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                    <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
-                      {pillar.figureCaption}
-                    </figcaption>
-                  </figure>
+                  <div>
+                    <h3 class="text-[19px] font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
+                      {platform.name}
+                    </h3>
+                    <p class="mt-2.5 text-[15px] leading-[1.7] text-ink-700">
+                      {platform.description}
+                    </p>
+                    {platform.specs && platform.specs.length > 0 && (
+                      <ul class="mt-4 space-y-1.5 text-[14px] leading-relaxed text-ink-700">
+                        {platform.specs.slice(0, 3).map((spec) => (
+                          <li class="flex items-baseline gap-2.5">
+                            <span
+                              class="text-brand-700 shrink-0"
+                              aria-hidden="true"
+                            >
+                              &ndash;
+                            </span>
+                            <span>{spec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </article>
               );
-            })
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* 2. ROBOTS & SIMULATION */}
-  <section id="platforms" class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <div class="lg:col-span-3">
-          <div class="lg:sticky lg:top-24">
-            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
-              Robots &amp; Simulation
-            </h2>
+            })}
           </div>
         </div>
+      </section>
+    ))
+  }
 
-        <div class="lg:col-span-9 space-y-12">
-          {/* Robots & Sensing Systems */}
-          {
-            fieldPlatforms.length > 0 && (
-              <div>
-                <h3 class="font-serif text-lg font-medium text-ink-950 mb-4">
-                  Robots &amp; Sensing Systems
-                </h3>
-                <div class="divide-y divide-ink-200 border-t border-ink-200">
-                  {fieldPlatforms.map((platform) => {
-                    const imgDims = platform.image
-                      ? getPublicImageDimensions(platform.image)
-                      : undefined;
-                    const captionText =
-                      platform.imageCaption ||
-                      `${platform.name} (${platform.category}).`;
-                    return (
-                      <article
-                        id={platform.id}
-                        class="print-avoid-break scroll-mt-24 py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-5 sm:gap-6 items-start"
-                      >
-                        {platform.image && (
-                          <figure class="w-full">
-                            <button
-                              type="button"
-                              data-fig-trigger
-                              data-fig-src={platform.image}
-                              data-fig-alt={captionText}
-                              data-fig-label={platform.category}
-                              data-fig-title={platform.name}
-                              data-fig-caption={captionText}
-                              aria-label={`View larger photograph: ${platform.name}`}
-                              class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted transition-colors hover:border-brand-700"
-                            >
-                              <img
-                                src={platform.image}
-                                alt=""
-                                width={imgDims?.width}
-                                height={imgDims?.height}
-                                class="w-full h-auto block"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </button>
-                          </figure>
-                        )}
+  {/* 4. RESEARCH PROJECTS */}
+  <section
+    id="projects"
+    class="bg-white py-12 border-t border-ink-200 scroll-mt-24"
+  >
+    <div class="mx-auto max-w-5xl px-6 sm:px-8 space-y-10">
+      <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+        Research Projects
+      </h2>
 
-                        <div>
-                          <p class="text-[13.5px] font-medium text-ink-500">
-                            {platform.category}
-                          </p>
-                          <h4 class="mt-1 text-[17px] sm:text-lg font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
-                            {platform.name}
-                          </h4>
-                          <p class="mt-2 text-[15px] leading-relaxed text-ink-700">
-                            {platform.description}
-                          </p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            )
-          }
-
-          {/* Simulation & Digital Twins */}
-          {
-            simPlatforms.length > 0 && (
-              <div>
-                <h3 class="font-serif text-lg font-medium text-ink-950 mb-4">
-                  Simulation &amp; Digital Twins
-                </h3>
-                <div class="divide-y divide-ink-200 border-t border-ink-200">
-                  {simPlatforms.map((platform) => {
-                    const imgDims = platform.image
-                      ? getPublicImageDimensions(platform.image)
-                      : undefined;
-                    const captionText =
-                      platform.imageCaption ||
-                      `${platform.name} (${platform.category}).`;
-                    return (
-                      <article
-                        id={platform.id}
-                        class="print-avoid-break scroll-mt-24 py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[270px_1fr] gap-5 sm:gap-6 items-start"
-                      >
-                        {platform.image && (
-                          <figure class="w-full">
-                            <button
-                              type="button"
-                              data-fig-trigger
-                              data-fig-src={platform.image}
-                              data-fig-alt={captionText}
-                              data-fig-label={platform.category}
-                              data-fig-title={platform.name}
-                              data-fig-caption={captionText}
-                              aria-label={`View larger simulation figure: ${platform.name}`}
-                              class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface transition-colors hover:border-brand-700"
-                            >
-                              <img
-                                src={platform.image}
-                                alt=""
-                                width={imgDims?.width}
-                                height={imgDims?.height}
-                                class="w-full h-auto block"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </button>
-                          </figure>
-                        )}
-
-                        <div>
-                          <p class="text-[13.5px] font-medium text-ink-500">
-                            {platform.category}
-                          </p>
-                          <h4 class="mt-1 text-[17px] sm:text-lg font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
-                            {platform.name}
-                          </h4>
-                          <p class="mt-2 text-[15px] leading-relaxed text-ink-700">
-                            {platform.description}
-                          </p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </div>
-            )
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* 3. RESEARCH PROJECTS (SLIM ACADEMIC GRANT LEDGER) */}
-  <section id="projects" class="py-16 lg:py-20 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-        <div class="lg:col-span-3">
-          <div class="lg:sticky lg:top-24">
-            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
-              Research Projects
-            </h2>
-          </div>
-        </div>
-
-        <div class="lg:col-span-9 space-y-10">
-          {/* Current Projects */}
+      {
+        projectGroups.map((group) => (
           <div>
-            <h3 class="font-serif text-lg font-medium text-ink-950 mb-3">
-              Current Projects{' '}
-              <span class="font-sans text-sm font-normal text-ink-500 tabular-nums">
-                ({ongoingProjects.length})
+            <h3 class="text-[17px] font-semibold text-ink-950 mb-3">
+              {group.title}{' '}
+              <span class="text-sm font-normal text-ink-500 tabular-nums">
+                ({group.items.length})
               </span>
             </h3>
 
-            <div class="divide-y divide-ink-200 border-y border-ink-200">
-              {
-                ongoingProjects.map((project) => (
-                  <div
-                    id={project.id}
-                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-4 rounded-[6px] target:bg-brand-50 transition-colors grid grid-cols-1 md:grid-cols-[150px_1fr_215px] gap-1 md:gap-4 items-baseline"
-                  >
-                    <div class="tabular-nums text-[14px] text-ink-500">
-                      {project.period}
-                    </div>
-                    <div class="text-[15px] font-medium text-ink-950 leading-snug">
-                      {project.title}
-                    </div>
-                    <div class="md:text-right">
-                      <span class="text-[13.5px] font-medium text-ink-700">
-                        {project.funder}
-                      </span>
-                      {project.grantNo && (
-                        <span class="block tabular-nums text-[13px] text-ink-500">
-                          {project.grantNo}
-                        </span>
-                      )}
-                    </div>
+            <div class="hidden md:grid md:grid-cols-[140px_1fr_220px] gap-4 pb-2 border-b border-ink-300 text-[12.5px] font-semibold uppercase tracking-[0.04em] text-ink-500">
+              <span>Period</span>
+              <span>Project Title</span>
+              <span class="text-right">Funder &amp; Grant No.</span>
+            </div>
+
+            <div class="divide-y divide-ink-200 border-b border-ink-200 border-t md:border-t-0">
+              {group.items.map((project) => (
+                <div
+                  id={project.id}
+                  class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-3.5 target:bg-brand-50 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_220px] gap-1 md:gap-4 items-baseline"
+                >
+                  <div class="tabular-nums text-[14px] text-ink-500">
+                    {project.period}
                   </div>
-                ))
-              }
+                  <div class="text-[15px] font-medium text-ink-950 leading-snug">
+                    {project.title}
+                  </div>
+                  <div class="md:text-right">
+                    <span class="text-[13.5px] font-medium text-ink-700">
+                      {project.funder}
+                    </span>
+                    {project.grantNo && (
+                      <span class="block tabular-nums text-[13px] text-ink-500">
+                        {project.grantNo}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-
-          {/* Completed Projects */}
-          <div>
-            <h3 class="font-serif text-lg font-medium text-ink-950 mb-3">
-              Completed Projects{' '}
-              <span class="font-sans text-sm font-normal text-ink-500 tabular-nums">
-                ({completedProjects.length})
-              </span>
-            </h3>
-
-            <div class="divide-y divide-ink-200 border-y border-ink-200">
-              {
-                completedProjects.map((project) => (
-                  <div
-                    id={project.id}
-                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-4 rounded-[6px] target:bg-brand-50 transition-colors grid grid-cols-1 md:grid-cols-[150px_1fr_215px] gap-1 md:gap-4 items-baseline"
-                  >
-                    <div class="tabular-nums text-[14px] text-ink-500">
-                      {project.period}
-                    </div>
-                    <div class="text-[15px] font-medium text-ink-950 leading-snug">
-                      {project.title}
-                    </div>
-                    <div class="md:text-right">
-                      <span class="text-[13.5px] font-medium text-ink-700">
-                        {project.funder}
-                      </span>
-                      {project.grantNo && (
-                        <span class="block tabular-nums text-[13px] text-ink-500">
-                          {project.grantNo}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </section>
 

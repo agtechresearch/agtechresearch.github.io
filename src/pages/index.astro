@@ -14,9 +14,14 @@ const [
   labGroupPhoto,
 ] = siteConfig.heroPhotos;
 
+const stripPhotos = [seongjuGroupPhoto, labGroupPhoto, uavHeroPhoto].filter(
+  (photo): photo is NonNullable<typeof photo> => Boolean(photo)
+);
+
 const featuredPubs = publications
   .filter((p) => p.featured)
   .sort((a, b) => b.year - a.year);
+
 const selectedPublications = (
   featuredPubs.length > 0
     ? featuredPubs
@@ -40,88 +45,56 @@ const isCorresponding = (author: string, corresponding?: string[]): boolean =>
     corresponding?.some((ca) => ca.toLowerCase() === author.toLowerCase())
   );
 
-const getPublicationMeta = (pub: Publication): string => {
-  if (pub.type === 'journal-intl') {
-    return `${pub.year} · ${pub.indexing ? `${pub.indexing} Journal` : 'International Journal'}`;
-  }
-  if (pub.venue.toLowerCase().includes('icra')) {
-    return `${pub.year} · IEEE ICRA Workshop`;
-  }
-  if (pub.format === 'workshop') {
-    return `${pub.year} · ${pub.indexing ? `${pub.indexing} Workshop` : 'International Workshop'}`;
-  }
-  if (pub.venue.toLowerCase().includes('cigr')) {
-    return pub.format === 'oral'
-      ? `${pub.year} · CIGR–EurAgEng Oral`
-      : `${pub.year} · CIGR–EurAgEng Congress`;
-  }
-  if (pub.type === 'conf-intl') {
-    return `${pub.year} · ${pub.indexing ? `${pub.indexing} Proceedings` : 'International Conference'}`;
-  }
-  if (pub.type === 'journal-dom') {
-    return `${pub.year} · ${pub.indexing || 'Domestic Journal'}`;
-  }
-  if (pub.type === 'preprint' || pub.format === 'preprint') {
-    return `${pub.year} · Preprint`;
-  }
-  return `${pub.year} · Conference`;
+const getPublicationTagLabel = (pub: Publication): string => {
+  if (pub.doi) return '[DOI]';
+  if (pub.format === 'workshop') return '[Workshop]';
+  return `[${pub.urlLabel || 'Link'}]`;
 };
 
-interface HighlightEntry {
-  year: number;
+interface NewsHighlightItem {
   dateLabel: string;
   title: string;
-  organization: string;
-  recipients: string;
+  detail: string;
   href?: string;
   hrefLabel?: string;
 }
 
-const honorHighlights: HighlightEntry[] = [
-  ...awards.map((award) => ({
-    year: award.year,
-    dateLabel: award.date || String(award.year),
-    title: award.title,
-    organization: award.organization,
-    recipients: award.recipients,
-    href: award.relatedDoi ? getDoiUrl(award.relatedDoi) : undefined,
-    hrefLabel: 'DOI',
-  })),
-  ...scholarships.map((sch) => ({
-    year: sch.year,
-    dateLabel: sch.date || String(sch.year),
-    title: sch.program,
-    organization: sch.grantSummary
-      ? `${sch.sponsor} · ${sch.grantSummary}`
-      : sch.sponsor,
-    recipients: sch.recipients
-      .map((r) => `${r.name} (${r.degree})`)
-      .join(', '),
-    href: sch.linkUrl,
-    hrefLabel: sch.linkLabel || 'News',
-  })),
-].sort(
-  (a, b) =>
-    b.year - a.year || b.dateLabel.localeCompare(a.dateLabel)
-);
-
-const ipHighlights: HighlightEntry[] = milestones
+const ipHighlights: NewsHighlightItem[] = milestones
   .filter((m) => m.category === 'Patent & Tech Transfer')
   .sort(
     (a, b) =>
       b.year - a.year || (b.date || '').localeCompare(a.date || '')
   )
+  .slice(0, 2)
   .map((m) => ({
-    year: m.year,
     dateLabel: m.date || String(m.year),
     title: m.title,
-    organization: m.subtitle
-      ? `${m.organization || 'AgTech Research Lab'} · ${m.subtitle}`
-      : m.organization || 'AgTech Research Lab',
-    recipients: m.people ? m.people.join(', ') : '',
+    detail: [m.organization || 'AgTech Research Lab', m.subtitle]
+      .filter(Boolean)
+      .join(' · '),
     href: m.linkUrl,
     hrefLabel: m.linkLabel || 'Source',
   }));
+
+const newsHighlights: NewsHighlightItem[] = [
+  ...awards.map((award) => ({
+    dateLabel: award.date || String(award.year),
+    title: award.title,
+    detail: `${award.organization} · ${award.recipients}`,
+    href: award.relatedDoi ? getDoiUrl(award.relatedDoi) : undefined,
+    hrefLabel: 'DOI',
+  })),
+  ...scholarships.map((sch) => ({
+    dateLabel: sch.date || String(sch.year),
+    title: sch.program,
+    detail: `${sch.sponsor} · ${sch.recipients.map((r) => `${r.name} (${r.degree})`).join(', ')}`,
+    href: sch.linkUrl,
+    hrefLabel: sch.linkLabel || 'News',
+  })),
+  ...ipHighlights,
+]
+  .sort((a, b) => b.dateLabel.localeCompare(a.dateLabel))
+  .slice(0, 6);
 ---
 
 <BaseLayout
@@ -129,187 +102,187 @@ const ipHighlights: HighlightEntry[] = milestones
   description="We develop harvesting robots, computer vision methods for crop monitoring, and models of greenhouse climate and energy use at Sejong University in Seoul, Korea."
   currentPath="/"
 >
-  {/* 1. EDITORIAL SPLIT HERO & 2x2 REPRESENTATIVE LAB PHOTOS */}
-  <section class="py-12 lg:py-16 border-b border-ink-200 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center">
-        {/* Left 5 Columns: Identity, Summary & Primary Navigation */}
-        <div class="lg:col-span-5">
-          <p class="text-sm text-ink-600">
-            {siteConfig.affiliation}, {siteConfig.university}
+  {/* 1. TOP HERO */}
+  <section class="bg-white pt-10 pb-6">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left: Sejong Signature, Lab Identity, Prose & Inline Links */}
+        <div class="lg:col-span-7">
+          <a
+            href="https://www.sejong.ac.kr/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sejong University"
+            class="inline-block opacity-95 hover:opacity-100 transition-opacity"
+          >
+            <img
+              src="/images/logo/sejong-signature-en.svg"
+              alt="Sejong University"
+              width="425"
+              height="56"
+              loading="eager"
+              decoding="async"
+              class="h-7 sm:h-8 w-auto"
+            />
+          </a>
+
+          <p class="mt-3 text-[14px] font-medium text-ink-600">
+            {siteConfig.affiliation}
           </p>
 
-          <h1 class="mt-2.5 font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-medium tracking-[-0.015em] leading-[1.15] text-ink-950">
-            {siteConfig.heroTitle} {siteConfig.heroHighlight}
+          <h1 class="mt-1.5 text-3xl sm:text-[2.25rem] font-bold tracking-[-0.02em] text-ink-950 leading-tight">
+            {siteConfig.labName}
           </h1>
 
-          <p class="mt-5 text-[16.5px] sm:text-[17px] leading-[1.7] text-ink-700">
-            {siteConfig.heroDescription}
+          <p class="mt-1.5 text-[18px] font-medium text-ink-700">
+            {siteConfig.heroTitle} {siteConfig.heroHighlight}
           </p>
+
+          <div class="mt-4 space-y-3 text-[15.5px] leading-[1.75] text-ink-800">
+            <p>{siteConfig.heroDescription}</p>
+            <p>
+              Our harvesting robot, ChamDog, uses a three-finger cutter-gripper
+              to pick vertically grown Korean melons. We also fly autonomous
+              drones for indoor crop inspection and model how greenhouse climate
+              shapes plant growth and energy use.
+            </p>
+          </div>
 
           <nav
             aria-label="Primary lab sections"
-            class="mt-7 pt-5 border-t border-ink-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium"
+            class="mt-5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-[14px] sm:text-[14.5px] font-medium"
           >
             <a
               href="/research/"
-              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
+              class="text-brand-700 hover:underline underline-offset-4"
             >
               Research
             </a>
             <a
-              href="/members/"
-              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-            >
-              People
-            </a>
-            <a
               href="/publications/"
-              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
+              class="text-brand-700 hover:underline underline-offset-4"
             >
               Publications
             </a>
             <a
-              href="/reviews/"
-              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
+              href={siteConfig.contact.googleScholarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand-700 hover:underline underline-offset-4"
             >
-              Paper Reviews
+              Google Scholar
+            </a>
+            <a
+              href={siteConfig.contact.githubOrgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand-700 hover:underline underline-offset-4"
+            >
+              GitHub
             </a>
           </nav>
         </div>
 
-        {/* Right 7 Columns: 2x2 Representative Editorial Photo Grid */}
-        <div class="lg:col-span-7">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {
-              chamdogHeroPhoto && (
-                <figure>
-                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface">
-                    <img
-                      src={chamdogHeroPhoto.src}
-                      alt={chamdogHeroPhoto.alt}
-                      width="1800"
-                      height="2100"
-                      class="w-full h-auto block"
-                      loading="eager"
-                      fetchpriority="high"
-                    />
-                  </div>
-                  {
-                    chamdogHeroPhoto.caption && (
-                      <figcaption class="mt-1.5 text-[13px] leading-snug text-ink-500">
-                        {chamdogHeroPhoto.caption}
-                      </figcaption>
-                    )
-                  }
-                </figure>
-              )
-            }
-
-            {
-              uavHeroPhoto && (
-                <figure>
-                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
-                    <img
-                      src={uavHeroPhoto.src}
-                      alt={uavHeroPhoto.alt}
-                      width="1080"
-                      height="1260"
-                      class="w-full h-auto block"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
-                  {
-                    uavHeroPhoto.caption && (
-                      <figcaption class="mt-1.5 text-[13px] leading-snug text-ink-500">
-                        {uavHeroPhoto.caption}
-                      </figcaption>
-                    )
-                  }
-                </figure>
-              )
-            }
-          </div>
-
-          <div class="mt-5 grid grid-cols-1 sm:grid-cols-[947fr_1012fr] gap-4">
-            {
-              seongjuGroupPhoto && (
-                <figure>
-                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
-                    <img
-                      src={seongjuGroupPhoto.src}
-                      alt={seongjuGroupPhoto.alt}
-                      width="1800"
-                      height="1012"
-                      class="w-full h-auto block"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </figure>
-              )
-            }
-
-            {
-              labGroupPhoto && (
-                <figure>
-                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
-                    <img
-                      src={labGroupPhoto.src}
-                      alt={labGroupPhoto.alt}
-                      width="1800"
-                      height="947"
-                      class="w-full h-auto block"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                </figure>
-              )
-            }
-          </div>
+        {/* Right: Borderless Transparent ChamDog */}
+        <div class="lg:col-span-5">
+          {
+            chamdogHeroPhoto && (
+              <figure class="flex flex-col items-center">
+                <picture>
+                  <source
+                    srcset="/images/home/chamdog-hero-transparent.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/images/home/chamdog-hero-transparent.png"
+                    alt={chamdogHeroPhoto.alt}
+                    width="1223"
+                    height="2200"
+                    loading="eager"
+                    fetchpriority="high"
+                    class="h-auto max-h-[340px] sm:max-h-[390px] w-auto object-contain"
+                  />
+                </picture>
+                <figcaption class="mt-2 text-[13px] text-ink-500">
+                  {chamdogHeroPhoto.caption || 'ChamDog quadruped harvesting robot'}
+                </figcaption>
+              </figure>
+            )
+          }
         </div>
       </div>
     </div>
   </section>
 
-  {/* 2. RESEARCH (2x2 ACADEMIC FIGURE PLATE GRID) */}
-  <section class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-ink-200">
-        <h2 class="font-serif text-2xl sm:text-[1.75rem] font-medium tracking-[-0.01em] text-ink-950">
+  {/* 2. BORDERLESS 3-COLUMN FIELD & LAB PHOTO STRIP */}
+  <section class="bg-white pt-2 pb-12">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {
+          stripPhotos.map((photo) => {
+            const dims = getPublicImageDimensions(photo.src);
+            const isUav = photo.src.includes('uav');
+            return (
+              <figure>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={dims?.width}
+                  height={dims?.height}
+                  loading={isUav ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class:list={[
+                    'aspect-[16/10] w-full object-cover block rounded-none',
+                    isUav ? 'object-[center_85%]' : 'object-center',
+                  ]}
+                />
+                {photo.caption && (
+                  <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
+                    {photo.caption}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 3. RESEARCH (2x2 BORDERLESS FIGURE GRID) */}
+  <section class="bg-white py-12 border-t border-ink-200">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-8">
+        <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
           Research
         </h2>
         <a
           href="/research/"
-          class="text-[15px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
+          class="text-[14.5px] font-medium text-brand-700 hover:underline underline-offset-4 shrink-0"
         >
-          Research details
+          Research details &rarr;
         </a>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
         {
           siteConfig.pillars.map((pillar) => {
             const figDims = getPublicImageDimensions(pillar.figure);
             return (
               <article class="flex flex-col">
-                <div class="mb-3.5">
-                  <h3 class="text-[19px] font-semibold leading-snug text-ink-950">
-                    <a
-                      href={`/research/#${pillar.id}`}
-                      class="hover:text-brand-700 transition-colors"
-                    >
-                      {pillar.title}
-                    </a>
-                  </h3>
-                  <p class="mt-0.5 text-[14px] text-ink-500">
-                    {pillar.subtitle}
-                  </p>
-                </div>
+                <h3 class="text-[18px] font-semibold leading-snug text-ink-950">
+                  <a
+                    href={`/research/#${pillar.id}`}
+                    class="hover:text-brand-700 transition-colors"
+                  >
+                    {pillar.title}
+                  </a>
+                </h3>
+                <p class="mt-0.5 text-[13.5px] text-ink-500">
+                  {pillar.subtitle}
+                </p>
 
-                <figure>
+                <figure class="mt-3">
                   <button
                     type="button"
                     data-fig-trigger
@@ -319,24 +292,24 @@ const ipHighlights: HighlightEntry[] = milestones
                     data-fig-title={pillar.title}
                     data-fig-caption={pillar.figureCaption}
                     aria-label={`View larger figure: ${pillar.title}`}
-                    class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface p-3 sm:p-4 transition-colors hover:border-brand-700"
+                    class="cursor-zoom-in flex w-full sm:h-52 items-center justify-center py-2 transition-opacity hover:opacity-90"
                   >
                     <img
                       src={pillar.figure}
                       alt=""
                       width={figDims?.width}
                       height={figDims?.height}
-                      class="w-full h-auto max-h-64 object-contain mx-auto block"
+                      class="max-h-48 w-full h-auto object-contain mx-auto block"
                       loading="lazy"
                       decoding="async"
                     />
                   </button>
-                  <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                  <figcaption class="mt-1.5 text-[13px] leading-snug text-ink-500">
                     {pillar.figureCaption}
                   </figcaption>
                 </figure>
 
-                <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink-700">
+                <p class="mt-2.5 text-[14.5px] leading-[1.7] text-ink-700">
                   {pillar.description}
                 </p>
               </article>
@@ -347,46 +320,86 @@ const ipHighlights: HighlightEntry[] = milestones
     </div>
   </section>
 
-  {/* 3. SELECTED PUBLICATIONS (TOP 6) & HONORS / INTELLECTUAL PROPERTY (7 : 5) */}
-  <section class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-        {/* Left 7 Columns: Selected Publications */}
-        <div class="lg:col-span-7">
-          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
-            <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
-              Selected Publications
-            </h2>
-            <a
-              href="/publications/"
-              class="text-[15px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
-            >
-              All publications
-            </a>
-          </div>
+  {/* 4. NEWS & HIGHLIGHTS (SINGLE-COLUMN ACADEMIC NEWS LIST) */}
+  <section class="bg-white py-12 border-t border-ink-200">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-5">
+        <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+          News &amp; Highlights
+        </h2>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-medium">
+          <a
+            href="/members/#honors"
+            class="text-brand-700 hover:underline underline-offset-4"
+          >
+            Awards &amp; scholarships
+          </a>
+          <span class="text-ink-300" aria-hidden="true">&middot;</span>
+          <a
+            href="/publications/#patents"
+            class="text-brand-700 hover:underline underline-offset-4"
+          >
+            Patents &amp; tech transfer
+          </a>
+        </div>
+      </div>
 
-          <div class="divide-y divide-ink-200 border-t border-ink-200">
-            {
-              selectedPublications.map((pub) => {
-                const externalHref = pub.doi
-                  ? getDoiUrl(pub.doi)
-                  : pub.url
-                    ? pub.url
-                    : undefined;
+      <ul class="divide-y divide-ink-100 border-t border-ink-200">
+        {
+          newsHighlights.map((item) => (
+            <li class="grid grid-cols-1 sm:grid-cols-[88px_1fr] gap-1 sm:gap-4 py-2 text-[15px] items-baseline">
+              <span class="tabular-nums text-[14px] font-medium text-ink-500">
+                {item.dateLabel}
+              </span>
+              <div class="leading-snug text-ink-800">
+                <span class="font-semibold text-ink-950">{item.title}</span><span class="text-ink-600">{` · ${item.detail}`}</span>{item.href && (<>{' '}<a href={item.href} target="_blank" rel="noopener noreferrer" class="text-[13.5px] font-medium text-brand-700 hover:underline underline-offset-4 whitespace-nowrap">{`[${item.hrefLabel || 'Link'}]`}</a></>)}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-                return (
-                  <article class="py-4 first:pt-4">
-                    <p class="text-[14px] tabular-nums text-ink-500">
-                      {getPublicationMeta(pub)}
-                    </p>
+  {/* 5. SELECTED PUBLICATIONS (NUMBERED BIBLIOGRAPHY) */}
+  <section class="bg-white py-12 border-t border-ink-200">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-5">
+        <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+          Selected Publications
+        </h2>
+        <a
+          href="/publications/"
+          class="text-[14.5px] font-medium text-brand-700 hover:underline underline-offset-4 shrink-0"
+        >
+          All publications &rarr;
+        </a>
+      </div>
 
-                    <h3 class="mt-1 text-[16px] font-semibold leading-snug text-ink-950">
+      <ol class="divide-y divide-ink-200 border-y border-ink-200">
+        {
+          selectedPublications.map((pub, pubIdx) => {
+            const externalHref = pub.doi
+              ? getDoiUrl(pub.doi)
+              : pub.url
+                ? pub.url
+                : undefined;
+            const tagLabel = getPublicationTagLabel(pub);
+
+            return (
+              <li class="py-4 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-1 sm:gap-3 items-baseline">
+                <span class="tabular-nums text-[14px] font-semibold text-ink-500">
+                  {`[${pubIdx + 1}]`}
+                </span>
+                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-5">
+                  <div class="min-w-0">
+                    <h3 class="text-[15.5px] font-semibold leading-snug text-ink-950">
                       {externalHref ? (
                         <a
                           href={externalHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="underline decoration-ink-200 decoration-1 underline-offset-[3px] hover:text-brand-700 hover:decoration-brand-700 transition-colors"
+                          class="hover:text-brand-700 hover:underline underline-offset-4 transition-colors"
                         >
                           {pub.title}
                         </a>
@@ -395,232 +408,79 @@ const ipHighlights: HighlightEntry[] = milestones
                       )}
                     </h3>
 
-                    <p class="mt-1.5 text-[14px] leading-relaxed text-ink-600">
-                      {pub.authors.map((author, idx) => {
+                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
+                      {pub.authors.map((author, authorIdx) => {
                         const labMember = isLabAuthor(author, pub.labAuthors);
                         const corr = isCorresponding(
                           author,
                           pub.correspondingAuthors
                         );
-                        return (
-                          <>
-                            <span
-                              class:list={[
-                                labMember
-                                  ? 'font-medium text-ink-950'
-                                  : 'text-ink-600',
-                              ]}
-                            >
-                              {author}
-                              {corr ? '*' : ''}
-                            </span>
-                            {idx < pub.authors.length - 1 ? ', ' : ''}
-                          </>
-                        );
+                        const authorText = `${author}${corr ? '*' : ''}`;
+                        const separator =
+                          authorIdx < pub.authors.length - 1 ? ', ' : '';
+                        return (<><span class={labMember ? 'font-medium text-ink-950' : 'text-ink-600'}>{authorText}</span>{separator}</>);
                       })}
                     </p>
 
-                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
-                      <span class="font-serif italic text-ink-700">
-                        {pub.venue}
-                      </span>
-                      {pub.venueDetail && (
-                        <span class="text-ink-500 tabular-nums">
-                          , {pub.venueDetail}
-                        </span>
-                      )}
-                      {externalHref && (
-                        <>
-                          {' '}
-                          &middot;{' '}
-                          <a
-                            href={externalHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-                          >
-                            {pub.doi ? 'DOI' : pub.urlLabel || 'Link'}
-                          </a>
-                        </>
-                      )}
+                    <p class="mt-0.5 text-[14px] leading-relaxed text-ink-600">
+                      <span class="font-serif italic text-ink-700">{pub.venue}</span>{pub.venueDetail && <span class="text-ink-600 tabular-nums">{`, ${pub.venueDetail}`}</span>}{pub.indexing && <span class="text-ink-500">{` (${pub.indexing})`}</span>}{pub.award && <span class="font-medium text-brand-700">{` · ${pub.award}`}</span>}
                     </p>
-                  </article>
-                );
-              })
-            }
-          </div>
-        </div>
+                  </div>
 
-        {/* Right 5 Columns: Honors & Scholarships + Patents & Tech Transfer */}
-        <div class="lg:col-span-5">
-          {/* Top Subsection: Awards & Scholarships */}
-          <div>
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
-              <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
-                Awards &amp; Scholarships
-              </h2>
-              <a
-                href="/members/#honors"
-                class="text-[14.5px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
-              >
-                Awards and scholarships
-              </a>
-            </div>
-
-            <div class="divide-y divide-ink-200 border-t border-ink-200">
-              {
-                honorHighlights.map((item) => (
-                  <article class="py-4 first:pt-4">
-                    <p class="text-[14px] tabular-nums text-ink-500">
-                      {item.dateLabel}
-                    </p>
-                    <h3 class="mt-1 text-[15.5px] font-semibold leading-snug text-ink-950">
-                      {item.title}
-                    </h3>
-                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
-                      {item.organization}
-                    </p>
-                    {(item.recipients || item.href) && (
-                      <p class="mt-0.5 text-[14px] leading-relaxed text-ink-500">
-                        {item.recipients}
-                        {item.recipients && item.href && <> &middot; </>}
-                        {item.href && (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-                          >
-                            {item.hrefLabel || 'DOI'}
-                          </a>
-                        )}
-                      </p>
-                    )}
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-
-          {/* Bottom Subsection: Patents & Tech Transfer */}
-          <div class="mt-10 pt-8 border-t border-ink-200">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
-              <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
-                Patents &amp; Tech Transfer
-              </h2>
-              <a
-                href="/publications/#patents"
-                class="text-[14.5px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
-              >
-                Patents and tech transfer
-              </a>
-            </div>
-
-            <div class="divide-y divide-ink-200 border-t border-ink-200">
-              {
-                ipHighlights.map((item) => (
-                  <article class="py-4 first:pt-4">
-                    <p class="text-[14px] tabular-nums text-ink-500">
-                      {item.dateLabel}
-                    </p>
-                    <h3 class="mt-1 text-[15.5px] font-semibold leading-snug text-ink-950">
-                      {item.title}
-                    </h3>
-                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
-                      {item.organization}
-                    </p>
-                    {(item.recipients || item.href) && (
-                      <p class="mt-0.5 text-[14px] leading-relaxed text-ink-500">
-                        {item.recipients}
-                        {item.recipients && item.href && <> &middot; </>}
-                        {item.href && (
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-                          >
-                            {item.hrefLabel || 'Source'}
-                          </a>
-                        )}
-                      </p>
-                    )}
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
+                  {externalHref && (
+                    <a
+                      href={externalHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center self-start shrink-0 border border-ink-300 px-2 py-0.5 text-[12px] font-medium text-ink-700 hover:border-brand-700 hover:text-brand-700 transition-colors"
+                    >
+                      {tagLabel}
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
     </div>
   </section>
 
-  {/* 4. JOINING THE LAB & RESEARCH SPONSORS */}
-  <section class="py-16 lg:py-20 bg-paper">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left 7 Columns: Recruiting & Contact */}
-        <div class="lg:col-span-7">
-          <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950 leading-snug">
-            {siteConfig.recruiting.headline}
-          </h2>
+  {/* 6. JOINING THE LAB & INSTITUTIONAL AFFILIATION */}
+  <section class="bg-white py-12 border-t border-ink-200">
+    <div class="mx-auto max-w-5xl px-6 sm:px-8">
+      <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+        {siteConfig.recruiting.headline}
+      </h2>
 
-          <p class="mt-3 text-[15.5px] leading-[1.7] text-ink-700">
-            {siteConfig.recruiting.summary}
-          </p>
+      <p class="mt-3 max-w-3xl text-[15px] leading-[1.75] text-ink-700">
+        {siteConfig.recruiting.summary}
+      </p>
 
-          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
-            <p class="text-ink-700">
-              Inquiries:{' '}
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-              >
-                {siteConfig.contact.email}
-              </a>
-            </p>
-            <span class="text-[14px] text-ink-500">
-              {siteConfig.contact.building}, {siteConfig.university}
-            </span>
-          </div>
-
-          <div class="mt-7 border-t border-ink-200 pt-4">
-            <p class="text-[13.5px] leading-relaxed text-ink-500">
-              Research and graduate fellowships supported by{' '}
-              {siteConfig.funders.map((f) => f.acronym).join(', ')}.
-            </p>
-          </div>
-        </div>
-
-        {/* Right 5 Columns: Research Topics */}
-        <div class="lg:col-span-5">
-          <h3 class="font-serif text-lg font-medium text-ink-950">
-            Research Topics
-          </h3>
-
-          <ul class="mt-3 space-y-2.5 text-[15.5px] leading-relaxed text-ink-700">
-            {
-              siteConfig.recruiting.tracks.map((track) => (
-                <li class="flex items-baseline gap-2.5">
-                  <span class="text-brand-700 shrink-0" aria-hidden="true">
-                    &ndash;
-                  </span>
-                  <span>{track}</span>
-                </li>
-              ))
-            }
-          </ul>
-
-          <p class="mt-5">
-            <a
-              href="/members/"
-              class="text-[15px] font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
-            >
-              People and prospective students
-            </a>
-          </p>
-        </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px] text-ink-700">
+        <span>
+          Inquiries:{' '}
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            class="font-medium text-brand-700 hover:underline underline-offset-4"
+          >
+            {siteConfig.contact.email}
+          </a>
+        </span>
+        <span class="text-ink-500">
+          {siteConfig.contact.building}, {siteConfig.university}
+        </span>
+        <a
+          href="/members/"
+          class="font-medium text-brand-700 hover:underline underline-offset-4"
+        >
+          People &rarr;
+        </a>
       </div>
+
+      <p class="mt-4 text-[13.5px] leading-relaxed text-ink-500">
+        Supported by {siteConfig.funders.map((f) => f.acronym).join(', ')}.
+      </p>
     </div>
   </section>
 

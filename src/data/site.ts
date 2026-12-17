@@ -29,7 +29,7 @@ export const siteConfig: SiteConfig = {
     'At Sejong University, we build robots that harvest Korean melons, develop onboard computer vision to monitor crops, and model how plants and greenhouse climates interact.',
   heroPhotos: [
     {
-      src: '/images/home/chamdog-hero-cutout.jpg',
+      src: '/images/home/chamdog-hero-transparent.webp',
       alt: 'ChamDog quadruped robot for autonomous Korean melon harvesting',
       caption: 'ChamDog quadruped harvesting robot',
     },
