@@ -228,6 +228,12 @@ export type MilestoneCategory =
   | 'Domestic Conference'
   | 'Field & Robotics';
 
+export interface GalleryPhoto {
+  src: string;
+  caption: string;
+  alt?: string;
+}
+
 export interface MilestoneItem {
   id: string;
   year: number;
@@ -236,10 +242,13 @@ export interface MilestoneItem {
   title: string;
   subtitle?: string;
   organization?: string;
+  location?: string;
   people?: string[];
   badge?: string;
-  description: string;
+  description?: string;
   image?: string;
+  images?: GalleryPhoto[];
+  legacyIds?: string[];
   linkUrl?: string;
   linkLabel?: string;
   featured?: boolean;

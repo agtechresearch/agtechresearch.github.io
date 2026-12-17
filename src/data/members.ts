@@ -228,7 +228,7 @@ export const members: Member[] = [
     },
   },
 
-  // Undergraduate Researchers (3)
+  // Undergraduate Researchers (4)
   {
     id: 'hyeongseo-jeon',
     name: 'Hyeongseo Jeon',
@@ -277,6 +277,19 @@ export const members: Member[] = [
     links: {
       github: 'https://github.com/meamseo',
     },
+  },
+  {
+    id: 'wonho-lee',
+    name: 'Wonho Lee',
+    koreanName: '이원호',
+    group: 'undergrad',
+    role: 'Undergraduate Researcher',
+    period: '2026.07 – Present',
+    initials: 'WL',
+    researchTopics: [
+      'Robotic Hardware & CAD Design',
+      'Mobile Robot Navigation',
+    ],
   },
 
   // Staff (1)

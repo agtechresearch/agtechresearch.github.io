@@ -20,16 +20,6 @@ const getScope = (pub: Publication): 'international' | 'domestic' =>
     ? 'domestic'
     : 'international';
 
-const isPaperGroup = (pub: Publication): boolean => {
-  const f = getFormat(pub);
-  return (
-    f === 'journal' ||
-    f === 'workshop' ||
-    f === 'proceedings' ||
-    f === 'preprint'
-  );
-};
-
 const totalCount = sortedPublications.length;
 const journalCount = sortedPublications.filter(
   (p) => getFormat(p) === 'journal'
@@ -49,6 +39,8 @@ const oralCount = sortedPublications.filter(
 const posterCount = sortedPublications.filter(
   (p) => getFormat(p) === 'poster'
 ).length;
+const conferenceCount =
+  workshopCount + proceedingsCount + oralCount + posterCount;
 
 const years = [...new Set(sortedPublications.map((p) => p.year))].sort(
   (a, b) => b - a
@@ -63,18 +55,34 @@ const publicationsByYear = years.map((year) => {
     total: yearItems.length,
     subgroups: [
       {
-        id: 'papers',
-        heading: 'Published Papers, Workshop Papers & Conference Proceedings',
+        id: 'journals',
+        heading: 'Journal Articles & Preprints',
         headerBorderClass: 'border-b border-ink-300 pb-2',
         headingColorClass: 'text-brand-700',
-        items: yearItems.filter((p) => isPaperGroup(p)),
+        items: yearItems.filter((p) => {
+          const f = getFormat(p);
+          return f === 'journal' || f === 'preprint';
+        }),
+      },
+      {
+        id: 'proceedings',
+        heading: 'Conference Proceedings & Workshop Papers',
+        headerBorderClass: 'border-b border-ink-200 pb-2',
+        headingColorClass: 'text-brand-700',
+        items: yearItems.filter((p) => {
+          const f = getFormat(p);
+          return f === 'workshop' || f === 'proceedings';
+        }),
       },
       {
         id: 'presentations',
         heading: 'Conference Presentations — Oral & Poster',
         headerBorderClass: 'border-b border-ink-200 pb-2',
-        headingColorClass: 'text-ink-500',
-        items: yearItems.filter((p) => !isPaperGroup(p)),
+        headingColorClass: 'text-ink-600',
+        items: yearItems.filter((p) => {
+          const f = getFormat(p);
+          return f === 'oral' || f === 'poster';
+        }),
       },
     ],
   };
@@ -85,6 +93,7 @@ const projectMap = new Map(projects.map((project) => [project.id, project]));
 const formatTabs: { id: string; label: string; count: number }[] = [
   { id: 'all', label: 'All', count: totalCount },
   { id: 'journal', label: 'Journals', count: journalCount },
+  { id: 'conference', label: 'Conferences', count: conferenceCount },
   { id: 'workshop', label: 'Workshops', count: workshopCount },
   { id: 'proceedings', label: 'Proceedings', count: proceedingsCount },
   { id: 'oral', label: 'Oral', count: oralCount },
@@ -205,11 +214,7 @@ function buildBibtex(pub: Publication): string {
   description="Peer-reviewed journal articles, workshop papers, full conference proceedings, preprints, and international and domestic conference presentations from AgTech Research Lab, Sejong University."
   currentPath="/publications/"
 >
-  <PageHeader
-    badge="Bibliography"
-    title="Publications & Presentations"
-    subtitle="Peer-reviewed journal articles, workshop papers, and indexed full conference proceedings, organized chronologically alongside oral and poster conference presentations."
-  />
+  <PageHeader title="Publications" />
 
   {/* Single-Line Plain Monospace Summary */}
   <div class="border-b border-ink-200 bg-ink-50/60">
@@ -229,7 +234,7 @@ function buildBibtex(pub: Publication): string {
       <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         {/* Left: Underline Format Tabs */}
         <div
-          class="flex items-center gap-5 overflow-x-auto"
+          class="flex items-center gap-4 overflow-x-auto"
           role="group"
           aria-label="Filter by publication or presentation format"
         >
@@ -312,7 +317,7 @@ function buildBibtex(pub: Publication): string {
     </div>
   </div>
 
-  {/* Main Year-Grouped & Dual Sub-Grouped Bibliography */}
+  {/* Main Year-Grouped & 3-Tier Sub-Grouped Bibliography */}
   <section class="bg-white py-12 lg:py-16">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <p
@@ -369,7 +374,7 @@ function buildBibtex(pub: Publication): string {
                   </p>
                 </div>
 
-                {/* Right Dual Sub-Groups */}
+                {/* Right 3-Tier Sub-Groups */}
                 <div class="flex-1 space-y-10">
                   {subgroups.map(
                     (subgroup) =>
@@ -418,7 +423,7 @@ function buildBibtex(pub: Publication): string {
                                 pub.venue,
                                 pub.venueDetail || '',
                                 pub.indexing || '',
-                                pub.award || '',
+                                pub.award ? `award ${pub.award}` : '',
                                 ...pub.domains,
                                 fmt,
                                 String(pub.year),
@@ -518,7 +523,7 @@ function buildBibtex(pub: Publication): string {
                                       {pub.award && (
                                         <>
                                           <span> &middot; </span>
-                                          <span class="font-medium text-brand-700">
+                                          <span class="font-semibold text-brand-700">
                                             {pub.award}
                                           </span>
                                         </>
@@ -639,6 +644,8 @@ function buildBibtex(pub: Publication): string {
       );
       const formatAliases: Record<string, string> = {
         journals: 'journal',
+        conferences: 'conference',
+        conf: 'conference',
         workshops: 'workshop',
         preprints: 'preprint',
         posters: 'poster',
@@ -749,7 +756,12 @@ function buildBibtex(pub: Publication): string {
               const cardSearch = card.dataset.search || '';
 
               const matchFormat =
-                activeFormat === 'all' || cardFormat === activeFormat;
+                activeFormat === 'all' ||
+                (activeFormat === 'conference'
+                  ? ['workshop', 'proceedings', 'oral', 'poster'].includes(
+                      cardFormat
+                    )
+                  : cardFormat === activeFormat);
               const matchScope =
                 activeScope === 'all' || cardScope === activeScope;
               const matchSearch =
