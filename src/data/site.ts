@@ -26,17 +26,17 @@ export const siteConfig: SiteConfig = {
   heroTitle: 'Robotics and Computer Vision for',
   heroHighlight: 'Protected Horticulture',
   heroDescription:
-    'The AgTech Research Lab at Sejong University develops legged mobile manipulators, multi-camera edge perception, thermodynamic greenhouse co-simulation, and off-grid crop monitoring systems for protected agriculture.',
+    'The AgTech Research Lab at Sejong University develops quadruped harvesting robots, multi-camera edge perception, thermodynamic greenhouse co-simulation, and off-grid crop monitoring systems for protected agriculture.',
   heroPhotos: [
     {
       src: '/images/home/chamdog-hero-cutout.jpg',
-      alt: 'ChamDog autonomous quadruped harvesting robot',
-      caption: 'ChamDog quadruped mobile manipulator',
+      alt: 'ChamDog autonomous Korean melon harvesting quadruped robot',
+      caption: 'ChamDog quadruped harvesting robot',
     },
     {
       src: '/images/home/nexton-smartfarm-uav.jpg',
-      alt: 'Autonomous indoor UAV at NextOn vertical smart farm',
-      caption: 'Autonomous indoor UAV at NextOn vertical farm',
+      alt: 'Autonomous indoor UAV flying along multi-tier vertical strawberry beds',
+      caption: 'Autonomous indoor UAV in a vertical farm',
     },
     {
       src: '/images/home/seongju-greenhouse-group.jpg',
@@ -74,18 +74,18 @@ export const siteConfig: SiteConfig = {
       id: 'quadruped-harvesting-robotics',
       code: '01',
       title: 'Field & Greenhouse Robotics',
-      subtitle: 'Legged Mobile Manipulation & Autonomous Indoor UAVs',
+      subtitle: 'Quadruped Harvesting Robots & Autonomous Indoor UAVs',
       domain: 'Robotics & Harvesting',
       description:
-        'We develop quadruped mobile manipulators (ChamDog), compliant peduncle cutter-grippers, reinforcement learning posture controllers, and vision-guided indoor UAVs for protected crop environments.',
+        'We develop the ChamDog quadruped harvesting robot, onboard robotic arm and compliant peduncle cutter-gripper modules, reinforcement learning locomotion and posture controllers, and vision-guided indoor UAVs for protected crop environments.',
       keywords: [
-        'Quadruped Mobile Manipulation',
-        'RL Posture & Sim-to-Real',
+        'Quadruped Harvesting Robotics',
+        'RL Locomotion & Sim-to-Real',
         'Autonomous Indoor UAVs',
       ],
       figure: '/images/figures/area-01-chamdog-system.jpg',
       figureCaption:
-        'Fig. 1. ChamDog legged mobile manipulator in vertical Korean melon cultivation and onboard hardware schematic (IEEE ICRA 2026 Workshop).',
+        'Fig. 1. ChamDog quadruped harvesting robot in vertical Korean melon cultivation and onboard hardware schematic (IEEE ICRA 2026 Workshop).',
     },
     {
       id: '3d-deep-crop-vision',
@@ -142,8 +142,8 @@ export const siteConfig: SiteConfig = {
   platforms: [
     {
       id: 'chamdog-legged-manipulator',
-      name: 'ChamDog Quadruped Manipulator',
-      category: 'Legged Harvesting Robot',
+      name: 'ChamDog Quadruped Harvesting Robot',
+      category: 'Autonomous Quadruped Harvesting Robot',
       kind: 'hardware',
       description:
         'A Ghost Robotics Vision 60 quadruped integrated with a Kinova 6-DoF robotic arm, custom 3-finger peduncle cutter-gripper, multi-camera vision suite, and NVIDIA Jetson AGX Orin running DLA INT8 perception and Behavior Tree harvesting control in vertical Korean melon greenhouses.',
@@ -153,6 +153,8 @@ export const siteConfig: SiteConfig = {
         'Behavior Tree Harvesting Control',
       ],
       image: '/images/home/chamdog-harvesting-field.jpg',
+      imageCaption:
+        'ChamDog quadruped harvesting robot operating inside a vertical Korean melon greenhouse.',
     },
     {
       id: 'greenhouse-uav-edge-rail',
@@ -160,15 +162,15 @@ export const siteConfig: SiteConfig = {
       category: 'Aerial & Off-Grid Sensing Hardware',
       kind: 'hardware',
       description:
-        'Indoor scouting quadrotor UAVs equipped with VIO, optical-flow stabilization, and AprilTag visual servoing validated in NextOn multi-tier strawberry smart farms, paired with solar off-grid yellow sticky-trap imagers (Witty Pi scheduled power and YOLO11 ensemble) and rail-mounted strawberry growth trackers.',
+        'Indoor scouting quadrotor UAVs equipped with VIO, optical-flow stabilization, and AprilTag visual servoing validated in commercial multi-tier strawberry vertical farms, paired with solar off-grid yellow sticky-trap imagers (Witty Pi scheduled power and YOLO11 ensemble) and rail-mounted strawberry growth trackers.',
       specs: [
-        'VIO / Optical-Flow & AprilTag Visual Servoing Quadrotor UAVs (NextOn Vertical Smart Farm Trials)',
+        'VIO / Optical-Flow & AprilTag Visual Servoing Quadrotor UAVs (Multi-Tier Vertical Smart Farm Trials)',
         'Solar Off-Grid Yellow Sticky-Trap Imager (Witty Pi + YOLO11 Ensemble)',
         'Rail-Mounted Multi-Stage Strawberry Growth Tracker',
       ],
       image: '/images/home/nexton-smartfarm-uav.jpg',
       imageCaption:
-        'Autonomous quadrotor UAV conducting GPS-denied aisle navigation inside the NextOn Taebaek vertical smart farm.',
+        'Autonomous quadrotor UAV conducting GPS-denied aisle navigation inside a multi-tier vertical strawberry farm.',
     },
     {
       id: 'chamdog-isaac-gazebo-sim',
@@ -272,7 +274,7 @@ export const siteConfig: SiteConfig = {
     summary:
       'We accept Ph.D. and M.S. applicants as well as undergraduate research interns interested in agricultural robotics, computer vision, and greenhouse environmental modeling. Prospective candidates may send a CV and brief statement of research interests to Prof. Hyun Kwon Suh.',
     tracks: [
-      'Legged Mobile Manipulation & Indoor UAVs (ROS 2 / RL)',
+      'Quadruped Robotics, Manipulation & Indoor UAVs (ROS 2 / RL)',
       'Multi-Camera BEV, Edge DLA & Diffusion Vision',
       'Crop–EnergyPlus Thermodynamic Co-Simulation',
       'Off-Grid Sticky-Trap & Horticultural Phenotyping Systems',

@@ -124,12 +124,8 @@ Add new entries at the top of the corresponding year section (keeping reverse-ch
   - Entries with `image` (typically `/images/gallery/<filename>.jpg`) appear in the photographic archive on `/gallery`.
   - Text-only `'Award & Honor'` / `'Scholarship'` entries populate **Awards & Scholarships**, and `'Patent & Tech Transfer'` entries populate **Patents & Tech Transfer**.
 
-### E. Site Config & Auto-Computed Headline Metrics (`src/data/site.ts` & `src/pages/index.astro`)
-All four headline metrics in `siteConfig.metrics` (`src/data/site.ts`, rendered directly on `src/pages/index.astro`) are computed automatically from the data files—never update metric numbers manually:
-1. **Published Papers:** Count of `publications` where `format` is `'journal' | 'workshop' | 'proceedings' | 'preprint'`.
-2. **Conference Presentations:** Count of `publications` where `format` is `'oral' | 'poster'`.
-3. **Sponsored Grants:** Total count of `projects` (`projects.length`).
-4. **Patents & Transfers:** Count of `milestones` where `category === 'Patent & Tech Transfer'`.
+### E. Site Config (`src/data/site.ts`)
+Auto-computed counts in `siteConfig.metrics` (`src/data/site.ts`) derive from `publications`, `projects`, and `milestones`, and are not displayed in the homepage hero (`src/pages/index.astro`).
 
 Edit `siteConfig.pillars`, `siteConfig.platforms`, `siteConfig.funders`, `siteConfig.recruiting`, or `siteConfig.contact` in `src/data/site.ts` to update research themes, hardware/simulation platforms, funding partners, student recruiting tracks, or lab contact info.
 
