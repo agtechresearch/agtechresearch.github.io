@@ -98,7 +98,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                         type="button"
                         data-fig-trigger
                         data-fig-src={pillar.figure}
-                        data-fig-alt={pillar.title}
+                        data-fig-alt={pillar.figureCaption}
                         data-fig-label={figLabel}
                         data-fig-title={pillar.title}
                         data-fig-caption={pillar.figureCaption}
@@ -107,7 +107,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                       >
                         <img
                           src={pillar.figure}
-                          alt={pillar.title}
+                          alt=""
                           width={figDims?.width}
                           height={figDims?.height}
                           class="max-h-80 w-full h-auto object-contain mx-auto block"
