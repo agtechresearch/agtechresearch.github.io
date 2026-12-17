@@ -128,10 +128,6 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                         </button>
                       </figcaption>
                     </figure>
-
-                    <p class="mt-3.5 font-mono text-[11px] text-ink-500">
-                      {pillar.keywords.join(' · ')}
-                    </p>
                   </div>
                 </article>
               );
@@ -176,7 +172,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-5 sm:gap-6 items-start"
                       >
                         {platform.image && (
                           <figure class="w-full group">
@@ -184,7 +180,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                               type="button"
                               data-fig-trigger
                               data-fig-src={platform.image}
-                              data-fig-alt={platform.name}
+                              data-fig-alt={captionText}
                               data-fig-label={`Field Hardware · ${platform.category}`}
                               data-fig-title={platform.name}
                               data-fig-caption={captionText}
@@ -193,7 +189,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                             >
                               <img
                                 src={platform.image}
-                                alt={platform.name}
+                                alt=""
                                 width={imgDims?.width}
                                 height={imgDims?.height}
                                 class="w-full h-auto block"
@@ -201,14 +197,13 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                                 decoding="async"
                               />
                             </button>
-                            <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                              {captionText}{' '}
+                            <figcaption class="mt-1.5 text-right leading-none">
                               <button
                                 type="button"
                                 data-fig-proxy
                                 tabindex="-1"
                                 aria-hidden="true"
-                                class="no-print inline-flex items-center font-mono font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                                class="no-print inline-flex items-center font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
                               >
                                 Enlarge&nbsp;&#8599;
                               </button>
@@ -223,19 +218,9 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                           <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
                             {platform.name}
                           </h4>
-                          <p class="mt-2.5 text-sm leading-relaxed text-ink-600">
+                          <p class="mt-2 text-sm leading-relaxed text-ink-600">
                             {platform.description}
                           </p>
-                          <ul class="mt-3.5 space-y-1.5 border-t border-ink-200/80 pt-3">
-                            {platform.specs.map((spec) => (
-                              <li class="font-mono text-[11px] leading-relaxed text-ink-600 flex items-baseline gap-2">
-                                <span class="text-ink-500" aria-hidden="true">
-                                  &mdash;
-                                </span>
-                                <span>{spec}</span>
-                              </li>
-                            ))}
-                          </ul>
                         </div>
                       </article>
                     );
@@ -263,7 +248,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-8 first:pt-6 last:pb-0 grid grid-cols-1 sm:grid-cols-[280px_1fr] md:grid-cols-[360px_1fr] lg:grid-cols-[400px_1fr] gap-6 items-start"
+                        class="print-avoid-break py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[270px_1fr] gap-5 sm:gap-6 items-start"
                       >
                         {platform.image && (
                           <figure class="w-full group">
@@ -271,7 +256,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                               type="button"
                               data-fig-trigger
                               data-fig-src={platform.image}
-                              data-fig-alt={platform.name}
+                              data-fig-alt={captionText}
                               data-fig-label={`Simulation Framework · ${platform.category}`}
                               data-fig-title={platform.name}
                               data-fig-caption={captionText}
@@ -280,7 +265,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                             >
                               <img
                                 src={platform.image}
-                                alt={platform.name}
+                                alt=""
                                 width={imgDims?.width}
                                 height={imgDims?.height}
                                 class="w-full h-auto block"
@@ -288,14 +273,13 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                                 decoding="async"
                               />
                             </button>
-                            <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                              {captionText}{' '}
+                            <figcaption class="mt-1.5 text-right leading-none">
                               <button
                                 type="button"
                                 data-fig-proxy
                                 tabindex="-1"
                                 aria-hidden="true"
-                                class="no-print inline-flex items-center font-mono font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
+                                class="no-print inline-flex items-center font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
                               >
                                 Enlarge&nbsp;&#8599;
                               </button>
@@ -310,19 +294,9 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                           <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
                             {platform.name}
                           </h4>
-                          <p class="mt-2.5 text-sm leading-relaxed text-ink-600">
+                          <p class="mt-2 text-sm leading-relaxed text-ink-600">
                             {platform.description}
                           </p>
-                          <ul class="mt-3.5 space-y-1.5 border-t border-ink-200/80 pt-3">
-                            {platform.specs.map((spec) => (
-                              <li class="font-mono text-[11px] leading-relaxed text-ink-600 flex items-baseline gap-2">
-                                <span class="text-ink-500" aria-hidden="true">
-                                  &mdash;
-                                </span>
-                                <span>{spec}</span>
-                              </li>
-                            ))}
-                          </ul>
                         </div>
                       </article>
                     );
