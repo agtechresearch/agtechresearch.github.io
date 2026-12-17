@@ -361,7 +361,7 @@ const newsHighlights: NewsHighlightItem[] = [
     </div>
   </section>
 
-  {/* 5. SELECTED PUBLICATIONS (NUMBERED BIBLIOGRAPHY) */}
+  {/* 5. SELECTED PUBLICATIONS */}
   <section class="bg-white py-12 border-t border-ink-200">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-5">
@@ -376,9 +376,9 @@ const newsHighlights: NewsHighlightItem[] = [
         </a>
       </div>
 
-      <ol class="divide-y divide-ink-200 border-y border-ink-200">
+      <ul class="divide-y divide-ink-200 border-y border-ink-200">
         {
-          selectedPublications.map((pub, pubIdx) => {
+          selectedPublications.map((pub) => {
             const externalHref = pub.doi
               ? getDoiUrl(pub.doi)
               : pub.url
@@ -387,62 +387,57 @@ const newsHighlights: NewsHighlightItem[] = [
             const tagLabel = getPublicationTagLabel(pub);
 
             return (
-              <li class="py-4 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-1 sm:gap-3 items-baseline">
-                <span class="tabular-nums text-[14px] font-semibold text-ink-500">
-                  {`[${pubIdx + 1}]`}
-                </span>
-                <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-5">
-                  <div class="min-w-0">
-                    <h3 class="text-[15.5px] font-semibold leading-snug text-ink-950">
-                      {externalHref ? (
-                        <a
-                          href={externalHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="hover:text-brand-700 hover:underline underline-offset-4 transition-colors"
-                        >
-                          {pub.title}
-                        </a>
-                      ) : (
-                        pub.title
-                      )}
-                    </h3>
+              <li class="py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-5">
+                <div class="min-w-0">
+                  <h3 class="text-[15.5px] font-semibold leading-snug text-ink-950">
+                    {externalHref ? (
+                      <a
+                        href={externalHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:text-brand-700 hover:underline underline-offset-4 transition-colors"
+                      >
+                        {pub.title}
+                      </a>
+                    ) : (
+                      pub.title
+                    )}
+                  </h3>
 
-                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
-                      {pub.authors.map((author, authorIdx) => {
-                        const labMember = isLabAuthor(author, pub.labAuthors);
-                        const corr = isCorresponding(
-                          author,
-                          pub.correspondingAuthors
-                        );
-                        const authorText = `${author}${corr ? '*' : ''}`;
-                        const separator =
-                          authorIdx < pub.authors.length - 1 ? ', ' : '';
-                        return (<><span class={labMember ? 'font-medium text-ink-950' : 'text-ink-600'}>{authorText}</span>{separator}</>);
-                      })}
-                    </p>
+                  <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
+                    {pub.authors.map((author, authorIdx) => {
+                      const labMember = isLabAuthor(author, pub.labAuthors);
+                      const corr = isCorresponding(
+                        author,
+                        pub.correspondingAuthors
+                      );
+                      const authorText = `${author}${corr ? '*' : ''}`;
+                      const separator =
+                        authorIdx < pub.authors.length - 1 ? ', ' : '';
+                      return (<><span class={labMember ? 'font-medium text-ink-950' : 'text-ink-600'}>{authorText}</span>{separator}</>);
+                    })}
+                  </p>
 
-                    <p class="mt-0.5 text-[14px] leading-relaxed text-ink-600">
-                      <span class="font-serif italic text-ink-700">{pub.venue}</span>{pub.venueDetail && <span class="text-ink-600 tabular-nums">{`, ${pub.venueDetail}`}</span>}{pub.indexing && <span class="text-ink-500">{` (${pub.indexing})`}</span>}{pub.award && <span class="font-medium text-brand-700">{` · ${pub.award}`}</span>}
-                    </p>
-                  </div>
-
-                  {externalHref && (
-                    <a
-                      href={externalHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center self-start shrink-0 border border-ink-300 px-2 py-0.5 text-[12px] font-medium text-ink-700 hover:border-brand-700 hover:text-brand-700 transition-colors"
-                    >
-                      {tagLabel}
-                    </a>
-                  )}
+                  <p class="mt-0.5 text-[14px] leading-relaxed text-ink-600">
+                    <span class="font-serif italic text-ink-700">{pub.venue}</span>{pub.venueDetail && <span class="text-ink-600 tabular-nums">{`, ${pub.venueDetail}`}</span>}{pub.indexing && <span class="text-ink-500">{` (${pub.indexing})`}</span>}{pub.award && <span class="font-medium text-brand-700">{` · ${pub.award}`}</span>}
+                  </p>
                 </div>
+
+                {externalHref && (
+                  <a
+                    href={externalHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center self-start shrink-0 border border-ink-300 px-2 py-0.5 text-[12px] font-medium text-ink-700 hover:border-brand-700 hover:text-brand-700 transition-colors"
+                  >
+                    {tagLabel}
+                  </a>
+                )}
               </li>
             );
           })
         }
-      </ol>
+      </ul>
     </div>
   </section>
 

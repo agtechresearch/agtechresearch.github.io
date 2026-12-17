@@ -46,31 +46,22 @@ const visualMilestones = sortedMilestones.filter(
   (m) => (m.images && m.images.length > 0) || Boolean(m.image)
 );
 
-const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
+const filterTabs: { id: FilterTabId; label: string }[] = [
   {
     id: 'all',
     label: 'All',
-    count: visualMilestones.length,
   },
   {
     id: 'field',
     label: 'Field & Robotics',
-    count: visualMilestones.filter((m) => getFilterGroup(m.category) === 'field')
-      .length,
   },
   {
     id: 'intl-conference',
     label: 'International Conferences',
-    count: visualMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'intl-conference'
-    ).length,
   },
   {
     id: 'domestic-conference',
     label: 'Domestic Conferences',
-    count: visualMilestones.filter(
-      (m) => getFilterGroup(m.category) === 'domestic-conference'
-    ).length,
   },
 ];
 ---
@@ -97,17 +88,12 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
               aria-pressed={idx === 0 ? 'true' : 'false'}
               data-gallery-tab={tab.id}
               class:list={[
-                'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 py-2.5 text-sm transition-colors cursor-pointer',
+                'inline-flex min-h-[40px] shrink-0 items-baseline border-b-2 py-2.5 text-sm transition-colors cursor-pointer',
                 idx === 0
                   ? 'border-brand-700 font-semibold text-ink-950'
                   : 'border-transparent text-ink-500 hover:text-ink-900',
               ]}
-            >
-              <span>{tab.label}</span>
-              <span class="tabular-nums text-xs text-ink-500">
-                {tab.count}
-              </span>
-            </button>
+            >{tab.label}</button>
           ))
         }
       </div>
@@ -119,19 +105,6 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     <div class="mx-auto max-w-5xl px-6 sm:px-8 space-y-12">
       <section id="gallery-visual-section" data-gallery-section="visual">
         <h2 class="sr-only">Photographic archive</h2>
-        <div class="mb-3 flex items-baseline justify-end">
-          <span
-            data-section-count
-            data-singular="event"
-            data-plural="events"
-            aria-live="polite"
-            aria-atomic="true"
-            class="text-[13px] tabular-nums text-ink-500 shrink-0"
-          >
-            {visualMilestones.length}{' '}
-            {visualMilestones.length === 1 ? 'event' : 'events'}
-          </span>
-        </div>
 
         <div class="divide-y divide-ink-200 border-t border-ink-200">
           {
@@ -187,33 +160,28 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                           </div>
                         </div>
 
-                        <div class="no-print flex items-center gap-2.5 shrink-0">
-                          <span class="text-[13px] tabular-nums text-ink-500">
-                            {photos.length} photos
-                          </span>
-                          <div
-                            data-strip-controls
-                            class="flex items-center gap-1"
+                        <div
+                          data-strip-controls
+                          class="no-print flex items-center gap-1 shrink-0"
+                        >
+                          <button
+                            type="button"
+                            data-strip-prev
+                            aria-label={`Scroll ${item.title} photographs left`}
+                            class="inline-flex h-8 items-center justify-center gap-1 border border-ink-200 bg-white px-2.5 text-xs font-medium text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                           >
-                            <button
-                              type="button"
-                              data-strip-prev
-                              aria-label={`Scroll ${item.title} photographs left`}
-                              class="inline-flex h-8 items-center justify-center gap-1 border border-ink-200 bg-white px-2.5 text-xs font-medium text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                            >
-                              <span aria-hidden="true">&larr;</span>
-                              <span class="hidden sm:inline">Previous</span>
-                            </button>
-                            <button
-                              type="button"
-                              data-strip-next
-                              aria-label={`Scroll ${item.title} photographs right`}
-                              class="inline-flex h-8 items-center justify-center gap-1 border border-ink-200 bg-white px-2.5 text-xs font-medium text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
-                            >
-                              <span class="hidden sm:inline">Next</span>
-                              <span aria-hidden="true">&rarr;</span>
-                            </button>
-                          </div>
+                            <span aria-hidden="true">&larr;</span>
+                            <span class="hidden sm:inline">Previous</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-strip-next
+                            aria-label={`Scroll ${item.title} photographs right`}
+                            class="inline-flex h-8 items-center justify-center gap-1 border border-ink-200 bg-white px-2.5 text-xs font-medium text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                          >
+                            <span class="hidden sm:inline">Next</span>
+                            <span aria-hidden="true">&rarr;</span>
+                          </button>
                         </div>
                       </div>
 
@@ -577,8 +545,8 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           const selected = b.dataset.galleryTab === activeTab;
           b.setAttribute('aria-pressed', selected ? 'true' : 'false');
           b.className = selected
-            ? 'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-brand-700 py-2.5 text-sm font-semibold text-ink-950 transition-colors cursor-pointer'
-            : 'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-2.5 text-sm text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+            ? 'inline-flex min-h-[40px] shrink-0 items-baseline border-b-2 border-brand-700 py-2.5 text-sm font-semibold text-ink-950 transition-colors cursor-pointer'
+            : 'inline-flex min-h-[40px] shrink-0 items-baseline border-b-2 border-transparent py-2.5 text-sm text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
       }
 
@@ -618,19 +586,6 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
 
           section.hidden = sectionVisible === 0;
           section.classList.toggle('hidden', sectionVisible === 0);
-
-          const countEl =
-            section.querySelector<HTMLElement>('[data-section-count]');
-          if (countEl) {
-            const singular = countEl.dataset.singular || 'item';
-            const plural = countEl.dataset.plural || 'items';
-            const nextText = `${sectionVisible} ${
-              sectionVisible === 1 ? singular : plural
-            }`;
-            if (countEl.textContent?.trim() !== nextText) {
-              countEl.textContent = nextText;
-            }
-          }
         });
 
         if (emptyState) {
