@@ -2,47 +2,22 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import FigureLightbox from '@/components/FigureLightbox.astro';
-import { siteConfig } from '@/data/site';
+import { researchThemes } from '@/data/site';
 import { projects } from '@/data/projects';
 import { getPublicImageDimensions } from '@/utils/imageMeta';
-import type { RoboticPlatform } from '@/types/content';
 
-const fieldPlatforms = siteConfig.platforms.filter(
-  (p) => p.kind !== 'simulation'
-);
-const simPlatforms = siteConfig.platforms.filter(
-  (p) => p.kind === 'simulation'
-);
-
-const platformSections = [
-  {
-    id: 'systems',
-    wrapperId: 'platforms',
-    title: 'Robots & Sensing Systems',
-    ariaPrefix: 'View larger photograph',
-    items: fieldPlatforms,
-  },
-  {
-    id: 'simulation',
-    wrapperId: undefined,
-    title: 'Simulation & Digital Twins',
-    ariaPrefix: 'View larger simulation figure',
-    items: simPlatforms,
-  },
-].filter((section) => section.items.length > 0);
+const jumpLinks = [
+  ...researchThemes.map((theme) => ({
+    href: `#${theme.id}`,
+    label: theme.jumpLabel,
+  })),
+  { href: '#projects', label: 'Research Projects' },
+];
 
 const projectGroups = [
   { title: 'Current Projects', items: projects.filter((p) => p.status === 'ongoing') },
   { title: 'Completed Projects', items: projects.filter((p) => p.status === 'completed') },
 ];
-
-const platformImagePositions: Record<string, string> = {
-  'chamdog-legged-manipulator': 'object-[center_38%]',
-  'greenhouse-uav-edge-rail': 'object-[center_85%]',
-};
-
-const getPlatformCaption = (platform: RoboticPlatform): string =>
-  platform.imageCaption || platform.name;
 ---
 
 <BaseLayout
@@ -58,191 +33,152 @@ const getPlatformCaption = (platform: RoboticPlatform): string =>
     class="no-print bg-white border-b border-ink-200"
   >
     <div class="mx-auto max-w-5xl px-6 sm:px-8 pb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] font-medium">
-      <a
-        href="#areas"
-        class="text-brand-700 hover:underline underline-offset-4"
-      >
-        Research Areas
-      </a>
-      <span class="text-ink-300" aria-hidden="true">&middot;</span>
-      <a
-        href="#systems"
-        class="text-brand-700 hover:underline underline-offset-4"
-      >
-        Robots &amp; Sensing Systems
-      </a>
-      <span class="text-ink-300" aria-hidden="true">&middot;</span>
-      <a
-        href="#simulation"
-        class="text-brand-700 hover:underline underline-offset-4"
-      >
-        Simulation &amp; Digital Twins
-      </a>
-      <span class="text-ink-300" aria-hidden="true">&middot;</span>
-      <a
-        href="#projects"
-        class="text-brand-700 hover:underline underline-offset-4"
-      >
-        Research Projects
-      </a>
+      {
+        jumpLinks.map((link, idx) => (
+          <>
+            {idx > 0 && (
+              <span class="text-ink-300" aria-hidden="true">
+                &middot;
+              </span>
+            )}
+            <a
+              href={link.href}
+              class="text-brand-700 hover:underline underline-offset-4"
+            >
+              {link.label}
+            </a>
+          </>
+        ))
+      }
     </div>
   </nav>
 
-  {/* 1. RESEARCH AREAS */}
-  <section id="areas" class="bg-white py-12 scroll-mt-24">
-    <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
-        Research Areas
-      </h2>
+  {/* 1. UNIFIED RESEARCH THEMES (ARCHITECTURE + HARDWARE + SIMULATION) */}
+  <div id="areas" class="scroll-mt-24">
+    {
+      researchThemes.map((theme, themeIdx) => {
+        const figDims = getPublicImageDimensions(theme.figure.src);
+        const isGridCover = theme.galleryLayout === 'two-col-cover';
 
-      <div class="mt-6 divide-y divide-ink-200 border-t border-ink-200">
-        {
-          siteConfig.pillars.map((pillar) => {
-            const figDims = getPublicImageDimensions(pillar.figure);
-            return (
-              <article
-                id={pillar.id}
-                class="print-avoid-break scroll-mt-24 py-10 first:pt-8 last:pb-0"
+        return (
+          <section
+            id={theme.id}
+            class:list={[
+              'bg-white py-12 scroll-mt-24',
+              themeIdx > 0 && 'border-t border-ink-200',
+            ]}
+          >
+            <div class="mx-auto max-w-5xl px-6 sm:px-8">
+              <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
+                {theme.title}
+              </h2>
+              <p class="mt-1 text-[14.5px] text-ink-500">
+                {theme.subtitle}
+              </p>
+
+              <div class="mt-4 max-w-4xl space-y-3.5 text-[15.5px] leading-[1.75] text-ink-800">
+                {theme.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+
+              <figure
+                id={theme.figure.id}
+                class="print-avoid-break mt-7 scroll-mt-24"
               >
-                <h3 class="text-[20px] font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
-                  {pillar.title}
-                </h3>
-                <p class="mt-0.5 text-[14px] text-ink-500">
-                  {pillar.subtitle}
-                </p>
-
-                <p class="mt-3 text-[15.5px] leading-[1.75] text-ink-800">
-                  {pillar.description}
-                </p>
-
-                <figure class="mt-6">
-                  <button
-                    type="button"
-                    data-fig-trigger
-                    data-fig-src={pillar.figure}
-                    data-fig-alt={pillar.figureCaption}
-                    data-fig-label={pillar.title}
-                    data-fig-title={pillar.title}
-                    data-fig-caption={pillar.figureCaption}
-                    aria-label={`View larger figure: ${pillar.title}`}
-                    class="cursor-zoom-in block w-full py-2 transition-opacity hover:opacity-90"
-                  >
-                    <img
-                      src={pillar.figure}
-                      alt=""
-                      width={figDims?.width}
-                      height={figDims?.height}
-                      class="w-full max-h-[460px] h-auto object-contain mx-auto block"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-                  <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
-                    {pillar.figureCaption}
-                  </figcaption>
-                </figure>
-              </article>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* 2. ROBOTS & SENSING SYSTEMS + 3. SIMULATION & DIGITAL TWINS */}
-  {
-    platformSections.map((section) => (
-      <section
-        id={section.id}
-        class="bg-white py-12 border-t border-ink-200 scroll-mt-24"
-      >
-        <div
-          id={section.wrapperId}
-          class="mx-auto max-w-5xl px-6 sm:px-8 scroll-mt-24"
-        >
-          <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">
-            {section.title}
-          </h2>
-
-          <div class="mt-6 divide-y divide-ink-200 border-t border-ink-200">
-            {section.items.map((platform) => {
-              const imgDims = platform.image
-                ? getPublicImageDimensions(platform.image)
-                : undefined;
-              const captionText = getPlatformCaption(platform);
-              const posClass =
-                platformImagePositions[platform.id] || 'object-center';
-
-              return (
-                <article
-                  id={platform.id}
-                  class="print-avoid-break scroll-mt-24 py-8 first:pt-6 last:pb-0 grid grid-cols-1 md:grid-cols-[280px_1fr] lg:grid-cols-[360px_1fr] gap-7 items-start"
+                <button
+                  type="button"
+                  data-fig-trigger
+                  data-fig-src={theme.figure.src}
+                  data-fig-alt={theme.figure.caption}
+                  data-fig-label={theme.title}
+                  data-fig-title={theme.figure.title}
+                  data-fig-caption={theme.figure.caption}
+                  aria-label={`View larger figure: ${theme.figure.title}`}
+                  class="cursor-zoom-in block w-full py-2 transition-opacity hover:opacity-90"
                 >
-                  {platform.image && (
-                    <figure class="w-full">
-                      <button
-                        type="button"
-                        data-fig-trigger
-                        data-fig-src={platform.image}
-                        data-fig-alt={captionText}
-                        data-fig-label={section.title}
-                        data-fig-title={platform.name}
-                        data-fig-caption={captionText}
-                        aria-label={`${section.ariaPrefix}: ${platform.name}`}
-                        class="cursor-zoom-in block w-full text-left transition-opacity hover:opacity-90"
+                  <img
+                    src={theme.figure.src}
+                    alt=""
+                    width={figDims?.width}
+                    height={figDims?.height}
+                    class="w-full max-h-[440px] h-auto object-contain mx-auto block"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </button>
+                <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                  {theme.figure.caption}
+                </figcaption>
+              </figure>
+
+              {theme.gallery && theme.gallery.length > 0 && (
+                <div
+                  id={theme.galleryWrapperId}
+                  class:list={[
+                    'mt-8 scroll-mt-24',
+                    isGridCover
+                      ? 'grid grid-cols-1 sm:grid-cols-2 gap-6'
+                      : 'space-y-8',
+                  ]}
+                >
+                  {theme.gallery.map((item) => {
+                    const itemDims = getPublicImageDimensions(item.src);
+
+                    return (
+                      <figure
+                        id={item.id}
+                        class="print-avoid-break scroll-mt-24"
                       >
-                        <img
-                          src={platform.image}
-                          alt=""
-                          width={imgDims?.width}
-                          height={imgDims?.height}
+                        <button
+                          type="button"
+                          data-fig-trigger
+                          data-fig-src={item.src}
+                          data-fig-alt={item.caption}
+                          data-fig-label={theme.title}
+                          data-fig-title={item.title}
+                          data-fig-caption={item.caption}
+                          aria-label={`View larger figure: ${item.title}`}
                           class:list={[
-                            'aspect-[16/10] w-full object-cover block rounded-none',
-                            posClass,
+                            'cursor-zoom-in block w-full transition-opacity hover:opacity-90',
+                            isGridCover ? 'text-left' : 'py-2',
                           ]}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </button>
-                      <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
-                        {captionText}
-                      </figcaption>
-                    </figure>
-                  )}
+                        >
+                          <img
+                            src={item.src}
+                            alt=""
+                            width={itemDims?.width}
+                            height={itemDims?.height}
+                            class:list={
+                              isGridCover
+                                ? [
+                                    'aspect-[16/10] w-full object-cover block rounded-none',
+                                    item.objectPosition || 'object-center',
+                                  ]
+                                : [
+                                    'w-full max-h-[400px] h-auto object-contain mx-auto block',
+                                  ]
+                            }
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </button>
+                        <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
+                          {item.caption}
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
 
-                  <div>
-                    <h3 class="text-[19px] font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
-                      {platform.name}
-                    </h3>
-                    <p class="mt-2.5 text-[15px] leading-[1.7] text-ink-700">
-                      {platform.description}
-                    </p>
-                    {platform.specs && platform.specs.length > 0 && (
-                      <ul class="mt-4 space-y-1.5 text-[14px] leading-relaxed text-ink-700">
-                        {platform.specs.slice(0, 3).map((spec) => (
-                          <li class="flex items-baseline gap-2.5">
-                            <span
-                              class="text-brand-700 shrink-0"
-                              aria-hidden="true"
-                            >
-                              &ndash;
-                            </span>
-                            <span>{spec}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    ))
-  }
-
-  {/* 4. RESEARCH PROJECTS */}
+  {/* 2. RESEARCH PROJECTS */}
   <section
     id="projects"
     class="bg-white py-12 border-t border-ink-200 scroll-mt-24"
