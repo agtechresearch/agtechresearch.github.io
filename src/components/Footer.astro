@@ -13,12 +13,12 @@ const githubOrgUrl =
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-surface-muted print:bg-white border-t border-ink-200 text-ink-600">
-  <div class="mx-auto max-w-6xl px-6 lg:px-8 py-12 lg:py-14 print:py-6">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-      {/* Left: Official Logo, Lab Name, Department & Address */}
-      <div class="lg:col-span-7 space-y-3">
-        <a href="/" class="inline-flex items-center gap-3">
+<footer class="bg-[#FAFAFB] print:bg-white border-t border-ink-200 text-ink-600">
+  <div class="mx-auto max-w-5xl px-6 sm:px-8 py-12 lg:py-14 print:py-6">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      {/* Left: Lab Identity, Department, Address & Contact Links */}
+      <div class="space-y-3 max-w-xl">
+        <a href="/" class="inline-flex items-center gap-2.5">
           <img
             src="/images/logo/logo-mark-light.png"
             alt=""
@@ -27,9 +27,9 @@ const year = new Date().getFullYear();
             height="28"
             loading="lazy"
             decoding="async"
-            class="h-7 w-auto object-contain"
+            class="h-6 w-auto object-contain"
           />
-          <span class="font-serif text-[17px] font-medium tracking-[-0.01em] text-ink-950">
+          <span class="font-sans text-[16.5px] font-semibold tracking-[-0.015em] text-ink-950">
             AgTech Research Lab
           </span>
         </a>
@@ -42,54 +42,74 @@ const year = new Date().getFullYear();
             Chungmugwan Room 502B, 209 Neungdong-ro, Gwangjin-gu, Seoul 05006, Republic of Korea
           </p>
         </div>
+
+        <div class="pt-0.5 space-y-1.5 text-[13.5px]">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans tabular-nums text-ink-700">
+            <a
+              href={`mailto:${email}`}
+              class="hover:text-brand-700 transition-colors"
+            >
+              {email}
+            </a>
+            <span class="hidden min-[360px]:inline text-ink-300" aria-hidden="true">&middot;</span>
+            <a
+              href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+              class="hover:text-brand-700 transition-colors"
+            >
+              {phone}
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ink-600">
+            <a
+              href={googleScholarUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-700 transition-colors"
+            >
+              Google Scholar
+            </a>
+            <span class="text-ink-300" aria-hidden="true">&middot;</span>
+            <a
+              href={orcidUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-700 transition-colors"
+            >
+              ORCID
+            </a>
+            <span class="text-ink-300" aria-hidden="true">&middot;</span>
+            <a
+              href={githubOrgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-brand-700 transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Right: Contact & Academic Profiles */}
-      <div class="lg:col-span-5 flex flex-col lg:items-end justify-start space-y-2.5 lg:pt-1">
-        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans tabular-nums text-[13.5px] text-ink-700">
-          <a
-            href={`mailto:${email}`}
-            class="hover:text-brand-700 transition-colors"
-          >
-            {email}
-          </a>
-          <span class="hidden min-[360px]:inline text-ink-300" aria-hidden="true">&middot;</span>
-          <a
-            href={`tel:${phone.replace(/[^+\d]/g, '')}`}
-            class="hover:text-brand-700 transition-colors"
-          >
-            {phone}
-          </a>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13.5px] text-ink-600">
-          <a
-            href={googleScholarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-brand-700 transition-colors"
-          >
-            Google Scholar
-          </a>
-          <span class="text-ink-300" aria-hidden="true">&middot;</span>
-          <a
-            href={orcidUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-brand-700 transition-colors"
-          >
-            ORCID
-          </a>
-          <span class="text-ink-300" aria-hidden="true">&middot;</span>
-          <a
-            href={githubOrgUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-brand-700 transition-colors"
-          >
-            GitHub
-          </a>
-        </div>
+      {/* Right: Official Sejong University Signature */}
+      <div class="shrink-0 lg:pt-1">
+        <a
+          href="https://www.sejong.ac.kr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Sejong University"
+          class="inline-block opacity-95 hover:opacity-100 transition-opacity"
+        >
+          <img
+            src="/images/logo/sejong-signature-en.svg"
+            alt="Sejong University"
+            width="425"
+            height="56"
+            loading="lazy"
+            decoding="async"
+            class="h-8 sm:h-9 w-auto"
+          />
+        </a>
       </div>
     </div>
 

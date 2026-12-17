@@ -4,41 +4,46 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#FAFAF6',
+        paper: '#FFFFFF',
         surface: {
           DEFAULT: '#FFFFFF',
-          muted: '#F1F3ED',
+          muted: '#F6F7F9',
+          subtle: '#FBFCFD',
         },
         ink: {
-          50: '#F1F3ED',
-          100: '#E3E7DF',
-          200: '#D3DAD0',
-          300: '#A6B2A5',
-          400: '#7A867B',
-          500: '#606A61', // #FAFAF6 대비 5.38:1 (AA 통과)
-          600: '#4B574E',
-          700: '#39433D', // 9.82:1
-          800: '#212922', // 14.29:1 (본문 기본)
-          900: '#1C251F',
-          950: '#18211C', // 16+:1 (헤딩)
+          50: '#F9FAFB',
+          100: '#F3F4F6',
+          200: '#E5E7EB',
+          300: '#CBD5E1',
+          400: '#94A3B8',
+          500: '#64748B',
+          600: '#4B5563',
+          700: '#374151',
+          800: '#27303F',
+          900: '#1F2937',
+          950: '#111827',
         },
         brand: {
-          50: '#F0F6F0',
-          100: '#E4EFE6',
-          200: '#C7DECF',
-          300: '#9AC5AA',
-          400: '#70A889',
-          500: '#478969',
-          600: '#326F55',
-          700: '#235D49', // #FAFAF6 대비 7.34:1 (차분한 보태니컬 파인 그린 링크/강조)
-          800: '#174331', // hover
-          900: '#113426',
+          50: '#FFF7F8',
+          100: '#FCEEEF',
+          200: '#F3D0D8',
+          300: '#E5A3B2',
+          400: '#D86C84',
+          500: '#CC2D4F',
+          600: '#C3002F',
+          700: '#9E0025',
+          800: '#85001F',
+          900: '#6B0018',
         },
-        viewer: '#151B18',
+        sejong: {
+          crimson: '#C3002F',
+          slate: '#344456',
+        },
+        viewer: '#0F1419',
       },
       fontFamily: {
-        sans: ['"Source Sans 3"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['"Source Serif 4"', 'Georgia', '"Times New Roman"', 'serif'],
+        sans: ['"IBM Plex Sans"', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['"Source Serif 4"', '"Noto Sans KR"', 'Georgia', 'serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
     },

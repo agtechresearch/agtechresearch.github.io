@@ -11,12 +11,12 @@
   }
 
   body {
-    @apply bg-paper font-sans text-base sm:text-[16.5px] text-ink-800 antialiased;
+    @apply bg-paper font-sans text-base text-ink-800 antialiased;
   }
 
   h1,
   h2 {
-    @apply font-serif font-medium text-ink-950;
+    @apply font-sans font-semibold tracking-[-0.015em] text-ink-950;
   }
 
   ::selection {
@@ -38,7 +38,7 @@
 
 @layer components {
   .container-lab {
-    @apply mx-auto max-w-6xl px-6 lg:px-8;
+    @apply mx-auto max-w-5xl px-6 sm:px-8;
   }
 }
 
@@ -87,7 +87,7 @@ details > summary::-webkit-details-marker {
   html,
   body {
     background: #ffffff !important;
-    color: #18211c !important;
+    color: #111827 !important;
     font-size: 10.5pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -129,17 +129,17 @@ details > summary::-webkit-details-marker {
   h4 {
     break-after: avoid;
     page-break-after: avoid;
-    color: #18211c !important;
+    color: #111827 !important;
   }
 
   .text-ink-500,
   .text-ink-600,
   .text-ink-700 {
-    color: #212922 !important;
+    color: #27303f !important;
   }
 
   .text-brand-700 {
-    color: #1c251f !important;
+    color: #1f2937 !important;
   }
 
   .bg-paper {
@@ -149,7 +149,8 @@ details > summary::-webkit-details-marker {
   .bg-ink-50,
   .bg-ink-50\/60,
   .bg-ink-100,
-  .bg-surface-muted {
+  .bg-surface-muted,
+  .bg-surface-subtle {
     background-color: transparent !important;
   }
 
@@ -157,6 +158,6 @@ details > summary::-webkit-details-marker {
   .border-ink-200,
   .border-ink-200\/80,
   .border-ink-300 {
-    border-color: #a6b2a5 !important;
+    border-color: #cbd5e1 !important;
   }
 }
