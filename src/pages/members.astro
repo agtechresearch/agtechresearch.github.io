@@ -49,19 +49,17 @@ const honorMilestones = milestones
   .sort((a, b) => b.date.localeCompare(a.date));
 
 const navItems = [
-  { href: '#pi', id: 'pi', label: 'Faculty', count: 1 },
+  { href: '#pi', id: 'pi', label: 'Faculty' },
   ...groupedMembers.map((g) => ({
     href: `#${g.id}`,
     id: g.id,
     label: g.navLabel,
-    count: g.items.length,
   })),
-  { href: '#alumni', id: 'alumni', label: 'Alumni', count: alumni.length },
+  { href: '#alumni', id: 'alumni', label: 'Alumni' },
   {
     href: '#honors',
     id: 'honors',
     label: 'Awards & Scholarships',
-    count: honorMilestones.length,
   },
 ];
 
@@ -195,11 +193,8 @@ function getMemberLinkEntries(links?: Member['links']): {
           navItems.map((item) => (
             <a
               href={item.href}
-              class="inline-flex shrink-0 items-baseline gap-1.5 py-1.5 text-sm text-ink-600 transition-colors hover:text-ink-950"
-            >
-              <span>{item.label}</span>
-              <span class="tabular-nums text-xs text-ink-500">{item.count}</span>
-            </a>
+              class="inline-flex shrink-0 items-baseline py-1.5 text-sm text-ink-600 transition-colors hover:text-ink-950"
+            >{item.label}</a>
           ))
         }
       </div>
@@ -211,7 +206,7 @@ function getMemberLinkEntries(links?: Member['links']): {
     <div class="mx-auto max-w-5xl px-6 sm:px-8 space-y-14 lg:space-y-16">
       {/* 1. Faculty (#pi) */}
       <section id="pi" data-member-section="pi" class="scroll-mt-24">
-        <div class="mb-7 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+        <div class="mb-7 border-b border-ink-900/15 pb-2">
           <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">Faculty</h2>
         </div>
 
@@ -345,9 +340,8 @@ function getMemberLinkEntries(links?: Member['links']): {
             data-member-section={group.id}
             class="scroll-mt-24"
           >
-            <div class="mb-7 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+            <div class="mb-7 border-b border-ink-900/15 pb-2">
               <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">{group.title}</h2>
-              <span class="text-sm tabular-nums text-ink-500">{group.items.length}</span>
             </div>
 
             {group.items.length > 0 ? (
@@ -512,9 +506,8 @@ function getMemberLinkEntries(links?: Member['links']): {
         data-member-section="alumni"
         class="scroll-mt-24"
       >
-        <div class="mb-7 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+        <div class="mb-7 border-b border-ink-900/15 pb-2">
           <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">Alumni</h2>
-          <span class="text-sm tabular-nums text-ink-500">{alumni.length}</span>
         </div>
 
         <div class="divide-y divide-ink-200 border-b border-ink-200">
@@ -597,9 +590,8 @@ function getMemberLinkEntries(links?: Member['links']): {
         data-member-section="honors"
         class="scroll-mt-24"
       >
-        <div class="mb-6 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+        <div class="mb-6 border-b border-ink-900/15 pb-2">
           <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">Awards &amp; Scholarships</h2>
-          <span class="text-sm tabular-nums text-ink-500">{honorMilestones.length}</span>
         </div>
 
         <div class="divide-y divide-ink-200 border-b border-ink-200">

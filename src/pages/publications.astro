@@ -26,24 +26,11 @@ const getScope = (pub: Publication): 'international' | 'domestic' =>
     : 'international';
 
 const totalCount = sortedPublications.length;
-const journalAndPreprintCount = sortedPublications.filter((p) => {
-  const f = getFormat(p);
-  return f === 'journal' || f === 'preprint';
-}).length;
-const proceedingsAndWorkshopCount = sortedPublications.filter((p) => {
-  const f = getFormat(p);
-  return f === 'proceedings' || f === 'workshop';
-}).length;
-const presentationCount = sortedPublications.filter((p) => {
-  const f = getFormat(p);
-  return f === 'oral' || f === 'poster';
-}).length;
 
 const patentMilestones = milestones
   .filter((m) => m.category === 'Patent & Tech Transfer')
   .sort((a, b) => b.date.localeCompare(a.date));
-const patentCount = patentMilestones.length;
-const allOutputsCount = totalCount + patentCount;
+const allOutputsCount = totalCount + patentMilestones.length;
 
 function isTechTransfer(item: MilestoneItem): boolean {
   return (
@@ -57,7 +44,6 @@ const years = [...new Set(sortedPublications.map((p) => p.year))].sort(
   (a, b) => b - a
 );
 
-let runningPubIndex = 0;
 const publicationsByYear = years.map((year) => {
   const yearItems = sortedPublications.filter((p) => p.year === year);
   const subgroups = [
@@ -85,37 +71,22 @@ const publicationsByYear = years.map((year) => {
         return f === 'oral' || f === 'poster';
       }),
     },
-  ].map((sg) => ({
-    ...sg,
-    numberedItems: sg.items.map((pub) => {
-      runningPubIndex += 1;
-      return { pub, index: runningPubIndex };
-    }),
-  }));
+  ];
 
   return {
     year,
-    total: yearItems.length,
     subgroups,
   };
 });
 
 const projectMap = new Map(projects.map((project) => [project.id, project]));
 
-const formatTabs: { id: string; label: string; count: number }[] = [
-  { id: 'all', label: 'All', count: allOutputsCount },
-  {
-    id: 'journal',
-    label: 'Journals & Preprints',
-    count: journalAndPreprintCount,
-  },
-  {
-    id: 'proceedings',
-    label: 'Proceedings & Workshops',
-    count: proceedingsAndWorkshopCount,
-  },
-  { id: 'presentations', label: 'Presentations', count: presentationCount },
-  { id: 'patent', label: 'Patents & Transfers', count: patentCount },
+const formatTabs: { id: string; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'journal', label: 'Journals & Preprints' },
+  { id: 'proceedings', label: 'Proceedings & Workshops' },
+  { id: 'presentations', label: 'Presentations' },
+  { id: 'patent', label: 'Patents & Transfers' },
 ];
 
 const scopeOptions: { id: string; label: string }[] = [
@@ -234,15 +205,12 @@ function buildBibtex(pub: Publication): string {
                   data-pub-format-tab={tab.id}
                   data-format-btn={tab.id}
                   class:list={[
-                    'pub-format-tab inline-flex items-baseline gap-1 py-1 text-sm border-b-2 transition-colors cursor-pointer',
+                    'pub-format-tab inline-flex items-baseline py-1 text-sm border-b-2 transition-colors cursor-pointer',
                     idx === 0
                       ? 'border-brand-700 font-semibold text-ink-950'
                       : 'border-transparent text-ink-500 hover:text-ink-950',
                   ]}
-                >
-                  <span>{tab.label}</span>
-                  <span class="tabular-nums text-xs text-ink-500">{tab.count}</span>
-                </button>
+                >{tab.label}</button>
               ))
             }
           </div>
@@ -294,11 +262,7 @@ function buildBibtex(pub: Publication): string {
             }
           </div>
 
-          <p class="tabular-nums text-ink-500">
-            <span id="pub-visible-summary">{`${allOutputsCount} entries`}</span>
-            <span class="mx-1.5 text-ink-300" aria-hidden="true">&middot;</span>
-            <span>* Corresponding author</span>
-          </p>
+          <p class="text-ink-500">* Corresponding author</p>
         </div>
       </div>
 
@@ -329,35 +293,27 @@ function buildBibtex(pub: Publication): string {
       {/* Full-Width Year Sections */}
       <div id="pub-year-groups" class="space-y-14">
         {
-          publicationsByYear.map(({ year, total, subgroups }) => (
+          publicationsByYear.map(({ year, subgroups }) => (
             <section
               id={`year-${year}`}
               data-year-section={year}
               class="scroll-mt-24"
             >
-              <div class="mb-5 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+              <div class="mb-5 border-b border-ink-900/15 pb-2">
                 <h2 class="text-[22px] font-bold tracking-[-0.015em] tabular-nums text-ink-950">{year}</h2>
-                <p class="text-[13.5px] tabular-nums text-ink-500">
-                  <span data-year-count>{total}</span>{' '}
-                  <span data-year-label>{total === 1 ? 'entry' : 'entries'}</span>
-                </p>
               </div>
 
               <div class="space-y-8">
                 {subgroups.map(
                   (subgroup) =>
-                    subgroup.numberedItems.length > 0 && (
+                    subgroup.items.length > 0 && (
                       <div data-pub-subgroup={subgroup.id}>
-                        <div class="mb-1 flex items-baseline justify-between border-b border-ink-200 pb-1.5">
+                        <div class="mb-1 border-b border-ink-200 pb-1.5">
                           <h3 class="text-[14.5px] font-semibold tracking-[-0.01em] text-ink-800">{subgroup.heading}</h3>
-                          <span
-                            data-subgroup-count
-                            class="text-[13px] tabular-nums text-ink-500"
-                          >{subgroup.numberedItems.length}</span>
                         </div>
 
                         <div>
-                          {subgroup.numberedItems.map(({ pub, index: itemIndex }) => {
+                          {subgroup.items.map((pub) => {
                             const fmt = getFormat(pub);
                             const scope = getScope(pub);
                             const primaryHref = pub.doi
@@ -394,14 +350,9 @@ function buildBibtex(pub: Publication): string {
                                 data-format={fmt}
                                 data-scope={scope}
                                 data-search={searchableText}
-                                class="print-avoid-break scroll-mt-24 flex items-baseline gap-2.5 py-3.5 border-b border-ink-100 last:border-b-0"
+                                class="print-avoid-break scroll-mt-24 py-3.5 border-b border-ink-100 last:border-b-0"
                               >
-                                <span
-                                  data-pub-index
-                                  class="w-9 shrink-0 tabular-nums text-[13.5px] text-ink-500 select-none"
-                                >{`[${itemIndex}]`}</span>
-
-                                <div class="min-w-0 flex-1">
+                                <div class="min-w-0">
                                   <h4 class="text-[16px] sm:text-[16.5px] font-semibold leading-snug text-ink-950">
                                     {primaryHref ? (
                                       <a
@@ -514,17 +465,13 @@ function buildBibtex(pub: Publication): string {
         data-patent-section
         class="mt-14 scroll-mt-24"
       >
-        <div class="mb-5 flex items-baseline justify-between border-b border-ink-900/15 pb-2">
+        <div class="mb-5 border-b border-ink-900/15 pb-2">
           <h2 class="text-[22px] font-bold tracking-[-0.015em] text-ink-950">Patents &amp; Tech Transfer</h2>
-          <p class="text-[13.5px] tabular-nums text-ink-500">
-            <span data-patent-count>{patentCount}</span>{' '}
-            <span data-patent-label>{patentCount === 1 ? 'record' : 'records'}</span>
-          </p>
         </div>
 
         <div>
           {
-            patentMilestones.map((item, idx) => {
+            patentMilestones.map((item) => {
               const transfer = isTechTransfer(item);
               const kindLabel = transfer ? 'Technology transfer' : 'Patent application';
               const searchableText = [
@@ -549,14 +496,9 @@ function buildBibtex(pub: Publication): string {
                   data-patent-card
                   data-scope="domestic"
                   data-search={searchableText}
-                  class="print-avoid-break scroll-mt-24 flex items-baseline gap-2.5 py-3.5 border-b border-ink-100 last:border-b-0"
+                  class="print-avoid-break scroll-mt-24 py-3.5 border-b border-ink-100 last:border-b-0"
                 >
-                  <span
-                    data-patent-index
-                    class="w-9 shrink-0 tabular-nums text-[13.5px] text-ink-500 select-none"
-                  >{`[${idx + 1}]`}</span>
-
-                  <div class="min-w-0 flex-1">
+                  <div class="min-w-0">
                     <p class="text-[13px] tabular-nums text-ink-500">
                       <span>{item.date}</span>
                       <span class="text-ink-300" aria-hidden="true"> &middot; </span>
@@ -632,8 +574,6 @@ function buildBibtex(pub: Publication): string {
         document.querySelector<HTMLElement>('#pub-empty-state');
       const filterStatusEl =
         document.querySelector<HTMLElement>('#pub-filter-status');
-      const visibleSummaryEl =
-        document.querySelector<HTMLElement>('#pub-visible-summary');
       const yearSections =
         document.querySelectorAll<HTMLElement>('[data-year-section]');
       const cards = document.querySelectorAll<HTMLElement>('[data-pub-card]');
@@ -641,10 +581,6 @@ function buildBibtex(pub: Publication): string {
         document.querySelector<HTMLElement>('[data-patent-section]');
       const patentCards =
         document.querySelectorAll<HTMLElement>('[data-patent-card]');
-      const patentCountEl =
-        patentSection?.querySelector<HTMLElement>('[data-patent-count]');
-      const patentLabelEl =
-        patentSection?.querySelector<HTMLElement>('[data-patent-label]');
       const toast = document.querySelector<HTMLElement>('#bibtex-toast');
 
       if (!cards.length && !patentCards.length) return;
@@ -756,8 +692,8 @@ function buildBibtex(pub: Publication): string {
           const isSelected = btn.dataset.formatBtn === activeFormat;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-format-tab inline-flex items-baseline gap-1 py-1 text-sm border-b-2 border-brand-700 font-semibold text-ink-950 transition-colors cursor-pointer'
-            : 'pub-format-tab inline-flex items-baseline gap-1 py-1 text-sm border-b-2 border-transparent text-ink-500 transition-colors hover:text-ink-950 cursor-pointer';
+            ? 'pub-format-tab inline-flex items-baseline py-1 text-sm border-b-2 border-brand-700 font-semibold text-ink-950 transition-colors cursor-pointer'
+            : 'pub-format-tab inline-flex items-baseline py-1 text-sm border-b-2 border-transparent text-ink-500 transition-colors hover:text-ink-950 cursor-pointer';
         });
 
         scopeButtons.forEach((btn) => {
@@ -777,7 +713,6 @@ function buildBibtex(pub: Publication): string {
           .filter(Boolean);
         let totalVisible = 0;
         let visibleYearIndex = 0;
-        let visiblePubSeq = 0;
 
         yearSections.forEach((section) => {
           let yearVisible = 0;
@@ -823,15 +758,10 @@ function buildBibtex(pub: Publication): string {
                 subVisible += 1;
                 yearVisible += 1;
                 totalVisible += 1;
-                visiblePubSeq += 1;
-                const idxEl = card.querySelector<HTMLElement>('[data-pub-index]');
-                if (idxEl) idxEl.textContent = `[${visiblePubSeq}]`;
               }
             });
 
             sub.classList.toggle('hidden', subVisible === 0);
-            const subCount = sub.querySelector('[data-subgroup-count]');
-            if (subCount) subCount.textContent = String(subVisible);
           });
 
           const hasVisibleInYear = yearVisible > 0;
@@ -841,14 +771,6 @@ function buildBibtex(pub: Publication): string {
           if (hasVisibleInYear) {
             visibleYearIndex += 1;
           }
-
-          const countEl =
-            section.querySelector<HTMLElement>('[data-year-count]');
-          const labelEl =
-            section.querySelector<HTMLElement>('[data-year-label]');
-          if (countEl) countEl.textContent = String(yearVisible);
-          if (labelEl)
-            labelEl.textContent = yearVisible === 1 ? 'entry' : 'entries';
         });
 
         const allowPatentFormat =
@@ -870,9 +792,6 @@ function buildBibtex(pub: Publication): string {
           if (isVisible) {
             patentVisible += 1;
             totalVisible += 1;
-            const idxEl =
-              card.querySelector<HTMLElement>('[data-patent-index]');
-            if (idxEl) idxEl.textContent = `[${patentVisible}]`;
           }
         });
 
@@ -886,23 +805,10 @@ function buildBibtex(pub: Publication): string {
             patentSection.classList.toggle('mt-0', isFirstVisible);
             patentSection.classList.toggle('mt-14', !isFirstVisible);
           }
-
-          if (patentCountEl) patentCountEl.textContent = String(patentVisible);
-          if (patentLabelEl) {
-            patentLabelEl.textContent =
-              patentVisible === 1 ? 'record' : 'records';
-          }
         }
 
         clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
         emptyStateEl?.classList.toggle('hidden', totalVisible > 0);
-
-        if (visibleSummaryEl) {
-          visibleSummaryEl.textContent =
-            totalVisible === totalRecordsCount
-              ? `${totalRecordsCount} ${totalRecordsCount === 1 ? 'entry' : 'entries'}`
-              : `${totalVisible} of ${totalRecordsCount} ${totalRecordsCount === 1 ? 'entry' : 'entries'}`;
-        }
 
         if (filterStatusEl) {
           const nextStatus =

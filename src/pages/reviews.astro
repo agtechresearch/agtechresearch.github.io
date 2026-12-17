@@ -20,39 +20,27 @@ const topics = [
   ),
 ].sort((a, b) => a.localeCompare(b));
 
-const paperCount = sortedReviews.filter((r) => r.category === 'paper').length;
-const thesisCount = sortedReviews.filter((r) => r.category === 'thesis').length;
-const seminarCount = sortedReviews.filter(
-  (r) => r.category === 'seminar'
-).length;
+const reviewsByYear = years.map((year) => ({
+  year,
+  items: sortedReviews.filter((r) => r.year === year),
+}));
 
-const reviewsByYear = years.map((year) => {
-  const items = sortedReviews.filter((r) => r.year === year);
-  return {
-    year,
-    total: items.length,
-    items,
-  };
-});
-
-const yearTabs: { id: string; label: string; count: number }[] = [
-  { id: 'all', label: 'All', count: totalCount },
-  ...reviewsByYear.map(({ year, total }) => ({
+const yearTabs: { id: string; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...reviewsByYear.map(({ year }) => ({
     id: String(year),
     label: String(year),
-    count: total,
   })),
 ];
 
 const categoryOptions: {
   id: 'all' | PaperReviewCategory;
   label: string;
-  count: number;
 }[] = [
-  { id: 'all', label: 'All', count: totalCount },
-  { id: 'paper', label: 'Papers', count: paperCount },
-  { id: 'thesis', label: 'Theses', count: thesisCount },
-  { id: 'seminar', label: 'Seminars & Courses', count: seminarCount },
+  { id: 'all', label: 'All' },
+  { id: 'paper', label: 'Papers' },
+  { id: 'thesis', label: 'Theses' },
+  { id: 'seminar', label: 'Seminars & Courses' },
 ];
 
 function normalizeSearchText(value: string): string {
@@ -88,16 +76,13 @@ function normalizeSearchText(value: string): string {
                   aria-pressed={idx === 0 ? 'true' : 'false'}
                   data-year-btn={tab.id}
                   class:list={[
-                    'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 px-1 py-1.5 text-[13.5px] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                    'inline-flex min-h-[36px] shrink-0 items-baseline border-b-2 px-1 py-1.5 text-[13.5px] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
                     idx === 0
                       ? 'border-brand-700 font-semibold text-ink-950'
                       : 'border-transparent text-ink-500 hover:text-ink-900',
                   ]}
                 >
                   <span>{tab.label}</span>
-                  <span class="tabular-nums text-[11.5px] text-ink-500">
-                    {tab.count}
-                  </span>
                 </button>
               ))
             }
@@ -143,7 +128,7 @@ function normalizeSearchText(value: string): string {
         </div>
 
         {/* Secondary Lightweight Category Filter Strip */}
-        <div class="mt-2.5 pt-2.5 border-t border-ink-100 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-ink-500">
+        <div class="mt-2.5 pt-2.5 border-t border-ink-100 flex flex-wrap items-center gap-2 text-[12.5px] text-ink-500">
           <div
             class="flex flex-wrap items-center gap-x-1 gap-y-1"
             role="group"
@@ -163,25 +148,18 @@ function normalizeSearchText(value: string): string {
                     data-category-btn={opt.id}
                     aria-pressed={idx === 0 ? 'true' : 'false'}
                     class:list={[
-                      'inline-flex items-baseline gap-1 px-1 py-0.5 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                      'inline-flex items-baseline px-1 py-0.5 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
                       idx === 0
                         ? 'font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4'
                         : 'text-ink-500 hover:text-ink-950',
                     ]}
                   >
                     <span>{opt.label}</span>
-                    <span class="tabular-nums text-[11px] text-ink-500">
-                      {opt.count}
-                    </span>
                   </button>
                 </>
               ))
             }
           </div>
-
-          <p class="tabular-nums text-ink-500">
-            <span id="review-visible-summary">{`${totalCount} entries`}</span>
-          </p>
         </div>
       </div>
     </div>
@@ -223,23 +201,17 @@ function normalizeSearchText(value: string): string {
       {/* Year Sections */}
       <div id="review-year-groups" class="space-y-10">
         {
-          reviewsByYear.map(({ year, total, items }) => (
+          reviewsByYear.map(({ year, items }) => (
             <section
               id={`year-${year}`}
               data-year-section={year}
               class="scroll-mt-24"
             >
               {/* Full-Width Year Heading */}
-              <div class="flex items-baseline justify-between border-b border-ink-900 pb-2">
+              <div class="border-b border-ink-900 pb-2">
                 <h2 class="text-[22px] font-bold tracking-[-0.015em] tabular-nums text-ink-950">
                   {year}
                 </h2>
-                <p class="text-[13px] tabular-nums text-ink-500">
-                  <span data-year-count>{total}</span>{' '}
-                  <span data-year-label>
-                    {total === 1 ? 'entry' : 'entries'}
-                  </span>
-                </p>
               </div>
 
               {/* Desktop Seminar Table Column Header */}
@@ -393,9 +365,6 @@ function normalizeSearchText(value: string): string {
       );
       const emptyStateEl =
         document.querySelector<HTMLElement>('#review-empty-state');
-      const visibleSummaryEl = document.querySelector<HTMLElement>(
-        '#review-visible-summary'
-      );
       const filterStatusEl = document.querySelector<HTMLElement>(
         '#review-filter-status'
       );
@@ -495,16 +464,16 @@ function normalizeSearchText(value: string): string {
           const isSelected = btn.dataset.yearBtn === activeYear;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 border-brand-700 px-1 py-1.5 text-[13.5px] font-semibold text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
-            : 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 border-transparent px-1 py-1.5 text-[13.5px] text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
+            ? 'inline-flex min-h-[36px] shrink-0 items-baseline border-b-2 border-brand-700 px-1 py-1.5 text-[13.5px] font-semibold text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
+            : 'inline-flex min-h-[36px] shrink-0 items-baseline border-b-2 border-transparent px-1 py-1.5 text-[13.5px] text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
         });
 
         categoryButtons.forEach((btn) => {
           const isSelected = btn.dataset.categoryBtn === activeCategory;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'inline-flex items-baseline gap-1 px-1 py-0.5 font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
-            : 'inline-flex items-baseline gap-1 px-1 py-0.5 text-ink-500 hover:text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]';
+            ? 'inline-flex items-baseline px-1 py-0.5 font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
+            : 'inline-flex items-baseline px-1 py-0.5 text-ink-500 hover:text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]';
         });
       }
 
@@ -551,28 +520,12 @@ function normalizeSearchText(value: string): string {
           const hasVisibleInYear = yearVisible > 0;
           section.hidden = !hasVisibleInYear;
           section.classList.toggle('hidden', !hasVisibleInYear);
-
-          const countEl =
-            section.querySelector<HTMLElement>('[data-year-count]');
-          const labelEl =
-            section.querySelector<HTMLElement>('[data-year-label]');
-          if (countEl) countEl.textContent = String(yearVisible);
-          if (labelEl) {
-            labelEl.textContent = yearVisible === 1 ? 'entry' : 'entries';
-          }
         });
 
         clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
         if (emptyStateEl) {
           emptyStateEl.hidden = totalVisible > 0;
           emptyStateEl.classList.toggle('hidden', totalVisible > 0);
-        }
-
-        if (visibleSummaryEl) {
-          visibleSummaryEl.textContent =
-            totalVisible === rows.length
-              ? `${totalVisible} ${totalVisible === 1 ? 'entry' : 'entries'}`
-              : `${totalVisible} of ${rows.length} entries`;
         }
 
         if (filterStatusEl) {
