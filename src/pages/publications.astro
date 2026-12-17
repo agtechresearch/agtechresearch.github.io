@@ -64,8 +64,6 @@ function isTechTransfer(item: MilestoneItem): boolean {
 const years = [...new Set(sortedPublications.map((p) => p.year))].sort(
   (a, b) => b - a
 );
-const minYear = years.length > 0 ? years[years.length - 1] : 2022;
-const maxYear = years.length > 0 ? years[0] : 2026;
 
 const publicationsByYear = years.map((year) => {
   const yearItems = sortedPublications.filter((p) => p.year === year);
@@ -76,8 +74,6 @@ const publicationsByYear = years.map((year) => {
       {
         id: 'journals',
         heading: 'Journal Articles & Preprints',
-        headerBorderClass: 'border-b border-ink-300 pb-2',
-        headingColorClass: 'text-brand-700',
         items: yearItems.filter((p) => {
           const f = getFormat(p);
           return f === 'journal' || f === 'preprint';
@@ -85,9 +81,7 @@ const publicationsByYear = years.map((year) => {
       },
       {
         id: 'proceedings',
-        heading: 'Conference Proceedings & Workshop Papers',
-        headerBorderClass: 'border-b border-ink-200 pb-2',
-        headingColorClass: 'text-brand-700',
+        heading: 'Conference & Workshop Papers',
         items: yearItems.filter((p) => {
           const f = getFormat(p);
           return f === 'workshop' || f === 'proceedings';
@@ -95,9 +89,7 @@ const publicationsByYear = years.map((year) => {
       },
       {
         id: 'presentations',
-        heading: 'Conference Presentations — Oral & Poster',
-        headerBorderClass: 'border-b border-ink-200 pb-2',
-        headingColorClass: 'text-ink-600',
+        heading: 'Conference Presentations',
         items: yearItems.filter((p) => {
           const f = getFormat(p);
           return f === 'oral' || f === 'poster';
@@ -126,26 +118,6 @@ const scopeOptions: { id: string; label: string }[] = [
   { id: 'international', label: 'International' },
   { id: 'domestic', label: 'Domestic' },
 ];
-
-function getFormatMicroLabel(fmt: PresentationFormat): {
-  text: string;
-  colorClass: string;
-} {
-  switch (fmt) {
-    case 'journal':
-      return { text: 'JOURNAL', colorClass: 'text-brand-700' };
-    case 'workshop':
-      return { text: 'WORKSHOP', colorClass: 'text-brand-700' };
-    case 'proceedings':
-      return { text: 'PROCEEDINGS', colorClass: 'text-ink-600' };
-    case 'preprint':
-      return { text: 'PREPRINT', colorClass: 'text-ink-600' };
-    case 'oral':
-      return { text: 'ORAL', colorClass: 'text-brand-700' };
-    case 'poster':
-      return { text: 'POSTER', colorClass: 'text-ink-600' };
-  }
-}
 
 function cleanAuthorDisplay(name: string): string {
   return name.replace(/\*+$/, '').trim();
@@ -230,26 +202,14 @@ function buildBibtex(pub: Publication): string {
 ---
 
 <BaseLayout
-  title="Publications & Presentations"
-  description="Peer-reviewed journal articles, workshop papers, full conference proceedings, preprints, and international and domestic conference presentations from AgTech Research Lab, Sejong University."
+  title="Publications"
+  description="Journal articles, conference and workshop papers, presentations, preprints, patent applications, and technology transfer records from the AgTech Research Lab at Sejong University."
   currentPath="/publications/"
 >
   <PageHeader title="Publications" />
 
-  {/* Single-Line Plain Monospace Summary */}
-  <div class="border-b border-ink-200 bg-ink-50/60">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <p class="font-mono text-xs tabular-nums text-ink-600">
-        {allOutputsCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} proceedings papers &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations &middot; {patentCount} {patentCount === 1 ? 'patent & tech transfer' : 'patents & tech transfers'}
-      </p>
-      <p class="font-mono text-[11px] text-ink-500">
-        * Corresponding author
-      </p>
-    </div>
-  </div>
-
   {/* Non-Sticky Slim Underline Filter & Search Control Bar */}
-  <div id="pub-controls" class="no-print border-b border-ink-200 bg-white">
+  <div id="pub-controls" class="no-print border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         {/* Left: Underline Format Tabs */}
@@ -266,14 +226,14 @@ function buildBibtex(pub: Publication): string {
                 data-pub-format-tab={tab.id}
                 data-format-btn={tab.id}
                 class:list={[
-                  'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer',
+                  'pub-format-tab inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-sm transition-colors cursor-pointer',
                   idx === 0
-                    ? 'border-ink-950 font-medium text-ink-950'
+                    ? 'border-brand-700 font-semibold text-ink-950'
                     : 'border-transparent text-ink-500 hover:text-ink-900',
                 ]}
               >
                 <span>{tab.label}</span>
-                <span class="font-mono text-xs tabular-nums text-ink-500">
+                <span class="tabular-nums text-xs text-ink-500">
                   {tab.count}
                 </span>
               </button>
@@ -284,7 +244,7 @@ function buildBibtex(pub: Publication): string {
         {/* Right: Simple Scope Text Toggle + Minimal Bottom-Border Search */}
         <div class="flex flex-wrap items-center justify-between gap-4 pb-2 lg:justify-end">
           <div
-            class="inline-flex items-center gap-0.5 text-xs"
+            class="inline-flex items-center gap-0.5 text-sm"
             role="group"
             aria-label="Filter by scope"
           >
@@ -299,9 +259,9 @@ function buildBibtex(pub: Publication): string {
                     data-scope-btn={opt.id}
                     aria-pressed={idx === 0 ? 'true' : 'false'}
                     class:list={[
-                      'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 transition-colors cursor-pointer',
+                      'pub-scope-btn inline-flex min-h-[36px] items-center px-1.5 py-1.5 transition-colors cursor-pointer',
                       idx === 0
-                        ? 'font-medium text-ink-950 underline underline-offset-4'
+                        ? 'font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4'
                         : 'text-ink-500 hover:text-ink-900',
                     ]}
                   >
@@ -312,22 +272,22 @@ function buildBibtex(pub: Publication): string {
             }
           </div>
 
-          <div class="relative w-full sm:w-56">
+          <div class="relative w-full sm:w-60">
             <label for="pub-search" class="sr-only">
-              Filter publications by title, author, venue, DOI, or grant number
+              Search publications by title, author, venue, DOI, or grant number
             </label>
             <input
               id="pub-search"
               type="search"
-              placeholder="Filter by title, author, DOI, grant..."
+              placeholder="Search by title, author, venue, DOI, or grant number..."
               autocomplete="off"
-              class="min-h-[34px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
+              class="min-h-[36px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-brand-700"
             />
             <button
               id="pub-search-clear"
               type="button"
               aria-label="Clear search"
-              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-mono text-sm text-ink-500 hover:text-ink-950 cursor-pointer"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-sans text-base text-ink-500 hover:text-ink-950 cursor-pointer"
             >
               &times;
             </button>
@@ -338,7 +298,7 @@ function buildBibtex(pub: Publication): string {
   </div>
 
   {/* Main Year-Grouped & 3-Tier Sub-Grouped Bibliography */}
-  <section class="bg-white py-12 lg:py-16">
+  <section class="bg-paper py-12 lg:py-16">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <p
         id="pub-filter-status"
@@ -347,7 +307,7 @@ function buildBibtex(pub: Publication): string {
         aria-atomic="true"
         class="sr-only"
       >
-        {allOutputsCount} of {allOutputsCount} outputs shown
+        {allOutputsCount} of {allOutputsCount} entries shown
       </p>
 
       {/* Empty Filter State */}
@@ -355,18 +315,18 @@ function buildBibtex(pub: Publication): string {
         id="pub-empty-state"
         class="hidden border-y border-ink-200 py-14 text-center"
       >
-        <p class="text-sm font-medium text-ink-900">
-          No entries match the current filter criteria.
+        <p class="text-base font-medium text-ink-900">
+          No results found.
         </p>
-        <p class="mt-1 text-xs text-ink-500">
-          Try selecting another format tab, switching scope, or clearing the search query.
+        <p class="mt-1 text-sm text-ink-500">
+          Try another search term or clear the filters.
         </p>
         <button
           id="pub-empty-reset"
           type="button"
-          class="mt-4 inline-flex min-h-[34px] items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
+          class="mt-4 inline-flex min-h-[38px] items-center rounded-[6px] border border-ink-300 bg-paper px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
         >
-          Reset filters
+          Clear filters
         </button>
       </div>
 
@@ -384,39 +344,29 @@ function buildBibtex(pub: Publication): string {
             >
               <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
                 {/* Left Sticky Year Column */}
-                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
-                  <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
+                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-28 lg:shrink-0">
+                  <h2 class="font-serif text-2xl sm:text-[1.85rem] font-normal tabular-nums text-ink-950">
                     {year}
                   </h2>
-                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
+                  <p class="mt-1 text-sm tabular-nums text-ink-500">
                     <span data-year-count>{total}</span>{' '}
-                    <span data-year-label>{total === 1 ? 'output' : 'outputs'}</span>
+                    <span data-year-label>{total === 1 ? 'entry' : 'entries'}</span>
                   </p>
                 </div>
 
                 {/* Right 3-Tier Sub-Groups */}
-                <div class="flex-1 space-y-10">
+                <div class="flex-1 space-y-10 min-w-0">
                   {subgroups.map(
                     (subgroup) =>
                       subgroup.items.length > 0 && (
                         <div data-pub-subgroup={subgroup.id}>
-                          <div
-                            class:list={[
-                              'flex items-baseline justify-between',
-                              subgroup.headerBorderClass,
-                            ]}
-                          >
-                            <h3
-                              class:list={[
-                                'font-mono text-[11px] font-semibold uppercase tracking-[0.12em]',
-                                subgroup.headingColorClass,
-                              ]}
-                            >
+                          <div class="flex items-baseline justify-between border-b border-ink-200 pb-2">
+                            <h3 class="font-serif text-lg font-medium text-ink-900">
                               {subgroup.heading}
                             </h3>
                             <span
                               data-subgroup-count
-                              class="font-mono text-[11px] tabular-nums text-ink-500"
+                              class="text-sm tabular-nums text-ink-500"
                             >
                               {subgroup.items.length}
                             </span>
@@ -426,10 +376,6 @@ function buildBibtex(pub: Publication): string {
                             {subgroup.items.map((pub) => {
                               const fmt = getFormat(pub);
                               const scope = getScope(pub);
-                              const micro = getFormatMicroLabel(fmt);
-                              const subLabel =
-                                pub.indexing ||
-                                (scope === 'international' ? 'Intl.' : 'Domestic');
                               const primaryHref = pub.doi
                                 ? getDoiHref(pub.doi)
                                 : pub.url;
@@ -464,148 +410,132 @@ function buildBibtex(pub: Publication): string {
                                   data-format={fmt}
                                   data-scope={scope}
                                   data-search={searchableText}
-                                  class="print-avoid-break py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                                  class="print-avoid-break py-4 border-b border-ink-100 last:border-b-0"
                                 >
-                                  {/* Left 96px Micro-Label Column (0% background fill) */}
-                                  <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
-                                    <span
-                                      class:list={[
-                                        'block font-mono text-[11px] font-semibold uppercase tracking-wider',
-                                        micro.colorClass,
-                                      ]}
-                                    >
-                                      {micro.text}
-                                    </span>
-                                    <span class="block font-mono text-[10px] leading-tight text-ink-500 sm:mt-0.5">
-                                      {subLabel}
-                                    </span>
-                                  </div>
-
-                                  {/* Right Bibliographic Entry Column */}
-                                  <div class="min-w-0">
-                                    <h4 class="text-[15.5px] font-medium leading-snug text-ink-950">
-                                      {primaryHref ? (
-                                        <a
-                                          href={primaryHref}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
-                                        >
-                                          {pub.title}
-                                        </a>
-                                      ) : (
-                                        pub.title
-                                      )}
-                                    </h4>
-
-                                    <p class="mt-1 text-sm leading-relaxed text-ink-600">
-                                      {pub.authors.map((rawAuthor, index) => {
-                                        const displayAuthor =
-                                          cleanAuthorDisplay(rawAuthor);
-                                        const isLab = isMatchedAuthor(
-                                          rawAuthor,
-                                          pub.labAuthors
-                                        );
-                                        const isCorr =
-                                          rawAuthor.trim().endsWith('*') ||
-                                          isMatchedAuthor(
-                                            rawAuthor,
-                                            pub.correspondingAuthors
-                                          );
-
-                                        return (
-                                          <>
-                                            <span
-                                              class={
-                                                isLab
-                                                  ? 'font-medium text-ink-950'
-                                                  : 'text-ink-600'
-                                              }
-                                            >
-                                              {displayAuthor}
-                                              {isCorr ? '*' : ''}
-                                            </span>
-                                            {index < pub.authors.length - 1 && (
-                                              <span class="text-ink-500">, </span>
-                                            )}
-                                          </>
-                                        );
-                                      })}
-                                    </p>
-
-                                    <p class="mt-0.5 text-sm leading-relaxed text-ink-500">
-                                      <em class="italic text-ink-700">
-                                        {pub.venue}
-                                      </em>
-                                      {pub.venueDetail && (
-                                        <span>, {pub.venueDetail}</span>
-                                      )}
-                                      {pub.award && (
-                                        <>
-                                          <span> &middot; </span>
-                                          <span class="font-semibold text-brand-700">
-                                            {pub.award}
-                                          </span>
-                                        </>
-                                      )}
-                                    </p>
-
-                                    {/* Inline Actions */}
-                                    <div
-                                      class:list={[
-                                        'mt-1 -ml-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs text-ink-500 print:ml-0',
-                                        !linkedProject && 'print:hidden',
-                                      ]}
-                                    >
-                                      {pub.doi && (
-                                        <a
-                                          href={getDoiHref(pub.doi)}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:hidden"
-                                        >
-                                          DOI &#8599;
-                                        </a>
-                                      )}
-
-                                      {pub.url && (
-                                        <a
-                                          href={pub.url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:hidden"
-                                        >
-                                          {pub.urlLabel || 'Link'} &nearr;
-                                        </a>
-                                      )}
-
-                                      <button
-                                        type="button"
-                                        data-copy-bibtex={bibtexString}
-                                        class="no-print print:hidden inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 cursor-pointer"
+                                  <h4 class="text-[17px] font-semibold leading-snug text-ink-950">
+                                    {primaryHref ? (
+                                      <a
+                                        href={primaryHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="underline decoration-ink-200 decoration-1 underline-offset-[3px] transition-colors hover:text-brand-700 hover:decoration-brand-700"
                                       >
-                                        <span data-bibtex-label data-default-label="BibTeX">BibTeX</span>
-                                      </button>
+                                        {pub.title}
+                                      </a>
+                                    ) : (
+                                      pub.title
+                                    )}
+                                  </h4>
 
-                                      {linkedProject && (
-                                        <a
-                                          href={`/research/#${pub.projectId}`}
-                                          class="inline-flex min-h-[32px] items-center px-1.5 py-1 transition-colors hover:text-brand-700 hover:underline underline-offset-4 print:min-h-0 print:px-0 print:py-0"
-                                        >
-                                          Grant: {linkedProject.shortTitle}
-                                          <span class="print:hidden">&nbsp;&rarr;</span>
-                                        </a>
-                                      )}
-                                    </div>
+                                  <p class="mt-1 text-[15px] leading-relaxed text-ink-700">
+                                    {pub.authors.map((rawAuthor, index) => {
+                                      const displayAuthor =
+                                        cleanAuthorDisplay(rawAuthor);
+                                      const isLab = isMatchedAuthor(
+                                        rawAuthor,
+                                        pub.labAuthors
+                                      );
+                                      const isCorr =
+                                        rawAuthor.trim().endsWith('*') ||
+                                        isMatchedAuthor(
+                                          rawAuthor,
+                                          pub.correspondingAuthors
+                                        );
 
-                                    {(pub.doi || pub.url) && (
-                                      <p class="hidden print:block text-[10pt] font-mono text-ink-700 mt-1 break-all">
-                                        {pub.doi
-                                          ? `DOI: ${getDoiHref(pub.doi)}`
-                                          : `URL: ${pub.url}`}
-                                      </p>
+                                      return (
+                                        <>
+                                          <span
+                                            class={
+                                              isLab
+                                                ? 'font-semibold text-ink-950'
+                                                : 'text-ink-700'
+                                            }
+                                          >
+                                            {displayAuthor}
+                                            {isCorr ? '*' : ''}
+                                          </span>
+                                          {index < pub.authors.length - 1 && (
+                                            <span class="text-ink-500">, </span>
+                                          )}
+                                        </>
+                                      );
+                                    })}
+                                  </p>
+
+                                  <p class="mt-1 text-[14.5px] leading-relaxed text-ink-600">
+                                    <em class="font-serif italic text-[15.5px] text-ink-800">
+                                      {pub.venue}
+                                    </em>
+                                    {pub.venueDetail && (
+                                      <span>, {pub.venueDetail}</span>
+                                    )}
+                                    {pub.indexing && fmt === 'journal' && (
+                                      <span class="text-ink-500"> ({pub.indexing})</span>
+                                    )}
+                                    {pub.award && (
+                                      <>
+                                        <span> &middot; </span>
+                                        <span class="font-semibold text-brand-700">
+                                          {pub.award}
+                                        </span>
+                                      </>
+                                    )}
+                                  </p>
+
+                                  {/* Inline Actions */}
+                                  <div
+                                    class:list={[
+                                      'mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[13.5px] text-ink-500',
+                                      !linkedProject && 'print:hidden',
+                                    ]}
+                                  >
+                                    {pub.doi && (
+                                      <a
+                                        href={getDoiHref(pub.doi)}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-800 print:hidden"
+                                      >
+                                        DOI
+                                      </a>
+                                    )}
+
+                                    {pub.url && (
+                                      <a
+                                        href={pub.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-800 print:hidden"
+                                      >
+                                        {pub.urlLabel || 'Link'}
+                                      </a>
+                                    )}
+
+                                    <button
+                                      type="button"
+                                      data-copy-bibtex={bibtexString}
+                                      class="no-print print:hidden text-ink-600 underline decoration-ink-200 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-300 cursor-pointer"
+                                    >
+                                      <span data-bibtex-label data-default-label="Copy BibTeX">Copy BibTeX</span>
+                                    </button>
+
+                                    {linkedProject && (
+                                      <a
+                                        href={`/research/#${pub.projectId}`}
+                                        class="text-ink-600 underline decoration-ink-200 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-300"
+                                      >
+                                        Project: {linkedProject.shortTitle}
+                                      </a>
                                     )}
                                   </div>
+
+                                  {(pub.doi || pub.url) && (
+                                    <p class="hidden print:block font-sans text-sm text-ink-700 mt-1 break-all">
+                                      {pub.doi
+                                        ? `DOI: ${getDoiHref(pub.doi)}`
+                                        : `URL: ${pub.url}`}
+                                    </p>
+                                  )}
                                 </article>
                               );
                             })}
@@ -627,26 +557,26 @@ function buildBibtex(pub: Publication): string {
         class="mt-16 scroll-mt-24 border-t border-ink-200 pt-12"
       >
         <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
-          {/* Left Sticky IP Column */}
-          <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
-            <p class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
-              IP
-            </p>
-            <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
+          {/* Left Sticky Patents Column */}
+          <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-28 lg:shrink-0">
+            <h2 class="font-serif text-xl font-normal text-ink-950">
+              Patents
+            </h2>
+            <p class="mt-1 text-sm tabular-nums text-ink-500">
               <span data-patent-count>{patentCount}</span>{' '}
               <span data-patent-label>{patentCount === 1 ? 'record' : 'records'}</span>
             </p>
           </div>
 
           {/* Right Patents & Transfers List */}
-          <div class="flex-1">
-            <div class="flex items-baseline justify-between border-b border-ink-300 pb-2">
-              <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
-                Patents &amp; Technology Transfers
-              </h2>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline justify-between border-b border-ink-200 pb-2">
+              <h3 class="font-serif text-lg font-medium text-ink-900">
+                Patents &amp; Tech Transfer
+              </h3>
               <span
                 data-patent-subcount
-                class="font-mono text-[11px] tabular-nums text-ink-500"
+                class="text-sm tabular-nums text-ink-500"
               >
                 {patentCount}
               </span>
@@ -656,7 +586,7 @@ function buildBibtex(pub: Publication): string {
               {
                 patentMilestones.map((item) => {
                   const transfer = isTechTransfer(item);
-                  const microLabel = transfer ? 'TRANSFER' : 'PATENT';
+                  const kindLabel = transfer ? 'Technology transfer' : 'Patent application';
                   const searchableText = [
                     item.title,
                     item.subtitle || '',
@@ -666,7 +596,8 @@ function buildBibtex(pub: Publication): string {
                     item.category,
                     item.date,
                     String(item.year),
-                    microLabel,
+                    kindLabel,
+                    transfer ? 'transfer' : 'patent',
                     'domestic',
                   ]
                     .join(' ')
@@ -678,55 +609,47 @@ function buildBibtex(pub: Publication): string {
                       data-patent-card
                       data-scope="domestic"
                       data-search={searchableText}
-                      class="print-avoid-break scroll-mt-24 py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                      class="print-avoid-break scroll-mt-24 py-4 border-b border-ink-100 last:border-b-0"
                     >
-                      <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
-                        <span
-                          class:list={[
-                            'block font-mono text-[11px] font-semibold uppercase tracking-wider',
-                            transfer ? 'text-brand-700' : 'text-ink-600',
-                          ]}
-                        >
-                          {microLabel}
+                      <p class="text-[13.5px] tabular-nums text-ink-500">
+                        <span>{item.date}</span>
+                        <span aria-hidden="true"> &middot; </span>
+                        <span class={transfer ? 'font-medium text-brand-700' : 'text-ink-600'}>
+                          {kindLabel}
                         </span>
-                        <span class="block font-mono text-[10px] leading-tight text-ink-500 sm:mt-0.5 tabular-nums">
-                          {item.date}
-                        </span>
-                      </div>
+                      </p>
 
-                      <div class="min-w-0">
-                        <h3 class="text-[15.5px] font-medium leading-snug text-ink-950">
-                          {item.linkUrl ? (
-                            <a
-                              href={item.linkUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
-                            >
-                              {item.title}
-                            </a>
-                          ) : (
-                            item.title
+                      <h4 class="mt-0.5 text-[17px] font-semibold leading-snug text-ink-950">
+                        {item.linkUrl ? (
+                          <a
+                            href={item.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="underline decoration-ink-200 decoration-1 underline-offset-[3px] transition-colors hover:text-brand-700 hover:decoration-brand-700"
+                          >
+                            {item.title}
+                          </a>
+                        ) : (
+                          item.title
+                        )}
+                      </h4>
+
+                      {item.people && item.people.length > 0 && (
+                        <p class="mt-1 text-[15px] leading-relaxed text-ink-700">
+                          {item.people.join(', ')}
+                        </p>
+                      )}
+
+                      {(item.organization || item.subtitle) && (
+                        <p class="mt-1 text-[14.5px] leading-relaxed text-ink-600">
+                          {item.organization && (
+                            <span class="text-[15px] text-ink-700">{item.organization}</span>
                           )}
-                        </h3>
-
-                        {item.people && item.people.length > 0 && (
-                          <p class="mt-1 text-sm leading-relaxed text-ink-600">
-                            {item.people.join(', ')}
-                          </p>
-                        )}
-
-                        {(item.organization || item.subtitle) && (
-                          <p class="mt-0.5 text-sm leading-relaxed text-ink-500">
-                            {item.organization && (
-                              <em class="italic text-ink-700">{item.organization}</em>
-                            )}
-                            {item.organization && item.subtitle
-                              ? `, ${item.subtitle}`
-                              : item.subtitle || ''}
-                          </p>
-                        )}
-                      </div>
+                          {item.organization && item.subtitle
+                            ? `, ${item.subtitle}`
+                            : item.subtitle || ''}
+                        </p>
+                      )}
                     </article>
                   );
                 })
@@ -735,6 +658,8 @@ function buildBibtex(pub: Publication): string {
           </div>
         </div>
       </section>
+
+      <p class="mt-8 text-sm text-ink-500">* Corresponding author</p>
     </div>
   </section>
 
@@ -743,7 +668,7 @@ function buildBibtex(pub: Publication): string {
     id="bibtex-toast"
     role="status"
     aria-live="polite"
-    class="no-print pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-sm border border-ink-800 bg-ink-950 px-3.5 py-2 font-mono text-xs text-white opacity-0 transition-all duration-150 motion-reduce:transition-none motion-reduce:translate-y-0"
+    class="no-print pointer-events-none fixed bottom-6 right-6 z-50 translate-y-2 rounded-[6px] border border-ink-800 bg-ink-950 px-4 py-2.5 font-sans text-sm text-paper opacity-0 transition-all duration-150 motion-reduce:transition-none motion-reduce:translate-y-0"
   >
     BibTeX citation copied to clipboard
   </div>
@@ -874,16 +799,16 @@ function buildBibtex(pub: Publication): string {
           const isSelected = btn.dataset.formatBtn === activeFormat;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer'
-            : 'pub-format-tab inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+            ? 'pub-format-tab inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-brand-700 py-3 text-sm font-semibold text-ink-950 transition-colors cursor-pointer'
+            : 'pub-format-tab inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-sm text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
 
         scopeButtons.forEach((btn) => {
           const isSelected = btn.dataset.scopeBtn === activeScope;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer'
-            : 'pub-scope-btn inline-flex min-h-[34px] items-center px-1.5 py-1.5 text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
+            ? 'pub-scope-btn inline-flex min-h-[36px] items-center px-1.5 py-1.5 font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4 transition-colors cursor-pointer'
+            : 'pub-scope-btn inline-flex min-h-[36px] items-center px-1.5 py-1.5 text-ink-500 transition-colors hover:text-ink-900 cursor-pointer';
         });
       }
 
@@ -959,7 +884,7 @@ function buildBibtex(pub: Publication): string {
             section.querySelector<HTMLElement>('[data-year-label]');
           if (countEl) countEl.textContent = String(yearVisible);
           if (labelEl)
-            labelEl.textContent = yearVisible === 1 ? 'output' : 'outputs';
+            labelEl.textContent = yearVisible === 1 ? 'entry' : 'entries';
         });
 
         const allowPatentFormat =
@@ -1015,8 +940,8 @@ function buildBibtex(pub: Publication): string {
         if (filterStatusEl) {
           const nextStatus =
             totalVisible === 0
-              ? `No entries match the current filter criteria (0 of ${totalRecordsCount} outputs shown)`
-              : `${totalVisible} of ${totalRecordsCount} ${totalVisible === 1 ? 'output' : 'outputs'} shown`;
+              ? `No entries match the current filter criteria (0 of ${totalRecordsCount} entries shown)`
+              : `${totalVisible} of ${totalRecordsCount} ${totalVisible === 1 ? 'entry' : 'entries'} shown`;
           if (filterStatusEl.textContent?.trim() !== nextStatus) {
             filterStatusEl.textContent = nextStatus;
           }
@@ -1197,14 +1122,31 @@ function buildBibtex(pub: Publication): string {
             }
           }
 
-          if (!copiedOk) return;
+          if (!copiedOk) {
+            if (labelSpan) {
+              const prevTimer = copyTimers.get(btn);
+              if (prevTimer !== undefined) {
+                window.clearTimeout(prevTimer);
+              }
+              const defaultLabel =
+                labelSpan.dataset.defaultLabel || 'Copy BibTeX';
+              labelSpan.textContent = 'Copy failed';
+              btn.classList.remove('text-brand-700');
+              const timerId = window.setTimeout(() => {
+                labelSpan.textContent = defaultLabel;
+                copyTimers.delete(btn);
+              }, 1600);
+              copyTimers.set(btn, timerId);
+            }
+            return;
+          }
 
           if (labelSpan) {
             const prevTimer = copyTimers.get(btn);
             if (prevTimer !== undefined) {
               window.clearTimeout(prevTimer);
             }
-            const defaultLabel = labelSpan.dataset.defaultLabel || 'BibTeX';
+            const defaultLabel = labelSpan.dataset.defaultLabel || 'Copy BibTeX';
             labelSpan.textContent = 'Copied';
             btn.classList.add('text-brand-700');
             const timerId = window.setTimeout(() => {

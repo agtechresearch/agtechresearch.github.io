@@ -125,66 +125,66 @@ const ipHighlights: HighlightEntry[] = milestones
 ---
 
 <BaseLayout
-  title="AgTech Research Lab · Sejong University — Agricultural Robotics & Smart Farming"
-  description={siteConfig.heroDescription}
+  title="AgTech Research Lab · Sejong University"
+  description="We develop harvesting robots, computer vision methods for crop monitoring, and models of greenhouse climate and energy use at Sejong University in Seoul, Korea."
   currentPath="/"
 >
   {/* 1. EDITORIAL SPLIT HERO & 2x2 REPRESENTATIVE LAB PHOTOS */}
-  <section class="py-12 lg:py-16 border-b border-ink-200 bg-white">
+  <section class="py-12 lg:py-16 border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center">
         {/* Left 5 Columns: Identity, Summary & Primary Navigation */}
-        <div class="lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:py-0.5">
-          {/* Top Group: Eyebrow, Title & Affiliation */}
-          <div>
-            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
-              SEJONG UNIVERSITY &middot; SEOUL, KOREA
-            </p>
+        <div class="lg:col-span-5">
+          <p class="text-sm text-ink-600">
+            {siteConfig.affiliation}, {siteConfig.university}
+          </p>
 
-            <h1 class="mt-3.5 text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-[-0.025em] leading-[1.15] text-ink-950">
-              {siteConfig.heroTitle} {siteConfig.heroHighlight}
-            </h1>
+          <h1 class="mt-2.5 font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-medium tracking-[-0.015em] leading-[1.15] text-ink-950">
+            {siteConfig.heroTitle} {siteConfig.heroHighlight}
+          </h1>
 
-            <p class="mt-3.5 text-[13px] leading-relaxed font-medium text-ink-500">
-              {siteConfig.affiliation}, {siteConfig.university}
-            </p>
-          </div>
-
-          {/* Middle Group: Lab Introduction */}
-          <p class="mt-6 lg:mt-0 text-[15.5px] leading-[1.75] text-ink-600">
+          <p class="mt-5 text-[16.5px] sm:text-[17px] leading-[1.7] text-ink-700">
             {siteConfig.heroDescription}
           </p>
 
-          {/* Bottom Group: Primary Navigation */}
-          <div class="mt-8 lg:mt-0 pt-6 border-t border-ink-200 flex flex-wrap items-center gap-3">
+          <nav
+            aria-label="Primary lab sections"
+            class="mt-7 pt-5 border-t border-ink-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium"
+          >
             <a
               href="/research/"
-              class="inline-flex items-center rounded-sm bg-ink-950 px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-700 transition-colors"
+              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
             >
-              Explore Research &rarr;
+              Research
             </a>
             <a
               href="/members/"
-              class="inline-flex items-center rounded-sm border border-ink-200 px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:border-ink-950 hover:text-ink-950 transition-colors"
+              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
             >
               People
             </a>
             <a
               href="/publications/"
-              class="inline-flex items-center rounded-sm border border-ink-300 px-4 py-2.5 text-sm font-medium text-ink-800 hover:border-ink-950 hover:text-ink-950 transition-colors"
+              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
             >
               Publications
             </a>
-          </div>
+            <a
+              href="/reviews/"
+              class="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
+            >
+              Paper Reviews
+            </a>
+          </nav>
         </div>
 
-        {/* Right 7 Columns: 2x2 Representative Editorial Photo Grid (Zero-Crop Equal-Height Pairs) */}
+        {/* Right 7 Columns: 2x2 Representative Editorial Photo Grid */}
         <div class="lg:col-span-7">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {
               chamdogHeroPhoto && (
                 <figure>
-                  <div class="border border-ink-200/80 bg-white">
+                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface">
                     <img
                       src={chamdogHeroPhoto.src}
                       alt={chamdogHeroPhoto.alt}
@@ -197,7 +197,7 @@ const ipHighlights: HighlightEntry[] = milestones
                   </div>
                   {
                     chamdogHeroPhoto.caption && (
-                      <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                      <figcaption class="mt-1.5 text-[13px] leading-snug text-ink-500">
                         {chamdogHeroPhoto.caption}
                       </figcaption>
                     )
@@ -209,7 +209,7 @@ const ipHighlights: HighlightEntry[] = milestones
             {
               uavHeroPhoto && (
                 <figure>
-                  <div class="border border-ink-200/80 bg-ink-50">
+                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
                     <img
                       src={uavHeroPhoto.src}
                       alt={uavHeroPhoto.alt}
@@ -222,7 +222,7 @@ const ipHighlights: HighlightEntry[] = milestones
                   </div>
                   {
                     uavHeroPhoto.caption && (
-                      <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
+                      <figcaption class="mt-1.5 text-[13px] leading-snug text-ink-500">
                         {uavHeroPhoto.caption}
                       </figcaption>
                     )
@@ -236,7 +236,7 @@ const ipHighlights: HighlightEntry[] = milestones
             {
               seongjuGroupPhoto && (
                 <figure>
-                  <div class="border border-ink-200/80 bg-ink-50">
+                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
                     <img
                       src={seongjuGroupPhoto.src}
                       alt={seongjuGroupPhoto.alt}
@@ -247,13 +247,6 @@ const ipHighlights: HighlightEntry[] = milestones
                       decoding="async"
                     />
                   </div>
-                  {
-                    seongjuGroupPhoto.caption && (
-                      <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                        {seongjuGroupPhoto.caption}
-                      </figcaption>
-                    )
-                  }
                 </figure>
               )
             }
@@ -261,7 +254,7 @@ const ipHighlights: HighlightEntry[] = milestones
             {
               labGroupPhoto && (
                 <figure>
-                  <div class="border border-ink-200/80 bg-ink-50">
+                  <div class="rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted">
                     <img
                       src={labGroupPhoto.src}
                       alt={labGroupPhoto.alt}
@@ -272,13 +265,6 @@ const ipHighlights: HighlightEntry[] = milestones
                       decoding="async"
                     />
                   </div>
-                  {
-                    labGroupPhoto.caption && (
-                      <figcaption class="mt-2 text-[11px] leading-snug text-ink-500">
-                        {labGroupPhoto.caption}
-                      </figcaption>
-                    )
-                  }
                 </figure>
               )
             }
@@ -288,60 +274,52 @@ const ipHighlights: HighlightEntry[] = milestones
     </div>
   </section>
 
-  {/* 2. RESEARCH AREAS (2x2 ACADEMIC FIGURE PLATE GRID) */}
-  <section class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+  {/* 2. RESEARCH (2x2 ACADEMIC FIGURE PLATE GRID) */}
+  <section class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-ink-200">
-        <div>
-          <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-            Research Areas
-          </h2>
-        </div>
+        <h2 class="font-serif text-2xl sm:text-[1.75rem] font-medium tracking-[-0.01em] text-ink-950">
+          Research
+        </h2>
         <a
           href="/research/"
-          class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
+          class="text-[15px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
         >
-          Research &amp; Platforms &rarr;
+          Research details
         </a>
       </div>
 
       <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
         {
-          siteConfig.pillars.map((pillar, idx) => {
+          siteConfig.pillars.map((pillar) => {
             const figDims = getPublicImageDimensions(pillar.figure);
-            const figLabel = `Fig. ${idx + 1} · System Architecture`;
             return (
               <article class="flex flex-col">
                 <div class="mb-3.5">
-                  <div class="flex items-baseline gap-2.5">
-                    <span class="font-mono text-xs font-medium text-brand-700">
-                      {pillar.code}
-                    </span>
-                    <h3 class="text-lg font-semibold tracking-[-0.015em] text-ink-950">
-                      <a
-                        href={`/research/#${pillar.id}`}
-                        class="hover:text-brand-700 transition-colors"
-                      >
-                        {pillar.title}
-                      </a>
-                    </h3>
-                  </div>
-                  <p class="mt-0.5 text-xs font-medium text-ink-500">
+                  <h3 class="text-[19px] font-semibold leading-snug text-ink-950">
+                    <a
+                      href={`/research/#${pillar.id}`}
+                      class="hover:text-brand-700 transition-colors"
+                    >
+                      {pillar.title}
+                    </a>
+                  </h3>
+                  <p class="mt-0.5 text-[14px] text-ink-500">
                     {pillar.subtitle}
                   </p>
                 </div>
 
-                <figure class="group">
+                <figure>
                   <button
                     type="button"
                     data-fig-trigger
                     data-fig-src={pillar.figure}
                     data-fig-alt={pillar.figureCaption}
-                    data-fig-label={figLabel}
+                    data-fig-label={pillar.title}
                     data-fig-title={pillar.title}
                     data-fig-caption={pillar.figureCaption}
-                    aria-label={`Enlarge Fig. ${idx + 1}: ${pillar.title}`}
-                    class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white p-3 sm:p-4 transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                    aria-label={`View larger figure: ${pillar.title}`}
+                    class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface p-3 sm:p-4 transition-colors hover:border-brand-700"
                   >
                     <img
                       src={pillar.figure}
@@ -353,21 +331,12 @@ const ipHighlights: HighlightEntry[] = milestones
                       decoding="async"
                     />
                   </button>
-                  <figcaption class="mt-2 font-mono text-[11px] leading-relaxed text-ink-500">
-                    {pillar.figureCaption}{' '}
-                    <button
-                      type="button"
-                      data-fig-proxy
-                      tabindex="-1"
-                      aria-hidden="true"
-                      class="no-print inline-flex items-center font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
-                    >
-                      Enlarge&nbsp;&#8599;
-                    </button>
+                  <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                    {pillar.figureCaption}
                   </figcaption>
                 </figure>
 
-                <p class="mt-3 text-sm leading-relaxed text-ink-600">
+                <p class="mt-2.5 text-[15.5px] leading-relaxed text-ink-700">
                   {pillar.description}
                 </p>
               </article>
@@ -378,23 +347,21 @@ const ipHighlights: HighlightEntry[] = milestones
     </div>
   </section>
 
-  {/* 3. SELECTED PUBLICATIONS (TOP 6) & HONORS / INTELLECTUAL PROPERTY (7 : 5 EDITORIAL LISTS) */}
-  <section class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+  {/* 3. SELECTED PUBLICATIONS (TOP 6) & HONORS / INTELLECTUAL PROPERTY (7 : 5) */}
+  <section class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         {/* Left 7 Columns: Selected Publications */}
         <div class="lg:col-span-7">
-          <div class="flex items-end justify-between gap-4 mb-4">
-            <div>
-              <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-                Selected Publications
-              </h2>
-            </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+            <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
+              Selected Publications
+            </h2>
             <a
               href="/publications/"
-              class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
+              class="text-[15px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
             >
-              All Publications &rarr;
+              All publications
             </a>
           </div>
 
@@ -409,17 +376,17 @@ const ipHighlights: HighlightEntry[] = milestones
 
                 return (
                   <article class="py-4 first:pt-4">
-                    <p class="font-mono text-xs text-ink-500">
+                    <p class="text-[14px] tabular-nums text-ink-500">
                       {getPublicationMeta(pub)}
                     </p>
 
-                    <h3 class="mt-1 text-[15px] font-semibold leading-snug text-ink-950">
+                    <h3 class="mt-1 text-[16px] font-semibold leading-snug text-ink-950">
                       {externalHref ? (
                         <a
                           href={externalHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="hover:text-brand-700 transition-colors"
+                          class="underline decoration-ink-200 decoration-1 underline-offset-[3px] hover:text-brand-700 hover:decoration-brand-700 transition-colors"
                         >
                           {pub.title}
                         </a>
@@ -428,7 +395,7 @@ const ipHighlights: HighlightEntry[] = milestones
                       )}
                     </h3>
 
-                    <p class="mt-1 text-xs leading-relaxed text-ink-600">
+                    <p class="mt-1.5 text-[14px] leading-relaxed text-ink-600">
                       {pub.authors.map((author, idx) => {
                         const labMember = isLabAuthor(author, pub.labAuthors);
                         const corr = isCorresponding(
@@ -453,10 +420,14 @@ const ipHighlights: HighlightEntry[] = milestones
                       })}
                     </p>
 
-                    <p class="mt-1 text-xs leading-relaxed text-ink-600">
-                      <span class="italic text-ink-700">{pub.venue}</span>
+                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
+                      <span class="font-serif italic text-ink-700">
+                        {pub.venue}
+                      </span>
                       {pub.venueDetail && (
-                        <span class="text-ink-500">, {pub.venueDetail}</span>
+                        <span class="text-ink-500 tabular-nums">
+                          , {pub.venueDetail}
+                        </span>
                       )}
                       {externalHref && (
                         <>
@@ -466,9 +437,9 @@ const ipHighlights: HighlightEntry[] = milestones
                             href={externalHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors"
+                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
                           >
-                            {pub.doi ? 'DOI' : pub.urlLabel || 'Link'} &#8599;
+                            {pub.doi ? 'DOI' : pub.urlLabel || 'Link'}
                           </a>
                         </>
                       )}
@@ -482,19 +453,17 @@ const ipHighlights: HighlightEntry[] = milestones
 
         {/* Right 5 Columns: Honors & Scholarships + Patents & Tech Transfer */}
         <div class="lg:col-span-5">
-          {/* Top Subsection: Honors & Scholarships */}
+          {/* Top Subsection: Awards & Scholarships */}
           <div>
-            <div class="flex items-end justify-between gap-4 mb-4">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-                  Awards &amp; Scholarships
-                </h2>
-              </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+              <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
+                Awards &amp; Scholarships
+              </h2>
               <a
                 href="/members/#honors"
-                class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
+                class="text-[14.5px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
               >
-                All Honors &amp; Scholarships &rarr;
+                Awards and scholarships
               </a>
             </div>
 
@@ -502,17 +471,17 @@ const ipHighlights: HighlightEntry[] = milestones
               {
                 honorHighlights.map((item) => (
                   <article class="py-4 first:pt-4">
-                    <p class="font-mono text-xs text-ink-500">
+                    <p class="text-[14px] tabular-nums text-ink-500">
                       {item.dateLabel}
                     </p>
-                    <h3 class="mt-1 text-sm font-semibold leading-snug text-ink-950">
+                    <h3 class="mt-1 text-[15.5px] font-semibold leading-snug text-ink-950">
                       {item.title}
                     </h3>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-600">
+                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
                       {item.organization}
                     </p>
                     {(item.recipients || item.href) && (
-                      <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                      <p class="mt-0.5 text-[14px] leading-relaxed text-ink-500">
                         {item.recipients}
                         {item.recipients && item.href && <> &middot; </>}
                         {item.href && (
@@ -520,9 +489,9 @@ const ipHighlights: HighlightEntry[] = milestones
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors"
+                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
                           >
-                            {item.hrefLabel || 'DOI'} &#8599;
+                            {item.hrefLabel || 'DOI'}
                           </a>
                         )}
                       </p>
@@ -535,17 +504,15 @@ const ipHighlights: HighlightEntry[] = milestones
 
           {/* Bottom Subsection: Patents & Tech Transfer */}
           <div class="mt-10 pt-8 border-t border-ink-200">
-            <div class="flex items-end justify-between gap-4 mb-4">
-              <div>
-                <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-                  Patents &amp; Tech Transfer
-                </h2>
-              </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-4">
+              <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950">
+                Patents &amp; Tech Transfer
+              </h2>
               <a
                 href="/publications/#patents"
-                class="text-sm font-medium text-brand-700 hover:text-ink-950 transition-colors shrink-0"
+                class="text-[14.5px] text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors shrink-0"
               >
-                All Patents &amp; Transfers &rarr;
+                Patents and tech transfer
               </a>
             </div>
 
@@ -553,17 +520,17 @@ const ipHighlights: HighlightEntry[] = milestones
               {
                 ipHighlights.map((item) => (
                   <article class="py-4 first:pt-4">
-                    <p class="font-mono text-xs text-ink-500">
+                    <p class="text-[14px] tabular-nums text-ink-500">
                       {item.dateLabel}
                     </p>
-                    <h3 class="mt-1 text-sm font-semibold leading-snug text-ink-950">
+                    <h3 class="mt-1 text-[15.5px] font-semibold leading-snug text-ink-950">
                       {item.title}
                     </h3>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-600">
+                    <p class="mt-1 text-[14px] leading-relaxed text-ink-600">
                       {item.organization}
                     </p>
                     {(item.recipients || item.href) && (
-                      <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                      <p class="mt-0.5 text-[14px] leading-relaxed text-ink-500">
                         {item.recipients}
                         {item.recipients && item.href && <> &middot; </>}
                         {item.href && (
@@ -571,9 +538,9 @@ const ipHighlights: HighlightEntry[] = milestones
                             href={item.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors"
+                            class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] hover:text-brand-800 hover:decoration-brand-800 transition-colors"
                           >
-                            {item.hrefLabel || 'Source'} &#8599;
+                            {item.hrefLabel || 'Source'}
                           </a>
                         )}
                       </p>
@@ -588,69 +555,70 @@ const ipHighlights: HighlightEntry[] = milestones
     </div>
   </section>
 
-  {/* 4. JOINING THE LAB & RESEARCH SPONSORS (2-COLUMN TYPOGRAPHIC LEDGER) */}
-  <section class="py-16 lg:py-20 bg-white">
+  {/* 4. JOINING THE LAB & RESEARCH SPONSORS */}
+  <section class="py-16 lg:py-20 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left 7 Columns: Recruiting & Contact */}
         <div class="lg:col-span-7">
-          <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink-950 leading-snug">
+          <h2 class="font-serif text-2xl font-medium tracking-[-0.01em] text-ink-950 leading-snug">
             {siteConfig.recruiting.headline}
           </h2>
 
-          <p class="mt-3 text-sm sm:text-[15px] leading-relaxed text-ink-600">
+          <p class="mt-3 text-[15.5px] leading-[1.7] text-ink-700">
             {siteConfig.recruiting.summary}
           </p>
 
-          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px]">
             <p class="text-ink-700">
               Inquiries:{' '}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                class="font-mono text-xs font-medium text-brand-700 hover:text-ink-950 underline underline-offset-4 decoration-ink-300 hover:decoration-ink-950 transition-colors"
+                class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
               >
                 {siteConfig.contact.email}
               </a>
             </p>
-            <span class="text-xs text-ink-500">
+            <span class="text-[14px] text-ink-500">
               {siteConfig.contact.building}, {siteConfig.university}
             </span>
           </div>
 
           <div class="mt-7 border-t border-ink-200 pt-4">
-            <p class="text-xs leading-relaxed text-ink-500">
-              Research supported by{' '}
+            <p class="text-[13.5px] leading-relaxed text-ink-500">
+              Research and graduate fellowships supported by{' '}
               {siteConfig.funders.map((f) => f.acronym).join(', ')}.
             </p>
           </div>
         </div>
 
-        {/* Right 5 Columns: Open Research Tracks Ledger */}
+        {/* Right 5 Columns: Research Topics */}
         <div class="lg:col-span-5">
-          <div class="flex items-baseline justify-between mb-3">
-            <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
-              Open Research Tracks
-            </h3>
-            <a
-              href="/members/"
-              class="text-xs font-medium text-brand-700 hover:text-ink-950 transition-colors"
-            >
-              People &amp; Alumni &rarr;
-            </a>
-          </div>
+          <h3 class="font-serif text-lg font-medium text-ink-950">
+            Research Topics
+          </h3>
 
-          <ul class="divide-y divide-ink-200 border-y border-ink-200">
+          <ul class="mt-3 space-y-2.5 text-[15.5px] leading-relaxed text-ink-700">
             {
-              siteConfig.recruiting.tracks.map((track, idx) => (
-                <li class="py-3 flex items-baseline gap-3 text-sm text-ink-800">
-                  <span class="font-mono text-xs text-ink-500">
-                    0{idx + 1}
+              siteConfig.recruiting.tracks.map((track) => (
+                <li class="flex items-baseline gap-2.5">
+                  <span class="text-brand-700 shrink-0" aria-hidden="true">
+                    &ndash;
                   </span>
                   <span>{track}</span>
                 </li>
               ))
             }
           </ul>
+
+          <p class="mt-5">
+            <a
+              href="/members/"
+              class="text-[15px] font-medium text-brand-700 underline decoration-brand-300 underline-offset-4 hover:text-brand-800 hover:decoration-brand-800 transition-colors"
+            >
+              People and prospective students
+            </a>
+          </p>
         </div>
       </div>
     </div>

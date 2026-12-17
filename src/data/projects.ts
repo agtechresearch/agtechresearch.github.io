@@ -17,7 +17,7 @@ export const projects: Project[] = [
     id: 'chamdog-ondevice-gbares-2026',
     title:
       'Advancement of an Intelligent On-Device AI-Driven Korean Melon Harvesting Robot (ChamDog Phase II)',
-    shortTitle: 'On-Device AI ChamDog Robot (LP0057342026)',
+    shortTitle: 'ChamDog Phase II (LP0057342026)',
     status: 'ongoing',
     domain: 'Robotics & Harvesting',
     funder: 'GBARES',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     id: 'chamoe-robot-gares',
     title:
       'Development of an AI and Agricultural Robot-Driven Vertical Cultivation System for Korean Melons (ChamDog Phase I)',
-    shortTitle: 'Quadruped Melon Robot Phase I (RS-2024-00440583)',
+    shortTitle: 'ChamDog Phase I (RS-2024-00440583)',
     status: 'completed',
     domain: 'Robotics & Harvesting',
     funder: 'RDA / GBARES',
