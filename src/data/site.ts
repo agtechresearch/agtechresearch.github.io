@@ -26,37 +26,37 @@ export const siteConfig: SiteConfig = {
   heroTitle: 'Robotics and Computer Vision for',
   heroHighlight: 'Protected Horticulture',
   heroDescription:
-    'The AgTech Research Lab at Sejong University develops quadruped harvesting robots, multi-camera edge perception, thermodynamic greenhouse co-simulation, and off-grid crop monitoring systems for protected agriculture.',
+    'At Sejong University, we build robots that harvest Korean melons, develop onboard computer vision to monitor crops, and model how plants and greenhouse climates interact.',
   heroPhotos: [
     {
       src: '/images/home/chamdog-hero-cutout.jpg',
-      alt: 'ChamDog autonomous Korean melon harvesting quadruped robot',
+      alt: 'ChamDog quadruped robot for autonomous Korean melon harvesting',
       caption: 'ChamDog quadruped harvesting robot',
     },
     {
       src: '/images/home/nexton-smartfarm-uav.jpg',
-      alt: 'Autonomous indoor UAV flying along multi-tier vertical strawberry beds',
-      caption: 'Autonomous indoor UAV in a vertical farm',
+      alt: 'Autonomous indoor drone flying along multi-tier strawberry beds',
+      caption: 'Autonomous indoor drone in a vertical farm',
     },
     {
       src: '/images/home/seongju-greenhouse-group.jpg',
-      alt: 'Field trial at Seongju Korean Melon & Vegetable Research Institute',
+      alt: 'Field trial at the Seongju Korean Melon & Vegetable Research Institute (GBARES)',
     },
     {
       src: '/images/home/lab-members-group.jpg',
-      alt: 'Researchers of the AgTech Research Lab, Sejong University',
+      alt: 'Members of the AgTech Research Lab, Sejong University',
     },
   ],
   metrics: [
     {
       value: String(publishedPaperCount),
       label: 'Published Papers',
-      sublabel: 'Journals, Workshops & Proceedings Papers',
+      sublabel: 'Journal, Workshop & Proceedings Papers',
     },
     {
       value: String(conferencePresentationCount),
       label: 'Conference Presentations',
-      sublabel: 'International & Domestic Oral/Poster',
+      sublabel: 'International & Domestic Oral & Poster',
     },
     {
       value: String(projects.length),
@@ -74,10 +74,10 @@ export const siteConfig: SiteConfig = {
       id: 'quadruped-harvesting-robotics',
       code: '01',
       title: 'Field & Greenhouse Robotics',
-      subtitle: 'Quadruped Harvesting Robots & Autonomous Indoor UAVs',
+      subtitle: 'Robotic harvesting and indoor flight',
       domain: 'Robotics & Harvesting',
       description:
-        'Autonomous quadruped harvesting robots (ChamDog), compliant peduncle cutter-grippers, RL locomotion controllers, and vision-guided indoor UAVs.',
+        'We develop ChamDog, a four-legged robot that harvests Korean melons using a robotic arm and a compliant three-finger stem cutter-gripper, alongside autonomous drones that navigate narrow aisles in vertical farms.',
       keywords: [
         'Quadruped Harvesting Robotics',
         'RL Locomotion & Sim-to-Real',
@@ -85,16 +85,16 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-01-chamdog-system.jpg',
       figureCaption:
-        'Fig. 1. ChamDog quadruped harvesting robot and onboard system overview.',
+        'ChamDog quadruped harvesting robot and onboard sensor-arm layout.',
     },
     {
       id: '3d-deep-crop-vision',
       code: '02',
       title: 'Agricultural Computer Vision',
-      subtitle: 'Multi-Camera BEV Perception, On-Device AI & Generative Vision',
+      subtitle: 'Multi-camera navigation and crop imaging',
       domain: 'Computer Vision',
       description:
-        'Multi-camera fisheye BEV free-space mapping, pseudo-depth segmentation, Jetson DLA INT8 inference, and diffusion crop synthesis.',
+        'We combine multiple fisheye cameras for bird’s-eye-view free-space mapping, use pseudo-depth cues to improve scene segmentation on embedded Jetson accelerators, and train diffusion models to augment plant disease datasets.',
       keywords: [
         'Multi-Camera BEV & Pseudo-Depth',
         'Jetson DLA On-Device Inference',
@@ -102,41 +102,40 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-02-multicam-bev.jpg',
       figureCaption:
-        'Fig. 2. Multi-camera fisheye BEV free-space perception architecture.',
+        'Multi-camera fisheye bird’s-eye-view pipeline for greenhouse free-space mapping.',
     },
     {
       id: 'smart-greenhouse-energy-simulation',
       code: '03',
       title: 'Greenhouse Modeling & Control',
-      subtitle: 'Crop–EnergyPlus Co-Simulation & Microclimate Forecasting',
+      subtitle: 'Coupled crop–climate models and energy forecasting',
       domain: 'Greenhouse & Energy',
       description:
-        'Bidirectional EnergyPlus and GreenLight thermodynamic co-simulation coupled with crop transpiration feedback and deep climate forecasting.',
+        'Plants release heat and water vapor as they grow, reshaping temperature and humidity inside a greenhouse. We couple physiological crop models with EnergyPlus and GreenLight to study yield and energy use, and train time-series models to forecast microclimates.',
       keywords: [
-        'Crop–EnergyPlus Co-Simulation',
+        'Coupled Crop–EnergyPlus Simulation',
         'GreenLight Yield–Energy Modeling',
         'Microclimate & Growth Forecasting',
       ],
       figure: '/images/figures/area-03-energyplus-cosim.png',
       figureCaption:
-        'Fig. 3. Bidirectional Crop–EnergyPlus thermodynamic co-simulation.',
+        'Bidirectional crop and EnergyPlus simulation exchanging heat and transpiration at each timestep.',
     },
     {
       id: 'autonomous-sensing-digital-twins',
       code: '04',
       title: 'Crop & Pest Monitoring Systems',
-      subtitle: 'Off-Grid Sticky-Trap Imaging & Horticultural Phenotyping',
+      subtitle: 'Off-grid insect imaging and plant phenotyping',
       domain: 'Sensing & AI',
       description:
-        'Solar-powered off-grid sticky-trap pest monitors, rail-mounted growth trackers, and horticultural phenotyping pipelines.',
+        'We build solar-powered cameras that photograph insects on yellow sticky traps without grid power, rail-mounted cameras that track strawberry growth stages, and image-based plant phenotyping tools.',
       keywords: [
         'Solar Off-Grid Sticky-Trap Imager',
         'Rail-Camera Growth Tracking',
         'Horticultural Phenotyping (Sprout-AI)',
       ],
       figure: '/images/figures/area-04-pest-trap-system.jpg',
-      figureCaption:
-        'Fig. 4. Solar-powered off-grid sticky-trap pest monitoring unit.',
+      figureCaption: 'Solar-powered sticky-trap pest monitoring unit.',
     },
   ],
   platforms: [
@@ -146,15 +145,15 @@ export const siteConfig: SiteConfig = {
       category: 'Vision 60 · Kinova 6-DoF · Jetson AGX Orin',
       kind: 'hardware',
       description:
-        'Integrated quadruped platform with a 6-DoF arm, 3-finger peduncle cutter-gripper, multi-camera DLA perception, and Behavior Tree harvesting control.',
+        'ChamDog pairs a Ghost Robotics Vision 60 quadruped with a 6-DoF Kinova arm and a three-finger stem cutter-gripper to harvest vertically grown Korean melons. Onboard multi-camera perception runs in INT8 on a Jetson AGX Orin DLA, coordinating navigation and picking through a behavior tree.',
       specs: [
-        'Ghost Robotics Vision 60 + Kinova 6-DoF Arm + 3-Finger Cutter-Gripper',
-        'Jetson AGX Orin DLA INT8 Multi-Camera Perception',
-        'Behavior Tree Harvesting Control',
+        'Ghost Robotics Vision 60 quadruped with Kinova 6-DoF arm and 3-finger cutter-gripper',
+        'Jetson AGX Orin DLA INT8 multi-camera perception',
+        'Behavior-tree harvesting control',
       ],
       image: '/images/home/chamdog-harvesting-field.jpg',
       imageCaption:
-        'ChamDog quadruped harvesting robot in vertical Korean melon cultivation.',
+        'ChamDog quadruped harvesting robot operating in a vertical Korean melon greenhouse.',
     },
     {
       id: 'greenhouse-uav-edge-rail',
@@ -162,15 +161,15 @@ export const siteConfig: SiteConfig = {
       category: 'VIO · Optical Flow · AprilTag Visual Servoing',
       kind: 'hardware',
       description:
-        'GPS-denied quadrotor UAV for autonomous narrow-aisle alignment and multi-tier strawberry growth scouting in vertical farms.',
+        'We fly custom quadrotors inside GPS-denied vertical farms to inspect stacked strawberry beds. Using visual-inertial odometry, optical flow, and AprilTag visual servoing, the drone aligns with narrow cultivation corridors and captures crop imagery at each tier.',
       specs: [
-        'VIO / Optical-Flow & AprilTag Visual Servoing Quadrotor UAVs (Multi-Tier Vertical Smart Farm Trials)',
-        'Solar Off-Grid Yellow Sticky-Trap Imager (Witty Pi + YOLO11 Ensemble)',
-        'Rail-Mounted Multi-Stage Strawberry Growth Tracker',
+        'Visual-inertial odometry (VIO) and optical-flow stabilization without GPS',
+        'AprilTag visual servoing for narrow corridor alignment',
+        'Multi-tier crop imaging along stacked vertical strawberry beds',
       ],
       image: '/images/home/nexton-smartfarm-uav.jpg',
       imageCaption:
-        'Autonomous quadrotor UAV navigating a multi-tier vertical strawberry aisle.',
+        'Autonomous indoor quadrotor UAV flying along multi-tier vertical strawberry beds.',
     },
     {
       id: 'chamdog-isaac-gazebo-sim',
@@ -179,13 +178,13 @@ export const siteConfig: SiteConfig = {
       kind: 'simulation',
       image: '/images/simulations/chamdog-isaac-sim.jpg',
       imageCaption:
-        'Parallel quadruped step-obstacle traversal training in NVIDIA Isaac Sim.',
+        'Parallel quadruped step-obstacle training in NVIDIA Isaac Sim.',
       description:
-        'Parallel RL training for step-obstacle traversal and posture balance alongside greenhouse digital twins and peduncle cutting workspaces.',
+        'We train locomotion policies in parallel in NVIDIA Isaac Sim so the quadruped can step over greenhouse ridges and keep its balance under arm payloads. Companion ROS 2 Gazebo, MuJoCo, and Bullet environments let us test vertical greenhouse navigation and stem-cutting reachability before field deployment.',
       specs: [
-        'NVIDIA Isaac Sim Parallel RL Training',
-        'ROS 2 Gazebo Vertical Greenhouse Digital Twin',
-        'MuJoCo & Bullet Physics Manipulation Analysis',
+        'NVIDIA Isaac Sim parallel reinforcement-learning locomotion training',
+        'ROS 2 Gazebo vertical greenhouse environment',
+        'MuJoCo and Bullet physics manipulation and reachability analysis',
       ],
     },
     {
@@ -195,29 +194,29 @@ export const siteConfig: SiteConfig = {
       kind: 'simulation',
       image: '/images/simulations/uav-vertical-farm-sim.jpg',
       imageCaption:
-        'Autonomous quadrotor navigating 75 cm vertical farm aisles in Gazebo Sim + PX4 SITL.',
+        'Autonomous quadrotor flying along 75 cm corridors in a simulated vertical farm using Gazebo Sim and PX4 SITL.',
       description:
-        'Software-in-the-loop 7-tier narrow-aisle flight simulator with VIO pose estimation and surrogate PPO crosswind compensation.',
+        'Using Gazebo Sim and PX4 software-in-the-loop, we simulate autonomous flight inside a seven-tier vertical farm with 75 cm corridors. The simulator tests visual-inertial pose estimation alongside reinforcement-learning controllers trained to compensate for HVAC crosswinds.',
       specs: [
-        'Gazebo Sim + PX4 SITL',
-        '7-Tier Narrow-Aisle (75 cm) VIO Navigation',
-        'Surrogate PPO Crosswind Compensation',
+        'Gazebo Sim and PX4 software-in-the-loop flight simulation',
+        'Seven-tier 75 cm narrow-corridor VIO navigation',
+        'Surrogate PPO crosswind disturbance compensation',
       ],
     },
     {
       id: 'energyplus-greenlight-digital-twin',
-      name: 'Crop–EnergyPlus Thermodynamic Co-Simulation',
+      name: 'Coupled Crop–EnergyPlus Greenhouse Simulation',
       category: 'EnergyPlus Python API · GreenLight',
       kind: 'simulation',
       image: '/images/simulations/greenhouse-energyplus-3d.jpg',
       imageCaption:
-        'Multi-span Venlo glasshouse 3D thermodynamic zoning model.',
+        '3D thermal zoning model of a multi-span Venlo glasshouse.',
       description:
-        'Multi-span Venlo glasshouse 3D zoning model bidirectionally coupled with physiological crop heat and transpiration exchange.',
+        'We couple a 3D multi-span Venlo glasshouse model in EnergyPlus with physiological crop models via the Python API so plant transpiration and sensible heat exchange update the indoor climate at every timestep. Together with GreenLight and deep time-series models, the framework evaluates heating demand, ventilation, and crop microclimates.',
       specs: [
-        'EnergyPlus Python API Bidirectional Coupling',
-        'Multi-Span 3D Microclimate Zoning',
-        'GreenLight & Deep Time-Series Forecasters',
+        'Bidirectional EnergyPlus Python API coupling with physiological crop models',
+        'Multi-span Venlo glasshouse 3D microclimate zoning',
+        'GreenLight energy modeling and deep time-series forecasting',
       ],
     },
   ],
@@ -251,8 +250,8 @@ export const siteConfig: SiteConfig = {
       name: 'Korea Agency of Education, Promotion and Information Service in Food, Agriculture, Forestry and Fisheries',
     },
     {
-      acronym: 'Seoul Future Foundation',
-      name: 'Seoul Metropolitan Government & Seoul Future Foundation (Seoul Scholarship Foundation)',
+      acronym: 'Seoul Scholarship Foundation',
+      name: 'Seoul Scholarship Foundation',
     },
   ],
   contact: {
@@ -270,14 +269,14 @@ export const siteConfig: SiteConfig = {
     githubOrgUrl: 'https://github.com/agtechresearch',
   },
   recruiting: {
-    headline: 'Prospective Students & Research Interns',
+    headline: 'Joining the Lab',
     summary:
-      'We accept Ph.D. and M.S. applicants as well as undergraduate research interns interested in agricultural robotics, computer vision, and greenhouse environmental modeling. Prospective candidates may send a CV and brief statement of research interests to Prof. Hyun Kwon Suh.',
+      'We welcome inquiries from prospective M.S. and Ph.D. students as well as undergraduate interns interested in agricultural robotics, computer vision, and greenhouse modeling. Please email Prof. Hyun Kwon Suh with your CV and a short note on the research topics you would like to pursue.',
     tracks: [
-      'Quadruped Robotics, Manipulation & Indoor UAVs (ROS 2 / RL)',
-      'Multi-Camera BEV, Edge DLA & Diffusion Vision',
-      'Crop–EnergyPlus Thermodynamic Co-Simulation',
-      'Off-Grid Sticky-Trap & Horticultural Phenotyping Systems',
+      'Robot locomotion, manipulation, and indoor drone flight',
+      'Computer vision for robot navigation and crop monitoring',
+      'Greenhouse climate modeling and energy simulation',
+      'Automated pest scouting and plant phenotyping',
     ],
   },
 };

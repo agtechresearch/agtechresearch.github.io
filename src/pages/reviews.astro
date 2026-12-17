@@ -11,8 +11,6 @@ const totalCount = sortedReviews.length;
 const years = [...new Set(sortedReviews.map((r) => r.year))].sort(
   (a, b) => b - a
 );
-const minYear = years.length > 0 ? years[years.length - 1] : 2022;
-const maxYear = years.length > 0 ? years[0] : 2026;
 
 const reviewsByYear = years.map((year) => {
   const items = sortedReviews.filter((r) => r.year === year);
@@ -40,17 +38,8 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 >
   <PageHeader title="Paper Reviews" />
 
-  {/* Single-Line Plain Monospace Summary */}
-  <div class="border-b border-ink-200 bg-ink-50/60">
-    <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <p class="font-mono text-xs tabular-nums text-ink-600">
-        {totalCount} {totalCount === 1 ? 'paper review' : 'paper reviews'} ({minYear}–{maxYear})
-      </p>
-    </div>
-  </div>
-
   {/* Non-Sticky Slim Underline Year Filter & Search Control Bar */}
-  <div id="reviews-controls" class="no-print border-b border-ink-200 bg-white">
+  <div id="reviews-controls" class="no-print border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         {/* Left: Underline Year Tabs */}
@@ -66,14 +55,14 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                 aria-pressed={idx === 0 ? 'true' : 'false'}
                 data-year-btn={tab.id}
                 class:list={[
-                  'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                  'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-sm transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
                   idx === 0
-                    ? 'border-ink-950 font-medium text-ink-950'
+                    ? 'border-brand-700 font-semibold text-ink-950'
                     : 'border-transparent text-ink-500 hover:text-ink-900',
                 ]}
               >
                 <span>{tab.label}</span>
-                <span class="font-mono text-xs tabular-nums text-ink-500">
+                <span class="tabular-nums text-xs text-ink-500">
                   {tab.count}
                 </span>
               </button>
@@ -85,20 +74,20 @@ const yearTabs: { id: string; label: string; count: number }[] = [
         <div class="flex flex-wrap items-center justify-between gap-4 pb-2 lg:justify-end">
           <div class="relative w-full sm:w-64">
             <label for="review-search" class="sr-only">
-              Filter paper reviews by title, venue, presenter, or topic
+              Search paper reviews by title, venue, presenter, or topic
             </label>
             <input
               id="review-search"
               type="search"
-              placeholder="Filter by title, venue, presenter..."
+              placeholder="Search by title, venue, presenter..."
               autocomplete="off"
-              class="min-h-[34px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
+              class="min-h-[36px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-brand-700"
             />
             <button
               id="review-search-clear"
               type="button"
               aria-label="Clear search"
-              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-mono text-sm text-ink-500 hover:text-ink-950 cursor-pointer"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-sans text-base text-ink-500 hover:text-ink-950 cursor-pointer"
             >
               &times;
             </button>
@@ -109,7 +98,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
   </div>
 
   {/* Year-Grouped Editorial Paper Review Archive */}
-  <section class="bg-white py-12 lg:py-16">
+  <section class="bg-paper py-12 lg:py-16">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <p
         id="review-filter-status"
@@ -126,18 +115,18 @@ const yearTabs: { id: string; label: string; count: number }[] = [
         id="review-empty-state"
         class="hidden border-y border-ink-200 py-14 text-center"
       >
-        <p class="text-sm font-medium text-ink-900">
-          No paper reviews match the current filter criteria.
+        <p class="text-base font-medium text-ink-900">
+          No paper reviews found.
         </p>
-        <p class="mt-1 text-xs text-ink-500">
-          Try selecting another year tab or clearing the search query.
+        <p class="mt-1 text-sm text-ink-500">
+          Try selecting another year or clearing the search query.
         </p>
         <button
           id="review-empty-reset"
           type="button"
-          class="mt-4 inline-flex min-h-[34px] items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
+          class="mt-4 inline-flex min-h-[38px] items-center rounded-[6px] border border-ink-300 bg-paper px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
         >
-          Reset filters
+          Clear filters
         </button>
       </div>
 
@@ -155,11 +144,11 @@ const yearTabs: { id: string; label: string; count: number }[] = [
             >
               <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
                 {/* Left Sticky Year Column */}
-                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
-                  <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
+                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-28 lg:shrink-0">
+                  <h2 class="font-serif text-2xl sm:text-[1.85rem] font-normal tabular-nums text-ink-950">
                     {year}
                   </h2>
-                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
+                  <p class="mt-1 text-sm tabular-nums text-ink-500">
                     <span data-year-count>{total}</span>{' '}
                     <span data-year-label>
                       {total === 1 ? 'review' : 'reviews'}
@@ -169,7 +158,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 
                 {/* Right Review Entries */}
                 <div class="flex-1 min-w-0">
-                  <div class="divide-y divide-ink-200/80 border-t border-ink-200">
+                  <div class="divide-y divide-ink-100 border-t border-ink-200">
                     {items.map((review) => {
                       const searchableText = [
                         review.date,
@@ -190,36 +179,34 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                           data-review-card
                           data-year={String(review.year)}
                           data-search={searchableText}
-                          class="print-avoid-break py-4 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                          class="print-avoid-break py-4 grid grid-cols-1 sm:grid-cols-[108px_1fr] gap-x-6 gap-y-1"
                         >
-                          {/* Left 96px Review Date Column */}
+                          {/* Left Review Date Column */}
                           <div class="sm:pt-0.5">
-                            <span class="font-mono text-xs tabular-nums text-ink-500">
+                            <span class="text-sm tabular-nums text-ink-500">
                               {review.date}
                             </span>
                           </div>
 
                           {/* Right Review Entry Column */}
                           <div class="min-w-0">
-                            <h3 class="text-[15.5px] font-medium leading-snug text-ink-950">
+                            <h3 class="text-[17px] font-semibold leading-snug text-ink-950">
                               <a
                                 href={review.reviewDocUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                class="underline decoration-ink-200 decoration-1 underline-offset-[3px] transition-colors hover:text-brand-700 hover:decoration-brand-700"
                               >
                                 {review.title}
                               </a>
                             </h3>
 
-                            <p class="mt-1 text-sm leading-relaxed text-ink-600">
-                              <span class="font-medium text-ink-950">
-                                {review.presenter}
-                              </span>
+                            <p class="mt-1 text-[14.5px] leading-relaxed text-ink-600">
+                              Presented by <span class="font-semibold text-ink-900">{review.presenter}</span>
                               {review.venue ? (
                                 <>
                                   <span class="text-ink-400"> &middot; </span>
-                                  <em class="italic text-ink-700">
+                                  <em class="font-serif italic text-[15.5px] text-ink-800">
                                     {review.venue}
                                   </em>
                                   {review.paperYear
@@ -234,8 +221,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                               ) : null}
                               {review.topic ? (
                                 <>
-                                  {' '}
-                                  <span class="text-ink-400">&middot;</span>{' '}
+                                  {' '}<span class="text-ink-400">&middot;</span>{' '}
                                   <span class="text-ink-500">
                                     {review.topic}
                                   </span>
@@ -245,23 +231,23 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                               )}
                             </p>
 
-                            <div class="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-2 font-mono text-xs text-ink-500 print:hidden">
+                            <div class="mt-1 flex flex-wrap items-center gap-x-3.5 text-[13.5px] print:hidden">
                               <a
                                 href={review.reviewDocUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex min-h-[30px] items-center px-1.5 py-0.5 font-medium text-brand-700 transition-colors hover:text-ink-950 hover:underline underline-offset-4"
+                                class="font-medium text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-800"
                               >
-                                Review Slides &#8599;
+                                Slides
                               </a>
                               {review.paperUrl && (
                                 <a
                                   href={review.paperUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  class="inline-flex min-h-[30px] items-center px-1.5 py-0.5 text-ink-500 transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                  class="text-ink-500 underline decoration-ink-200 underline-offset-4 transition-colors hover:text-brand-700"
                                 >
-                                  Paper &#8599;
+                                  Original paper
                                 </a>
                               )}
                             </div>
@@ -359,8 +345,8 @@ const yearTabs: { id: string; label: string; count: number }[] = [
           const isSelected = btn.dataset.yearBtn === activeYear;
           btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
           btn.className = isSelected
-            ? 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
-            : 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
+            ? 'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-brand-700 py-3 text-sm font-semibold text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
+            : 'inline-flex min-h-[40px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-sm text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
         });
       }
 

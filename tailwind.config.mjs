@@ -4,35 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
+        paper: '#FAFAF6',
+        surface: {
+          DEFAULT: '#FFFFFF',
+          muted: '#F1F3ED',
+        },
         ink: {
-          50: '#FAFAFA',
-          100: '#F4F4F5',
-          200: '#E4E4E7',
-          300: '#D4D4D8',
-          400: '#A1A1AA',
-          500: '#71717A',
-          600: '#525151', // Official AgTech AR Logo Charcoal
-          700: '#3F3F46',
-          800: '#27272A',
-          900: '#18181B',
-          950: '#09090B',
+          50: '#F1F3ED',
+          100: '#E3E7DF',
+          200: '#D3DAD0',
+          300: '#A6B2A5',
+          400: '#7A867B',
+          500: '#606A61', // #FAFAF6 대비 5.38:1 (AA 통과)
+          600: '#4B574E',
+          700: '#39433D', // 9.82:1
+          800: '#212922', // 14.29:1 (본문 기본)
+          900: '#1C251F',
+          950: '#18211C', // 16+:1 (헤딩)
         },
         brand: {
-          50: '#F0FDFA',
-          100: '#CCFBF1',
-          200: '#99F6E4',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#03B5AF', // Official AgTech AR Logo Teal (graphic lines/accents only)
-          600: '#02948F',
-          700: '#007A75', // WCAG AA Accessible Deep Teal for links & eyebrows on white
-          800: '#005F5B',
-          900: '#0F4C4A',
+          50: '#F0F6F0',
+          100: '#E4EFE6',
+          200: '#C7DECF',
+          300: '#9AC5AA',
+          400: '#70A889',
+          500: '#478969',
+          600: '#326F55',
+          700: '#235D49', // #FAFAF6 대비 7.34:1 (차분한 보태니컬 파인 그린 링크/강조)
+          800: '#174331', // hover
+          900: '#113426',
         },
+        viewer: '#151B18',
       },
       fontFamily: {
-        sans: ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Source Sans 3"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['"Source Serif 4"', 'Georgia', '"Times New Roman"', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
     },
   },

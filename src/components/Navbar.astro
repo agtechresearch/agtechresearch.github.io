@@ -29,9 +29,9 @@ const isCurrent = (href: string): boolean => {
 };
 ---
 
-<header class="no-print sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm border-b border-ink-200">
+<header class="no-print sticky top-0 z-50 w-full bg-paper border-b border-ink-200">
   <div class="mx-auto max-w-6xl px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between gap-3 sm:gap-6">
+    <div class="flex h-[72px] items-center justify-between gap-3 sm:gap-6">
       {/* Left Brand */}
       <a
         href="/"
@@ -48,17 +48,17 @@ const isCurrent = (href: string): boolean => {
           class="h-7 sm:h-8 w-auto shrink-0 object-contain"
         />
         <div class="flex flex-col">
-          <span class="text-[15px] sm:text-base font-semibold tracking-[-0.018em] text-ink-950 leading-tight whitespace-nowrap">
+          <span class="font-serif text-[18px] sm:text-[19px] font-medium tracking-[-0.01em] text-ink-950 leading-tight whitespace-nowrap">
             AgTech Research Lab
           </span>
-          <span class="text-[11px] text-ink-500 leading-tight mt-0.5">
+          <span class="text-xs text-ink-500 leading-tight mt-0.5">
             Sejong University
           </span>
         </div>
       </a>
 
       {/* Desktop Navigation */}
-      <nav class="hidden md:flex h-16 items-center md:gap-4 lg:gap-7 whitespace-nowrap" aria-label="Main navigation">
+      <nav class="hidden lg:flex h-[72px] items-center lg:gap-7 whitespace-nowrap" aria-label="Main navigation">
         {
           navItems.map((item) => {
             const active = isCurrent(item.href);
@@ -67,7 +67,7 @@ const isCurrent = (href: string): boolean => {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'relative inline-flex h-full items-center text-[13px] lg:text-sm whitespace-nowrap transition-colors',
+                  'relative inline-flex h-full items-center text-[15px] whitespace-nowrap transition-colors',
                   active
                     ? 'text-ink-950 font-medium'
                     : 'text-ink-600 hover:text-ink-950',
@@ -76,7 +76,7 @@ const isCurrent = (href: string): boolean => {
                 {item.label}
                 {active && (
                   <span
-                    class="absolute inset-x-0 -bottom-px h-[2px] bg-brand-500"
+                    class="absolute inset-x-0 -bottom-px h-[2px] bg-brand-700"
                     aria-hidden="true"
                   />
                 )}
@@ -87,11 +87,11 @@ const isCurrent = (href: string): boolean => {
       </nav>
 
       {/* Mobile Menu Toggle */}
-      <div class="flex items-center md:hidden">
+      <div class="flex items-center lg:hidden">
         <button
           id="mobile-menu-toggle"
           type="button"
-          class="h-11 w-11 inline-flex items-center justify-center rounded-sm text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
+          class="h-11 w-11 inline-flex items-center justify-center rounded-[6px] text-ink-700 hover:bg-ink-100 hover:text-ink-950 transition-colors"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
           aria-label="Toggle navigation menu"
@@ -133,7 +133,7 @@ const isCurrent = (href: string): boolean => {
   {/* Mobile Navigation Drawer */}
   <div
     id="mobile-nav-drawer"
-    class="hidden md:hidden border-t border-ink-200 bg-white"
+    class="hidden lg:hidden border-t border-ink-200 bg-paper"
   >
     <nav class="mx-auto max-w-6xl px-6 py-3 divide-y divide-ink-100" aria-label="Mobile navigation">
       {
@@ -144,9 +144,9 @@ const isCurrent = (href: string): boolean => {
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'mobile-nav-link min-h-[44px] flex items-center py-2.5 text-sm transition-colors',
+                'mobile-nav-link min-h-[44px] flex items-center py-2.5 text-[15px] transition-colors',
                 active
-                  ? 'text-ink-950 font-medium border-l-2 border-brand-500 pl-3'
+                  ? 'text-ink-950 font-medium border-l-2 border-brand-700 pl-3'
                   : 'text-ink-600 hover:text-ink-950 pl-3.5',
               ]}
             >
@@ -212,7 +212,7 @@ const isCurrent = (href: string): boolean => {
       'resize',
       () => {
         if (
-          window.innerWidth >= 768 &&
+          window.innerWidth >= 1024 &&
           toggleBtn.getAttribute('aria-expanded') === 'true'
         ) {
           setMenuState(false);

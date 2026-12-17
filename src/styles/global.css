@@ -11,7 +11,12 @@
   }
 
   body {
-    @apply bg-white text-ink-800 antialiased font-sans;
+    @apply bg-paper font-sans text-base sm:text-[16.5px] text-ink-800 antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-serif font-medium text-ink-950;
   }
 
   ::selection {
@@ -27,7 +32,7 @@
   }
 }
 
-.font-mono {
+.tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
@@ -82,7 +87,7 @@ details > summary::-webkit-details-marker {
   html,
   body {
     background: #ffffff !important;
-    color: #09090b !important;
+    color: #18211c !important;
     font-size: 10.5pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
@@ -95,6 +100,7 @@ details > summary::-webkit-details-marker {
   #pub-controls,
   #members-anchor-bar,
   #gallery-controls,
+  #reviews-controls,
   #research-toc,
   #gallery-lightbox,
   #figure-lightbox,
@@ -123,22 +129,27 @@ details > summary::-webkit-details-marker {
   h4 {
     break-after: avoid;
     page-break-after: avoid;
-    color: #09090b !important;
+    color: #18211c !important;
   }
 
   .text-ink-500,
   .text-ink-600,
   .text-ink-700 {
-    color: #27272a !important;
+    color: #212922 !important;
   }
 
   .text-brand-700 {
-    color: #18181b !important;
+    color: #1c251f !important;
+  }
+
+  .bg-paper {
+    background-color: #ffffff !important;
   }
 
   .bg-ink-50,
   .bg-ink-50\/60,
-  .bg-ink-100 {
+  .bg-ink-100,
+  .bg-surface-muted {
     background-color: transparent !important;
   }
 
@@ -146,6 +157,6 @@ details > summary::-webkit-details-marker {
   .border-ink-200,
   .border-ink-200\/80,
   .border-ink-300 {
-    border-color: #a1a1aa !important;
+    border-color: #a6b2a5 !important;
   }
 }

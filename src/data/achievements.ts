@@ -44,8 +44,7 @@ export const scholarships: ScholarshipItem[] = [
     year: 2026,
     date: '2026.10',
     program: '2026 AI Seoul Tech Research Scholarship',
-    sponsor: 'Seoul Metropolitan Government & Seoul Future Foundation',
-    grantSummary: 'KRW 40M/yr (Ph.D.) · KRW 20M/yr (M.S.)',
+    sponsor: 'Seoul Scholarship Foundation',
     recipients: [
       {
         name: 'Hyeonji Park',
@@ -61,7 +60,7 @@ export const scholarships: ScholarshipItem[] = [
       },
     ],
     description:
-      'Three graduate researchers in the lab were selected for the 2026 AI Seoul Tech Research Scholarship supporting graduate research in agricultural robotics, computer vision, and greenhouse modeling.',
+      'Three graduate students were selected for the 2026 AI Seoul Tech Research Scholarship.',
     linkUrl:
       'https://pr.sejong.ac.kr/news/people/student.do?mode=view&articleNo=895330&article.offset=20&articleLimit=10',
     linkLabel: 'Sejong News',
@@ -71,8 +70,7 @@ export const scholarships: ScholarshipItem[] = [
     year: 2025,
     date: '2025.09',
     program: '2025 AI Seoul Tech Graduate Scholarship',
-    sponsor: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
-    grantSummary: 'Graduate Research Scholarship (Ph.D. & M.S.)',
+    sponsor: 'Seoul Scholarship Foundation',
     recipients: [
       {
         name: 'Hyeonji Park',
@@ -89,7 +87,7 @@ export const scholarships: ScholarshipItem[] = [
       {
         name: 'DongSeok Shin',
         degree: 'M.S. Student',
-        note: 'Representative Scholar Speaker',
+        note: 'Spoke on behalf of the recipients',
       },
       {
         name: 'DoHyeon Lee',
@@ -97,7 +95,7 @@ export const scholarships: ScholarshipItem[] = [
       },
     ],
     description:
-      'Five graduate researchers in the lab (Hyeonji Park, Yoel Kim, SeungUn Ha, DongSeok Shin, and DoHyeon Lee) were selected for the 2025 AI Seoul Tech Graduate Scholarship supporting graduate research in agricultural robotics and greenhouse vision, with DongSeok Shin serving as the representative scholar speaker.',
+      'Five graduate students were selected for the 2025 AI Seoul Tech Graduate Scholarship, and DongSeok Shin spoke on behalf of the scholarship recipients.',
   },
 ];
 
@@ -122,7 +120,7 @@ export const milestones: MilestoneItem[] = [
     images: [
       {
         src: '/images/gallery/ksbec-2026-muan-group.jpg',
-        caption: 'Lab researchers at KSBEC 2026',
+        caption: 'Lab members at KSBEC 2026',
       },
       {
         src: '/images/gallery/ksbec-2026-muan-poster-park-hyeonji.jpg',
@@ -155,11 +153,10 @@ export const milestones: MilestoneItem[] = [
     year: 2026,
     date: '2026.10',
     category: 'Scholarship',
-    title: 'Three Researchers Selected for 2026 AI Seoul Tech Research Scholarship',
-    organization: 'Seoul Metropolitan Government & Seoul Future Foundation',
+    title: '2026 AI Seoul Tech Research Scholarship',
+    organization: 'Seoul Scholarship Foundation',
     people: ['Hyeonji Park (Ph.D.)', 'Yoel Kim (Ph.D.)', 'DoHyeon Lee (M.S.)'],
-    description:
-      'Selected for the 2026 AI Seoul Tech Research Scholarship (KRW 40M/yr Ph.D., KRW 20M/yr M.S.).',
+    description: 'Three graduate students were selected for the scholarship.',
     linkUrl:
       'https://pr.sejong.ac.kr/news/people/student.do?mode=view&articleNo=895330&article.offset=20&articleLimit=10',
     linkLabel: 'Sejong News',
@@ -204,7 +201,7 @@ export const milestones: MilestoneItem[] = [
       },
       {
         src: '/images/gallery/cigr-2026-turin-poster-kim-yoel.jpg',
-        caption: 'Poster ID 721 (Crop–EnergyPlus co-simulation) — Yoel Kim',
+        caption: 'Poster ID 721 (Coupled crop–EnergyPlus simulation) — Yoel Kim',
       },
       {
         src: '/images/gallery/cigr-2026-turin-poster-jeon-hyeongseo.jpg',
@@ -243,7 +240,7 @@ export const milestones: MilestoneItem[] = [
     ],
   },
   {
-    id: 'milestone-nexton-uav-2026',
+    id: 'milestone-vertical-farm-uav-2026',
     year: 2026,
     date: '2026.05',
     category: 'Field & Robotics',
@@ -252,7 +249,7 @@ export const milestones: MilestoneItem[] = [
     images: [
       {
         src: '/images/home/nexton-smartfarm-uav.jpg',
-        caption: 'Autonomous quadrotor UAV in multi-tier strawberry aisles',
+        caption: 'Autonomous indoor drone flying along stacked rows of strawberries',
       },
     ],
   },
@@ -270,6 +267,7 @@ export const milestones: MilestoneItem[] = [
       'DoHyeon Lee',
       'Yoel Kim',
       'Hyeongjin Park',
+      'Chang Hyeon Baek',
       'Prof. Hyun Kwon Suh',
     ],
     description:
@@ -286,7 +284,7 @@ export const milestones: MilestoneItem[] = [
     images: [
       {
         src: '/images/gallery/kisp-2026-byeonsan-group.jpg',
-        caption: 'Lab researchers at KSPIS 2026 plenary hall',
+        caption: 'Graduate students at KSPIS 2026 plenary hall',
       },
     ],
   },
@@ -365,7 +363,7 @@ export const milestones: MilestoneItem[] = [
     title:
       'Korean Patent Application — Posture Stabilization Control System and Method for Quadruped Robot',
     subtitle: 'Application No. 10-2025-0195955 (Filed Dec 11, 2025)',
-    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
       'Hyeonji Park',
@@ -409,7 +407,7 @@ export const milestones: MilestoneItem[] = [
       },
       {
         src: '/images/gallery/ksbec-2025-jeju-3.jpg',
-        caption: 'Automated plant tray handling facility on tour',
+        caption: 'Automated seedling tray handling system visited during the field tour',
       },
     ],
   },
@@ -464,17 +462,17 @@ export const milestones: MilestoneItem[] = [
     year: 2025,
     date: '2025.09',
     category: 'Scholarship',
-    title: 'Five Researchers Selected for 2025 AI Seoul Tech Graduate Scholarship',
-    organization: 'Seoul Metropolitan Government & Seoul Scholarship Foundation',
+    title: '2025 AI Seoul Tech Graduate Scholarship',
+    organization: 'Seoul Scholarship Foundation',
     people: [
-      'Hyeonji Park',
-      'Yoel Kim',
-      'SeungUn Ha',
-      'DongSeok Shin',
-      'DoHyeon Lee',
+      'Hyeonji Park (Ph.D.)',
+      'Yoel Kim (M.S.)',
+      'SeungUn Ha (Ph.D.)',
+      'DongSeok Shin (M.S.)',
+      'DoHyeon Lee (M.S.)',
     ],
     description:
-      'Five graduate researchers selected for the 2025 AI Seoul Tech Graduate Scholarship (DongSeok Shin, representative scholar speaker).',
+      'Five graduate students were selected for the scholarship, and DongSeok Shin spoke on behalf of the scholarship recipients.',
   },
   {
     id: 'milestone-smart-agri-ai-2025',
@@ -499,7 +497,7 @@ export const milestones: MilestoneItem[] = [
     title:
       'Korean Patent Application — Crop Harvesting Quadruped Walking Robot Control System and Method',
     subtitle: 'Application No. 10-2025-0121816 (Filed Aug 29, 2025)',
-    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
       'SoonDuk Kwon',
@@ -540,7 +538,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Patent & Tech Transfer',
     title: 'Korean Patent Application — Intelligent Greenhouse Control System',
     subtitle: 'Application No. 10-2025-0092921 (Filed Jul 10, 2025)',
-    organization: 'Sejong University IACF & Gyeongsangbuk-do (GBARES)',
+    organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
       'SoonDuk Kwon',
@@ -594,7 +592,7 @@ export const milestones: MilestoneItem[] = [
       {
         src: '/images/home/seongju-greenhouse-group.jpg',
         caption:
-          'Joint field trial team at GBARES Seongju Korean Melon Research Institute',
+          'Joint field trial team at the Seongju Korean Melon & Vegetable Research Institute (GBARES)',
       },
       {
         src: '/images/gallery/chamoe-greenhouse-field.jpg',
@@ -740,7 +738,7 @@ export const milestones: MilestoneItem[] = [
       },
       {
         src: '/images/gallery/utokyo-2024-symposium-seminar.jpg',
-        caption: 'Mini-symposium seminar session at The University of Tokyo',
+        caption: 'Seminar session at the University of Tokyo',
       },
     ],
   },
@@ -776,7 +774,7 @@ export const milestones: MilestoneItem[] = [
       },
       {
         src: '/images/gallery/alarad-2023-italy-2.jpg',
-        caption: 'Joint technical discussion with Korea–Italy partners',
+        caption: 'Research discussion with ALARAD collaborators in Italy',
       },
     ],
   },

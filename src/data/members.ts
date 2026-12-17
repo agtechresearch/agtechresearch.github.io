@@ -3,7 +3,7 @@ import type { Alumnus, Member, PIProfile } from '../types/content';
 export const piProfile: PIProfile = {
   name: 'Hyun Kwon Suh, Ph.D.',
   koreanName: '서현권',
-  title: 'Associate Professor / Principal Investigator',
+  title: 'Associate Professor',
   department: 'Department of Integrative Biological Sciences and Industry',
   university: 'Sejong University',
   secondaryRole: 'Founder & CEO, Digilog Inc.',
@@ -223,13 +223,13 @@ export const members: Member[] = [
     },
   },
 
-  // Undergraduate Researchers (4)
+  // Undergraduate Students (4)
   {
     id: 'hyeongseo-jeon',
     name: 'Hyeongseo Jeon',
     koreanName: '전형서',
     group: 'undergrad',
-    role: 'Undergraduate Researcher',
+    role: 'Undergraduate Student',
     period: '2024.08 – Present',
     photo: '/images/members/jeon-hyeongseo.jpg',
     initials: 'HJ',
@@ -246,7 +246,7 @@ export const members: Member[] = [
     name: 'Yejin Kim',
     koreanName: '김예진',
     group: 'undergrad',
-    role: 'Undergraduate Researcher',
+    role: 'Undergraduate Student',
     period: '2026.07 – Present',
     initials: 'YK',
     researchTopics: [
@@ -262,7 +262,7 @@ export const members: Member[] = [
     name: 'Minseo Kang',
     koreanName: '강민서',
     group: 'undergrad',
-    role: 'Undergraduate Researcher',
+    role: 'Undergraduate Student',
     period: '2026.09 – Present',
     initials: 'MK',
     researchTopics: [
@@ -278,7 +278,7 @@ export const members: Member[] = [
     name: 'Wonho Lee',
     koreanName: '이원호',
     group: 'undergrad',
-    role: 'Undergraduate Researcher',
+    role: 'Undergraduate Student',
     period: '2026.07 – Present',
     initials: 'WL',
     researchTopics: [

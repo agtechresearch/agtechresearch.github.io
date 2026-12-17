@@ -18,26 +18,26 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
 ---
 
 <BaseLayout
-  title="Research Areas & Platforms"
-  description="Core research themes, system architecture figures, field robotics hardware, simulation frameworks, and sponsored R&D grants at AgTech Research Lab, Sejong University."
+  title="Research"
+  description="Our research covers Korean melon harvesting robots, indoor drones, computer vision for crops, greenhouse modeling, and pest monitoring at Sejong University."
   currentPath="/research/"
 >
   <PageHeader title="Research" />
 
   {/* 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID WITH ACADEMIC FIGURES) */}
-  <section id="areas" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+  <section id="areas" class="pt-8 pb-16 lg:pt-10 lg:pb-20 border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-3">
           <div class="lg:sticky lg:top-24">
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
+            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
               Research Areas
             </h2>
 
             <nav
               id="research-toc"
               aria-label="Research area sections"
-              class="no-print hidden lg:block mt-6 border-t border-ink-200 pt-4"
+              class="no-print hidden lg:block mt-5 border-t border-ink-200 pt-4"
             >
               <ul class="space-y-2.5">
                 {
@@ -45,12 +45,9 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     <li>
                       <a
                         href={`#${pillar.id}`}
-                        class="group flex items-baseline gap-2.5 text-xs text-ink-600 hover:text-brand-700 transition-colors"
+                        class="block text-[14px] leading-snug text-ink-600 hover:text-brand-700 transition-colors"
                       >
-                        <span class="font-mono text-[11px] text-ink-500 group-hover:text-brand-700 transition-colors">
-                          {pillar.code}
-                        </span>
-                        <span>{pillar.title}</span>
+                        {pillar.title}
                       </a>
                     </li>
                   ))
@@ -62,66 +59,50 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
 
         <div class="lg:col-span-9 divide-y divide-ink-200 border-t border-ink-200">
           {
-            siteConfig.pillars.map((pillar, idx) => {
+            siteConfig.pillars.map((pillar) => {
               const figDims = getPublicImageDimensions(pillar.figure);
-              const figLabel = `Fig. ${idx + 1} · System Architecture`;
               return (
                 <article
                   id={pillar.id}
-                  class="print-avoid-break py-10 first:pt-8 last:pb-0 grid grid-cols-1 sm:grid-cols-[44px_1fr] gap-2 sm:gap-5"
+                  class="print-avoid-break scroll-mt-24 py-10 first:pt-8 last:pb-0"
                 >
-                  <span class="font-mono text-xs font-medium text-brand-700 pt-1">
-                    {pillar.code}
-                  </span>
+                  <h3 class="text-[20px] sm:text-[21px] font-semibold tracking-[-0.01em] text-ink-950">
+                    {pillar.title}
+                  </h3>
+                  <p class="mt-0.5 text-[14px] text-ink-500">
+                    {pillar.subtitle}
+                  </p>
 
-                  <div>
-                    <h3 class="text-lg sm:text-xl font-semibold tracking-[-0.015em] text-ink-950">
-                      {pillar.title}
-                    </h3>
-                    <p class="mt-0.5 text-xs font-medium text-ink-500">
-                      {pillar.subtitle}
-                    </p>
+                  <p class="mt-3 text-[15.5px] leading-[1.7] text-ink-700">
+                    {pillar.description}
+                  </p>
 
-                    <p class="mt-3 text-sm sm:text-[15px] leading-relaxed text-ink-600">
-                      {pillar.description}
-                    </p>
-
-                    <figure class="mt-5 group">
-                      <button
-                        type="button"
-                        data-fig-trigger
-                        data-fig-src={pillar.figure}
-                        data-fig-alt={pillar.figureCaption}
-                        data-fig-label={figLabel}
-                        data-fig-title={pillar.title}
-                        data-fig-caption={pillar.figureCaption}
-                        aria-label={`Enlarge Fig. ${idx + 1}: ${pillar.title}`}
-                        class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white p-4 sm:p-5 transition-colors hover:border-ink-500 group-hover:border-ink-500"
-                      >
-                        <img
-                          src={pillar.figure}
-                          alt=""
-                          width={figDims?.width}
-                          height={figDims?.height}
-                          class="max-h-80 w-full h-auto object-contain mx-auto block"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </button>
-                      <figcaption class="mt-2 font-mono text-[11px] leading-relaxed text-ink-500">
-                        {pillar.figureCaption}{' '}
-                        <button
-                          type="button"
-                          data-fig-proxy
-                          tabindex="-1"
-                          aria-hidden="true"
-                          class="no-print inline-flex items-center font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
-                        >
-                          Enlarge&nbsp;&#8599;
-                        </button>
-                      </figcaption>
-                    </figure>
-                  </div>
+                  <figure class="mt-5">
+                    <button
+                      type="button"
+                      data-fig-trigger
+                      data-fig-src={pillar.figure}
+                      data-fig-alt={pillar.figureCaption}
+                      data-fig-label={pillar.title}
+                      data-fig-title={pillar.title}
+                      data-fig-caption={pillar.figureCaption}
+                      aria-label={`View larger figure: ${pillar.title}`}
+                      class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface p-4 sm:p-5 transition-colors hover:border-brand-700"
+                    >
+                      <img
+                        src={pillar.figure}
+                        alt=""
+                        width={figDims?.width}
+                        height={figDims?.height}
+                        class="max-h-80 w-full h-auto object-contain mx-auto block"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </button>
+                    <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                      {pillar.figureCaption}
+                    </figcaption>
+                  </figure>
                 </article>
               );
             })
@@ -131,25 +112,25 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     </div>
   </section>
 
-  {/* 2. PLATFORMS & SIMULATION FRAMEWORKS */}
-  <section id="platforms" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
+  {/* 2. ROBOTS & SIMULATION */}
+  <section id="platforms" class="py-16 lg:py-20 border-b border-ink-200 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-3">
           <div class="lg:sticky lg:top-24">
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-              Platforms &amp; Simulation
+            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
+              Robots &amp; Simulation
             </h2>
           </div>
         </div>
 
         <div class="lg:col-span-9 space-y-12">
-          {/* Field Hardware */}
+          {/* Robots & Sensing Systems */}
           {
             fieldPlatforms.length > 0 && (
               <div>
-                <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700 mb-4">
-                  Field Hardware
+                <h3 class="font-serif text-lg font-medium text-ink-950 mb-4">
+                  Robots &amp; Sensing Systems
                 </h3>
                 <div class="divide-y divide-ink-200 border-t border-ink-200">
                   {fieldPlatforms.map((platform) => {
@@ -162,20 +143,20 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-5 sm:gap-6 items-start"
+                        class="print-avoid-break scroll-mt-24 py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[190px_1fr] gap-5 sm:gap-6 items-start"
                       >
                         {platform.image && (
-                          <figure class="w-full group">
+                          <figure class="w-full">
                             <button
                               type="button"
                               data-fig-trigger
                               data-fig-src={platform.image}
                               data-fig-alt={captionText}
-                              data-fig-label={`Field Hardware · ${platform.category}`}
+                              data-fig-label={platform.category}
                               data-fig-title={platform.name}
                               data-fig-caption={captionText}
-                              aria-label={`Enlarge photograph: ${platform.name}`}
-                              class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-ink-50 transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                              aria-label={`View larger photograph: ${platform.name}`}
+                              class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface-muted transition-colors hover:border-brand-700"
                             >
                               <img
                                 src={platform.image}
@@ -187,28 +168,17 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                                 decoding="async"
                               />
                             </button>
-                            <figcaption class="mt-1.5 text-right leading-none">
-                              <button
-                                type="button"
-                                data-fig-proxy
-                                tabindex="-1"
-                                aria-hidden="true"
-                                class="no-print inline-flex items-center font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
-                              >
-                                Enlarge&nbsp;&#8599;
-                              </button>
-                            </figcaption>
                           </figure>
                         )}
 
                         <div>
-                          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                          <p class="text-[13.5px] font-medium text-ink-500">
                             {platform.category}
                           </p>
-                          <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
+                          <h4 class="mt-1 text-[17px] sm:text-lg font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
                             {platform.name}
                           </h4>
-                          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+                          <p class="mt-2 text-[15px] leading-relaxed text-ink-700">
                             {platform.description}
                           </p>
                         </div>
@@ -220,12 +190,12 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             )
           }
 
-          {/* Simulation & Digital Twin Frameworks */}
+          {/* Simulation & Digital Twins */}
           {
             simPlatforms.length > 0 && (
               <div>
-                <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700 mb-4">
-                  Simulation &amp; Digital Twin Frameworks
+                <h3 class="font-serif text-lg font-medium text-ink-950 mb-4">
+                  Simulation &amp; Digital Twins
                 </h3>
                 <div class="divide-y divide-ink-200 border-t border-ink-200">
                   {simPlatforms.map((platform) => {
@@ -238,20 +208,20 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                     return (
                       <article
                         id={platform.id}
-                        class="print-avoid-break py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[270px_1fr] gap-5 sm:gap-6 items-start"
+                        class="print-avoid-break scroll-mt-24 py-6 first:pt-5 last:pb-0 grid grid-cols-1 sm:grid-cols-[240px_1fr] md:grid-cols-[270px_1fr] gap-5 sm:gap-6 items-start"
                       >
                         {platform.image && (
-                          <figure class="w-full group">
+                          <figure class="w-full">
                             <button
                               type="button"
                               data-fig-trigger
                               data-fig-src={platform.image}
                               data-fig-alt={captionText}
-                              data-fig-label={`Simulation Framework · ${platform.category}`}
+                              data-fig-label={platform.category}
                               data-fig-title={platform.name}
                               data-fig-caption={captionText}
-                              aria-label={`Enlarge simulation figure: ${platform.name}`}
-                              class="cursor-zoom-in group block w-full text-left border border-ink-200/80 bg-white transition-colors hover:border-ink-500 group-hover:border-ink-500"
+                              aria-label={`View larger simulation figure: ${platform.name}`}
+                              class="cursor-zoom-in block w-full text-left rounded-[6px] overflow-hidden border border-ink-200 bg-surface transition-colors hover:border-brand-700"
                             >
                               <img
                                 src={platform.image}
@@ -263,28 +233,17 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
                                 decoding="async"
                               />
                             </button>
-                            <figcaption class="mt-1.5 text-right leading-none">
-                              <button
-                                type="button"
-                                data-fig-proxy
-                                tabindex="-1"
-                                aria-hidden="true"
-                                class="no-print inline-flex items-center font-mono text-[11px] font-medium text-brand-700 hover:text-ink-950 transition-colors cursor-zoom-in"
-                              >
-                                Enlarge&nbsp;&#8599;
-                              </button>
-                            </figcaption>
                           </figure>
                         )}
 
                         <div>
-                          <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-500">
+                          <p class="text-[13.5px] font-medium text-ink-500">
                             {platform.category}
                           </p>
-                          <h4 class="mt-1 text-base sm:text-lg font-semibold tracking-[-0.015em] text-ink-950 leading-snug">
+                          <h4 class="mt-1 text-[17px] sm:text-lg font-semibold tracking-[-0.01em] text-ink-950 leading-snug">
                             {platform.name}
                           </h4>
-                          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+                          <p class="mt-2 text-[15px] leading-relaxed text-ink-700">
                             {platform.description}
                           </p>
                         </div>
@@ -300,49 +259,47 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
     </div>
   </section>
 
-  {/* 3. SPONSORED RESEARCH (SLIM ACADEMIC GRANT LEDGER) */}
-  <section id="projects" class="py-16 lg:py-20 bg-white">
+  {/* 3. RESEARCH PROJECTS (SLIM ACADEMIC GRANT LEDGER) */}
+  <section id="projects" class="py-16 lg:py-20 bg-paper">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         <div class="lg:col-span-3">
           <div class="lg:sticky lg:top-24">
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-              Sponsored Grants
+            <h2 class="font-serif text-xl sm:text-2xl font-medium tracking-[-0.01em] text-ink-950">
+              Research Projects
             </h2>
           </div>
         </div>
 
         <div class="lg:col-span-9 space-y-10">
-          {/* Ongoing Grants */}
+          {/* Current Projects */}
           <div>
-            <div class="flex items-baseline justify-between mb-3">
-              <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
-                Ongoing Grants
-              </h3>
-              <span class="font-mono text-xs text-ink-500">
-                {ongoingProjects.length} active
+            <h3 class="font-serif text-lg font-medium text-ink-950 mb-3">
+              Current Projects{' '}
+              <span class="font-sans text-sm font-normal text-ink-500 tabular-nums">
+                ({ongoingProjects.length})
               </span>
-            </div>
+            </h3>
 
             <div class="divide-y divide-ink-200 border-y border-ink-200">
               {
                 ongoingProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
+                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-4 rounded-[6px] target:bg-brand-50 transition-colors grid grid-cols-1 md:grid-cols-[150px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
-                    <div class="font-mono text-xs text-ink-500">
+                    <div class="tabular-nums text-[14px] text-ink-500">
                       {project.period}
                     </div>
-                    <div class="text-sm font-medium text-ink-950 leading-snug">
+                    <div class="text-[15px] font-medium text-ink-950 leading-snug">
                       {project.title}
                     </div>
                     <div class="md:text-right">
-                      <span class="text-xs font-medium text-ink-700">
+                      <span class="text-[13.5px] font-medium text-ink-700">
                         {project.funder}
                       </span>
                       {project.grantNo && (
-                        <span class="block font-mono text-[11px] text-ink-500">
+                        <span class="block tabular-nums text-[13px] text-ink-500">
                           {project.grantNo}
                         </span>
                       )}
@@ -353,36 +310,34 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             </div>
           </div>
 
-          {/* Completed Grants */}
+          {/* Completed Projects */}
           <div>
-            <div class="flex items-baseline justify-between mb-3">
-              <h3 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-500">
-                Completed Grants
-              </h3>
-              <span class="font-mono text-xs text-ink-500">
-                {completedProjects.length} completed
+            <h3 class="font-serif text-lg font-medium text-ink-950 mb-3">
+              Completed Projects{' '}
+              <span class="font-sans text-sm font-normal text-ink-500 tabular-nums">
+                ({completedProjects.length})
               </span>
-            </div>
+            </h3>
 
             <div class="divide-y divide-ink-200 border-y border-ink-200">
               {
                 completedProjects.map((project) => (
                   <div
                     id={project.id}
-                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-3.5 rounded-sm target:bg-brand-50/70 transition-colors grid grid-cols-1 md:grid-cols-[140px_1fr_215px] gap-1 md:gap-4 items-baseline"
+                    class="print-avoid-break scroll-mt-24 -mx-3 px-3 py-4 rounded-[6px] target:bg-brand-50 transition-colors grid grid-cols-1 md:grid-cols-[150px_1fr_215px] gap-1 md:gap-4 items-baseline"
                   >
-                    <div class="font-mono text-xs text-ink-500">
+                    <div class="tabular-nums text-[14px] text-ink-500">
                       {project.period}
                     </div>
-                    <div class="text-sm font-medium text-ink-950 leading-snug">
+                    <div class="text-[15px] font-medium text-ink-950 leading-snug">
                       {project.title}
                     </div>
                     <div class="md:text-right">
-                      <span class="text-xs font-medium text-ink-700">
+                      <span class="text-[13.5px] font-medium text-ink-700">
                         {project.funder}
                       </span>
                       {project.grantNo && (
-                        <span class="block font-mono text-[11px] text-ink-500">
+                        <span class="block tabular-nums text-[13px] text-ink-500">
                           {project.grantNo}
                         </span>
                       )}
