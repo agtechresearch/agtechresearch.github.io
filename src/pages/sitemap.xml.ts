@@ -3,9 +3,10 @@ import type { APIRoute } from 'astro';
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/research/', priority: '0.9', changefreq: 'monthly' },
-  { path: '/publications/', priority: '0.9', changefreq: 'weekly' },
   { path: '/members/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/publications/', priority: '0.9', changefreq: 'weekly' },
   { path: '/gallery/', priority: '0.8', changefreq: 'monthly' },
+  { path: '/reviews/', priority: '0.8', changefreq: 'weekly' },
 ];
 
 export const GET: APIRoute = ({ site }) => {

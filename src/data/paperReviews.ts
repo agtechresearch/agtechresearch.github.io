@@ -7,7 +7,8 @@ export interface PaperReviewItem {
   paperYear?: number;
   presenter: string;
   topic?: string;
-  url?: string;
+  reviewDocUrl: string; // 연구실 발표자가 발표에 사용한 실제 문서/슬라이드 링크 (113건 100% 필수!)
+  paperUrl?: string; // 원문 논문 DOI/arXiv 링크 (보조용)
 }
 
 export const paperReviews: PaperReviewItem[] = [
@@ -20,7 +21,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Yoel Kim',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.109021',
+    reviewDocUrl: 'https://drive.google.com/file/d/1ZP2aFj306LQKSO1rdR37Q3_0PkU81mfm/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.109021',
   },
   {
     id: '2026-11-06-ha-learning-quadcopter-controller',
@@ -31,7 +33,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/tro.2025.3577037',
+    reviewDocUrl: 'https://drive.google.com/file/d/1gNt8n_3KRE4h8fgZyB1oMnvO1DFZbgmR/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1109/tro.2025.3577037',
   },
   {
     id: '2026-10-30-kim-optimal-temperature-setpoint',
@@ -42,7 +45,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.biosystemseng.2025.104250',
+    reviewDocUrl: 'https://canva.link/p48pdqpqvew3djj',
+    paperUrl: 'https://doi.org/10.1016/j.biosystemseng.2025.104250',
   },
   {
     id: '2026-10-02-lee-tractorroadbev-bev-multi',
@@ -53,7 +57,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.62678/ijics202603.10309',
+    reviewDocUrl: 'https://drive.google.com/file/d/1UR2d7S700kW0FDByRQ8CLjmIvj_45lp9/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.62678/ijics202603.10309',
   },
   {
     id: '2026-09-18-shin-pddm-pseudo-depth',
@@ -64,7 +69,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://arxiv.org/abs/2503.18393',
+    reviewDocUrl: 'https://www.canva.com/design/DAHVJJYaFcQ/gK-3aI87YKXhzKIo7P8utQ/edit',
+    paperUrl: 'https://arxiv.org/abs/2503.18393',
   },
   {
     id: '2026-09-11-ha-real-time-path',
@@ -75,7 +81,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.jii.2025.100938',
+    reviewDocUrl: 'https://canva.link/jwwcnealvm12h1i',
+    paperUrl: 'https://doi.org/10.1016/j.jii.2025.100938',
   },
   {
     id: '2026-09-02-kim-simulation-strawberry-yield',
@@ -86,7 +93,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.3389/fpls.2025.1544735',
+    reviewDocUrl: 'https://canva.link/gd8yw7dsto1623q',
+    paperUrl: 'https://doi.org/10.3389/fpls.2025.1544735',
   },
   {
     id: '2026-08-26-park-active-obstacle-separation',
@@ -97,7 +105,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.atech.2026.102037',
+    reviewDocUrl: 'https://drive.google.com/open?id=1dEFTCY1Mgn2fkWW7vTeXkNAzM59RNTY5',
+    paperUrl: 'https://doi.org/10.1016/j.atech.2026.102037',
   },
   {
     id: '2026-08-19-kwon-image-is-worth',
@@ -108,7 +117,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Junyoung Kwon',
     topic: 'Crop & Pest Vision',
-    url: 'https://arxiv.org/abs/2010.11929',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/17ntfnaC74tQcUAIwoLYtlUdX7ZlNXTsp9RKoIAYh0Tw/edit?usp=sharing',
+    paperUrl: 'https://arxiv.org/abs/2010.11929',
   },
   {
     id: '2026-08-06-lee-double-sphere-camera',
@@ -119,7 +129,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2018,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/3DV.2018.00069',
+    reviewDocUrl: 'https://drive.google.com/file/d/1YwwenBGaucBrA__7r7Gex2y_LuS9Yqn3/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/3DV.2018.00069',
   },
   {
     id: '2026-07-28-park-scalable-diffusion-models',
@@ -130,7 +141,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Hyeongjin Park',
     topic: 'Generative AI & Diffusion',
-    url: 'https://doi.org/10.1109/iccv51070.2023.00387',
+    reviewDocUrl: 'https://canva.link/1uw8doea3oh9si9',
+    paperUrl: 'https://doi.org/10.1109/iccv51070.2023.00387',
   },
   {
     id: '2026-07-28-kim-profit-optimization-greenhouse',
@@ -141,7 +153,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.2503/hortj.szd-117',
+    reviewDocUrl: 'https://canva.link/s138idcr5lhcgrz',
+    paperUrl: 'https://doi.org/10.2503/hortj.szd-117',
   },
   {
     id: '2026-07-16-park-field-validation-vision',
@@ -152,7 +165,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.inpa.2026.05.008',
+    reviewDocUrl: 'https://drive.google.com/open?id=1W8XugqPMPFTFat0_ATVEc5E_t4HAsdX9',
+    paperUrl: 'https://doi.org/10.1016/j.inpa.2026.05.008',
   },
   {
     id: '2026-07-09-shin-delving-into-devils',
@@ -163,7 +177,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/tpami.2023.3333838',
+    reviewDocUrl: 'https://www.canva.com/design/DAHOtlNhYXQ/dffK6-OGNghVyanDOhLeiQ/edit',
+    paperUrl: 'https://doi.org/10.1109/tpami.2023.3333838',
   },
   {
     id: '2026-07-02-lee-visual-language-guided',
@@ -174,7 +189,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'DoHyeon Lee',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2026.112058',
+    reviewDocUrl: 'https://drive.google.com/file/d/1F1Gqc4T08Ed9Ew1fP8brK95VL3kS1jfo/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2026.112058',
   },
   {
     id: '2026-07-02-ha-gait-eight-efficient',
@@ -185,7 +201,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/iros60139.2025.11246447',
+    reviewDocUrl: 'https://canva.link/d22h1in36sbdpau',
+    paperUrl: 'https://doi.org/10.1109/iros60139.2025.11246447',
   },
   {
     id: '2026-05-29-park-high-resolution-image',
@@ -196,7 +213,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Hyeongjin Park',
     topic: 'Generative AI & Diffusion',
-    url: 'https://doi.org/10.1109/cvpr52688.2022.01042',
+    reviewDocUrl: 'https://canva.link/m9lu4xvvfhiivb6',
+    paperUrl: 'https://doi.org/10.1109/cvpr52688.2022.01042',
   },
   {
     id: '2026-05-29-kim-advancing-building-energy',
@@ -207,7 +225,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.enbuild.2024.114788',
+    reviewDocUrl: 'https://canva.link/djjnjk673ouz884',
+    paperUrl: 'https://doi.org/10.1016/j.enbuild.2024.114788',
   },
   {
     id: '2026-05-19-park-malmm-multi-agent',
@@ -218,7 +237,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/iros60139.2025.11247340',
+    reviewDocUrl: 'https://www.canva.com/design/DAHJ5l16Rgw/R-fBUgFZdimY5YgIaQgKRA/edit',
+    paperUrl: 'https://doi.org/10.1109/iros60139.2025.11247340',
   },
   {
     id: '2026-05-19-ha-advanced-canopy-size',
@@ -229,7 +249,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2025.110501',
+    reviewDocUrl: 'https://canva.link/5ieoof2myy3n0us',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110501',
   },
   {
     id: '2026-05-07-lee-tri-perspective-view',
@@ -240,7 +261,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/cvpr52729.2023.00890',
+    reviewDocUrl: 'https://drive.google.com/file/d/1P6F0mYGs3vjo6_uWbCvm7uMtwGiM-GrA/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/cvpr52729.2023.00890',
   },
   {
     id: '2026-04-30-kim-toward-integrated-crop',
@@ -251,7 +273,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.nexus.2025.100592',
+    reviewDocUrl: 'https://canva.link/d96swcmvc9khgf9',
+    paperUrl: 'https://doi.org/10.1016/j.nexus.2025.100592',
   },
   {
     id: '2026-04-30-park-denoising-diffusion-implicit',
@@ -262,7 +285,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Hyeongjin Park',
     topic: 'Generative AI & Diffusion',
-    url: 'https://arxiv.org/abs/2010.02502',
+    reviewDocUrl: 'https://www.canva.com/design/DAHISByQCSI/S5F1h9iXv94CppFsVAKVnw/edit',
+    paperUrl: 'https://arxiv.org/abs/2010.02502',
   },
   {
     id: '2026-04-30-park-denoising-diffusion-probabilistic',
@@ -273,7 +297,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2020,
     presenter: 'Hyeongjin Park',
     topic: 'Generative AI & Diffusion',
-    url: 'https://arxiv.org/abs/2006.11239',
+    reviewDocUrl: 'https://www.canva.com/design/DAHISByQCSI/S5F1h9iXv94CppFsVAKVnw/edit',
+    paperUrl: 'https://arxiv.org/abs/2006.11239',
   },
   {
     id: '2026-04-16-park-view-planning-grape',
@@ -284,7 +309,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/lra.2024.3357397',
+    reviewDocUrl: 'https://www.canva.com/design/DAHG6LYFpIU/cqvmNU1tryJsfuR-SauOQg/edit',
+    paperUrl: 'https://doi.org/10.1109/lra.2024.3357397',
   },
   {
     id: '2026-04-16-shin-multi-task-deep',
@@ -295,7 +321,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.109776',
+    reviewDocUrl: 'https://www.canva.com/design/DAHGKA7UFd8/5lkpcEIF_y1lHvjunAvQRg/edit?utm_content=DAHGKA7UFd8&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.109776',
   },
   {
     id: '2026-04-09-lee-mvat-multi-view',
@@ -306,7 +333,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/wacv61042.2026.00590',
+    reviewDocUrl: 'https://drive.google.com/file/d/1_yah6Pdf-Ct9ISRtXa5EMFsRpWzMagEW/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/wacv61042.2026.00590',
   },
   {
     id: '2026-04-02-ha-learning-walk-deep',
@@ -317,7 +345,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.15607/rss.2019.xv.011',
+    reviewDocUrl: 'https://canva.link/18644q3dmuuk430',
+    paperUrl: 'https://doi.org/10.15607/rss.2019.xv.011',
   },
   {
     id: '2026-03-19-kim-development-crop-growth',
@@ -328,7 +357,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.biosystemseng.2023.12.012',
+    reviewDocUrl: 'https://www.canva.com/design/DAHERDYpoX4/3FcHwuTN6LnGTJ-2L9qv2w/edit?utm_content=DAHERDYpoX4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.biosystemseng.2023.12.012',
   },
   {
     id: '2026-03-12-park-autonomous-robotic-pepper',
@@ -339,7 +369,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/lra.2025.3542322',
+    reviewDocUrl: 'https://www.canva.com/design/DAHDiBB6FdQ/FTK31o_seIFqKZL9xbdh9A/edit?utm_content=DAHDiBB6FdQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1109/lra.2025.3542322',
   },
   {
     id: '2026-03-12-lee-accelerating-weed-detection',
@@ -350,7 +381,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2025.110608',
+    reviewDocUrl: 'https://drive.google.com/file/d/1JvSfbrqnqbcna6mY0yfHQkk_gA93LZS-/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110608',
   },
   {
     id: '2026-03-05-shin-efficient-multi-task',
@@ -361,7 +393,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1016/j.patcog.2024.110601',
+    reviewDocUrl: 'https://www.canva.com/design/DAHCxrvyhRo/xE3_lu9o7nwYRXG3PnB5Cw/edit?utm_content=DAHCxrvyhRo&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.patcog.2024.110601',
   },
   {
     id: '2026-01-28-jeon-visual-servoing-3',
@@ -372,7 +405,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeongseo Jeon',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/isie54533.2024.10595721',
+    reviewDocUrl: 'https://drive.google.com/file/d/1EMtrcg20-cWgN_naHYymWBicogWB3oLR/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1109/isie54533.2024.10595721',
   },
   {
     id: '2026-01-28-kim-ai-driven-energy',
@@ -383,7 +417,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2026,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.jclepro.2025.147276',
+    reviewDocUrl: 'https://www.canva.com/design/DAG_lEJ3lwQ/jhXMe_MWp0ZUy4VM6Tk51g/edit?utm_content=DAG_lEJ3lwQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.jclepro.2025.147276',
   },
   {
     id: '2026-01-15-park-human-centered-approach',
@@ -394,7 +429,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2023.108116',
+    reviewDocUrl: 'https://www.canva.com/design/DAG-XP3FSUk/kqxnHkke7bc9B1IES1zRYw/edit?utm_content=DAG-XP3FSUk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2023.108116',
   },
   {
     id: '2026-01-15-lee-towards-evidential-class',
@@ -405,7 +441,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1609/aaai.v38i6.28367',
+    reviewDocUrl: 'https://drive.google.com/file/d/1h5FcrOsr63CctHQegGC8q7JT5SQsU7P5/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1609/aaai.v38i6.28367',
   },
   {
     id: '2026-01-09-shin-blessing-depth-anything',
@@ -416,7 +453,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1016/j.plaphe.2025.100005',
+    reviewDocUrl: 'https://www.canva.com/design/DAG9uf4W0Ho/A_5x_MJpWI29L2XgXv3pwA/edit?utm_content=DAG9uf4W0Ho&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.plaphe.2025.100005',
   },
   {
     id: '2026-01-09-ha-single-shot-6dof',
@@ -427,7 +465,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/iros58592.2024.10802107',
+    reviewDocUrl: 'https://drive.google.com/file/d/1-CmuOaOoK8rYc_12FB384i8LH3Y5P3tm/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/iros58592.2024.10802107',
   },
   {
     id: '2025-12-18-kim-energy-efficiency-modelling',
@@ -438,7 +477,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.enconman.2025.120471',
+    reviewDocUrl: 'https://www.canva.com/design/DAG5hUnIhbc/9Dx-Ehm7i2NnrVdaURHaiA/edit?utm_content=DAG5hUnIhbc&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.enconman.2025.120471',
   },
   {
     id: '2025-11-26-lee-quantifying-effects-ground',
@@ -449,7 +489,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1109/access.2023.3256723',
+    reviewDocUrl: 'https://drive.google.com/file/d/1IZ9M8E-vtGAoiDQDmheBG7v7_-TRVDjz/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/access.2023.3256723',
   },
   {
     id: '2025-11-13-shin-amt-net-attention',
@@ -460,7 +501,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1016/j.neucom.2025.129468',
+    reviewDocUrl: 'https://drive.google.com/file/d/1a23L3_D0Haz7nhF6RD09Z5MapW0BynLu/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.neucom.2025.129468',
   },
   {
     id: '2025-11-13-ha-ai-assisted-cotton',
@@ -471,7 +513,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'SeungUn Ha',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.3390/s23218671',
+    reviewDocUrl: 'https://drive.google.com/file/d/1GNvqFRi7uzCs7IctpsQ935GTo16ZkmSL/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.3390/s23218671',
   },
   {
     id: '2025-11-05-kim-addressing-data-imbalance',
@@ -482,7 +525,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Yoel Kim',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1109/icaic60265.2024.10433841',
+    reviewDocUrl: 'https://drive.google.com/file/d/1pzmhnZts7MxQwzvW2Hjsmr-BlnMlOBsY/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/icaic60265.2024.10433841',
   },
   {
     id: '2025-10-23-lee-assessing-multi-camera',
@@ -493,7 +537,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.109164',
+    reviewDocUrl: 'https://drive.google.com/file/d/1x0rkfndQfCUWNsFnDmYUk2B6HFIgtxfd/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.109164',
   },
   {
     id: '2025-10-14-shin-multi-task-vision',
@@ -504,7 +549,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'DongSeok Shin',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/ojits.2023.3335648',
+    reviewDocUrl: 'https://drive.google.com/file/d/1eAvonqHUpfNyIltUYwHjv54CI82VqHbv/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/ojits.2023.3335648',
   },
   {
     id: '2025-10-14-ha-novel-augmentation-techniques',
@@ -515,7 +561,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Generative AI & Diffusion',
-    url: 'https://doi.org/10.1016/j.compbiomed.2025.109899',
+    reviewDocUrl: 'https://drive.google.com/file/d/1dKUKSkKL9D86tXScubh0loVI1kQhB66N/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compbiomed.2025.109899',
   },
   {
     id: '2025-09-11-park-vision-language-action',
@@ -526,7 +573,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://arxiv.org/abs/2505.04769',
+    reviewDocUrl: 'https://drive.google.com/file/d/1BHU5HfBfgLABlWk1noy2rYOKJTU9ph89/view?usp=drive_link',
+    paperUrl: 'https://arxiv.org/abs/2505.04769',
   },
   {
     id: '2025-09-04-lee-polarization-imaging-bruise',
@@ -537,7 +585,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'EunGyu Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.postharvbio.2022.111916',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1pLMM3n2HbJuNFDH53iWTS3OXxBaOFF2o/edit?usp=drive_link&ouid=105804584568461505698&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.postharvbio.2022.111916',
   },
   {
     id: '2025-08-27-kim-simulating-impact-climate',
@@ -548,7 +597,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.sftr.2024.100354',
+    reviewDocUrl: 'https://drive.google.com/file/d/1UJvcV2oVDthNRqnUZGgCgCTBf3tyW0Ou/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.sftr.2024.100354',
   },
   {
     id: '2025-08-21-jeon-development-agricultural-product',
@@ -559,7 +609,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeongseo Jeon',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.33778/kcsa.2024.24.5.097',
+    reviewDocUrl: 'https://drive.google.com/file/d/1P9xBuEKioNvPinBhURxyJsC9p-UZCwyy/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.33778/kcsa.2024.24.5.097',
   },
   {
     id: '2025-08-21-shin-multi-task-learning',
@@ -570,7 +621,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.108719',
+    reviewDocUrl: 'https://www.canva.com/design/DAGwfwQA4uk/z3MxXHXbz8nIMlKVXg44fA/edit?utm_content=DAGwfwQA4uk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.108719',
   },
   {
     id: '2025-08-12-park-autonomous-navigation-method',
@@ -581,7 +633,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2025.110001',
+    reviewDocUrl: 'https://drive.google.com/file/d/1MJP0cBAj7DYIp_gXoM-EOZqr7Pj5tib7/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110001',
   },
   {
     id: '2025-08-07-lee-fb-bev-bev',
@@ -592,7 +645,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'EunGyu Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/iccv51070.2023.00637',
+    reviewDocUrl: 'https://drive.google.com/file/d/1G5x7TfRDqt0aoGd553ltDV9E3UyIVvPo/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/iccv51070.2023.00637',
   },
   {
     id: '2025-08-07-kim-best-combinations-energy',
@@ -603,7 +657,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.apenergy.2024.125163',
+    reviewDocUrl: 'https://drive.google.com/file/d/1CxKEJ0gGUkngjUb3qboLrfAEro8GKm4V/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.apenergy.2024.125163',
   },
   {
     id: '2025-08-07-lee-development-portable-device',
@@ -614,7 +669,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.13031/aim.202500215',
+    reviewDocUrl: 'https://drive.google.com/file/d/1IulcOVbk6aIrBwiNoh5mKn6zPffgeYBE/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.13031/aim.202500215',
   },
   {
     id: '2025-07-30-lee-lift-splat-shoot',
@@ -625,7 +681,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2020,
     presenter: 'EunGyu Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1007/978-3-030-58568-6_12',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1nnVKqDcIqKdnKt6vosrfYlsEhZZm8nY1/edit?slide=id.p1#slide=id.p1',
+    paperUrl: 'https://doi.org/10.1007/978-3-030-58568-6_12',
   },
   {
     id: '2025-07-30-jeon-crop-mapping-yield',
@@ -636,7 +693,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeongseo Jeon',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.5391/jkiis.2024.34.2.135',
+    reviewDocUrl: 'https://www.notion.so/LiDAR-Visual-Inertial-23fac0662e9c80c9936bd5297e844580?source=copy_link',
+    paperUrl: 'https://doi.org/10.5391/jkiis.2024.34.2.135',
   },
   {
     id: '2025-07-23-shin-dark-side-lighting',
@@ -647,7 +705,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.jclepro.2024.142359',
+    reviewDocUrl: 'https://drive.google.com/file/d/1in0LS7a9Njv5UBLWsiWFyyQBR0yncncb/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.jclepro.2024.142359',
   },
   {
     id: '2025-07-23-park-experimental-evaluation-commercial',
@@ -658,7 +717,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1007/s41315-024-00412-4',
+    reviewDocUrl: 'https://www.canva.com/design/DAGsXlD_osM/hZsxfHGN_zgV593eBkeTuQ/edit?utm_content=DAGsXlD_osM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1007/s41315-024-00412-4',
   },
   {
     id: '2025-07-09-ha-uav-path-planning',
@@ -669,7 +729,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'SeungUn Ha',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2025.110651',
+    reviewDocUrl: 'https://drive.google.com/file/d/12N2oZGx3yW-BX_1F41_otiy8_K6dy7DU/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110651',
   },
   {
     id: '2025-07-02-lee-grasping-partially-occluded',
@@ -680,7 +741,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'EunGyu Lee',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1007/978-3-031-26422-1_14',
+    reviewDocUrl: 'https://www.canva.com/design/DAGrDzFIIF4/R5HvJP_xXVNFYmSwP5OVqA/edit?ui=eyJIIjp7IkEiOnRydWV9fQ',
+    paperUrl: 'https://doi.org/10.1007/978-3-031-26422-1_14',
   },
   {
     id: '2025-05-19-shin-transformers-without-normalization',
@@ -691,7 +753,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1109/cvpr52734.2025.01388',
+    reviewDocUrl: 'https://www.canva.com/design/DAGnr42ViLM/oZt1zr14Oc3uZWzSFKIFWQ/edit?utm_content=DAGnr42ViLM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton',
+    paperUrl: 'https://doi.org/10.1109/cvpr52734.2025.01388',
   },
   {
     id: '2025-05-19-lee-fusion-mask-rcnn',
@@ -702,7 +765,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2022.106864',
+    reviewDocUrl: 'https://drive.google.com/file/d/16CZV5Lbf_UVX4ZmtmHY00Nj4qs_D26sW/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2022.106864',
   },
   {
     id: '2025-05-12-ha-drone-harvest-data',
@@ -713,7 +777,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'SeungUn Ha',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.34133/plantphenomics.0086',
+    reviewDocUrl: 'https://drive.google.com/file/d/1N6pQpjmevdejQyGx4LMcYycr_eK7x4zP/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.34133/plantphenomics.0086',
   },
   {
     id: '2025-05-12-kim-autonomous-drone-navigation',
@@ -724,7 +789,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'Sangjun Kim',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.6109/jkiice.2019.23.8.936',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1umlX3LPVt-92EKIjT3xm7-ll94Sqc-_n/edit?usp=drive_link&ouid=101374841146444546951&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.6109/jkiice.2019.23.8.936',
   },
   {
     id: '2025-04-16-kim-container-farms-energy',
@@ -735,7 +801,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.jclepro.2023.138353',
+    reviewDocUrl: 'https://drive.google.com/file/d/1EacWZma3y3-7ovFQ-gWEhjqw23V84dib/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.jclepro.2023.138353',
   },
   {
     id: '2025-04-16-park-deep-learning-approach',
@@ -746,7 +813,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/access.2024.3520233',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1aoZGhm759hEOENwMvGfaYhDkL8q_1UivwXVNt0EhX_g/edit?usp=sharing',
+    paperUrl: 'https://doi.org/10.1109/access.2024.3520233',
   },
   {
     id: '2025-03-31-lee-optigrasp-optimized-grasp',
@@ -757,7 +825,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'EunGyu Lee',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/iros60139.2025.11245882',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1-odt8x2NV1g2hD-fZeZ5tODkEoulupa-/edit?usp=drive_link&ouid=105804584568461505698&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1109/iros60139.2025.11245882',
   },
   {
     id: '2025-03-31-jeon-melon-fruit-detection',
@@ -768,7 +837,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeongseo Jeon',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.12791/ksbec.2024.33.4.352',
+    reviewDocUrl: 'https://drive.google.com/file/d/1E8cVXrULOq0ALlBn_yypdjGSIRzs34on/view?usp=share_link',
+    paperUrl: 'https://doi.org/10.12791/ksbec.2024.33.4.352',
   },
   {
     id: '2025-03-24-lee-tomato-harvesting-robotic',
@@ -779,7 +849,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'DoHyeon Lee',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2022.107300',
+    reviewDocUrl: 'https://drive.google.com/file/d/1vsSJG2C5KfUDIyoLWTLof6EURTRTlGf5/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2022.107300',
   },
   {
     id: '2025-03-24-shin-detection-picking-point',
@@ -790,7 +861,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2025.110168',
+    reviewDocUrl: 'https://drive.google.com/file/d/1VP-s71vCBwboEd85bSvvTdliYG46reRz/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110168',
   },
   {
     id: '2025-03-10-kim-optimisation-energy-efficient',
@@ -801,7 +873,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.biosystemseng.2020.11.012',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/11Rz1f2MVjjwooS3PTP653vD1K6bR3r0y/edit?usp=sharing&ouid=117786888903543433713&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.biosystemseng.2020.11.012',
   },
   {
     id: '2025-03-10-kim-yolo-crop-pests',
@@ -812,7 +885,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Sangjun Kim',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.5762/kais.2024.25.7.603',
+    reviewDocUrl: 'https://drive.google.com/file/d/16_i_cGLOZoyPAtloyoKncl91snP3HaQU/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.5762/kais.2024.25.7.603',
   },
   {
     id: '2025-02-26-park-navigation-path-extraction',
@@ -823,7 +897,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.compag.2020.105911',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1ja5fy3sWiHD16o0bzqTEpKLAdU5hSU8wIGvzXpul3Nc/edit',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2020.105911',
   },
   {
     id: '2025-02-20-shin-pp-yolo-deep',
@@ -834,7 +909,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2025.110052',
+    reviewDocUrl: 'https://drive.google.com/file/d/1ePDdEo5kp2Em4os6KhN-f4bnaM4NzngF/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2025.110052',
   },
   {
     id: '2025-02-20-kim-comparative-study-deep',
@@ -845,7 +921,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Sangjun Kim',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.1016/j.engappai.2023.106034',
+    reviewDocUrl: 'https://bittersweet-daisy-319.notion.site/A-comparative-study-of-deep-learning-and-Internet-of-Things-for-precision-agriculture-19953e32016180288222dfe1444bd661?pvs=4',
+    paperUrl: 'https://doi.org/10.1016/j.engappai.2023.106034',
   },
   {
     id: '2025-02-12-jeon-drone-mounted-fruit',
@@ -856,7 +933,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Hyeongseo Jeon',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.20910/JASE.2022.16.1.49',
+    reviewDocUrl: 'https://keen-mongoose-4d1.notion.site/8b02610957c54ef5911f219b184c0a9c',
+    paperUrl: 'https://doi.org/10.20910/JASE.2022.16.1.49',
   },
   {
     id: '2025-02-12-lee-active-learning-maskal',
@@ -867,7 +945,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2022.106917',
+    reviewDocUrl: 'https://drive.google.com/file/d/1LH4A-vYHhlXMuwPYCi0vblj6FtdycJ06/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2022.106917',
   },
   {
     id: '2025-02-06-shin-pomelo-net-lightweight',
@@ -878,7 +957,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2025,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.109760',
+    reviewDocUrl: 'https://drive.google.com/file/d/1SqPihUnY4XRQUBw6l-SxBLYmH0KPcxtU/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.109760',
   },
   {
     id: '2025-01-23-lee-image-segmentation-deep',
@@ -889,7 +969,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1109/tpami.2021.3059968',
+    reviewDocUrl: 'https://drive.google.com/file/d/13p-x6_9EeDGmlIfBe7jfYEb5dvty6z_Q/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/tpami.2021.3059968',
   },
   {
     id: '2025-01-16-shin-tinysegformer-lightweight-visual',
@@ -900,7 +981,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2024.108740',
+    reviewDocUrl: 'https://drive.google.com/file/d/1LhjpvbuJ6AA2QzlXRBPq0_hFKNFCvzw6/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2024.108740',
   },
   {
     id: '2025-01-10-lee-implementation-monocular-orb',
@@ -911,7 +993,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'DoHyeon Lee',
     topic: '3D & BEV Vision',
-    url: 'https://doi.org/10.1109/ica-symp56348.2023.10044953',
+    reviewDocUrl: 'https://drive.google.com/file/d/1cflAG3kj0Ty3VrXrTmFi6xnHsPJ0_51_/view?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/ica-symp56348.2023.10044953',
   },
   {
     id: '2024-11-21-lee-real-time-object',
@@ -922,7 +1005,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DoHyeon Lee',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1109/icit58233.2024.10540740',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/182XtFGQqu9u7RVYUg_D25h5tLfn2iw7F8MzrxbKeczo/edit?usp=drive_link',
+    paperUrl: 'https://doi.org/10.1109/icit58233.2024.10540740',
   },
   {
     id: '2024-11-21-shin-synthetic-meets-authentic',
@@ -933,7 +1017,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.atech.2024.100614',
+    reviewDocUrl: 'https://www.notion.so/Synthetic-meets-authentic-Leveraging-LLM-generated-datasets-for-YOLO11-and-YOLOv10-based-apple-dete-1428879c8c1c801d85a7e65482f2eda1?pvs=4',
+    paperUrl: 'https://doi.org/10.1016/j.atech.2024.100614',
   },
   {
     id: '2024-10-10-shin-going-deeper-convolutions',
@@ -944,7 +1029,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2015,
     presenter: 'DongSeok Shin',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1109/cvpr.2015.7298594',
+    reviewDocUrl: 'https://subdued-rodent-1d9.notion.site/GoogLeNet-Going-Deeper-with-Convolutions-1128879c8c1c801d9019e163d8968caa?pvs=4',
+    paperUrl: 'https://doi.org/10.1109/cvpr.2015.7298594',
   },
   {
     id: '2024-10-10-lee-imagenet-classification-deep',
@@ -955,7 +1041,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2017,
     presenter: 'DoHyeon Lee',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1145/3065386',
+    reviewDocUrl: 'https://flawless-primula-128.notion.site/ImageNet-Classification-with-Deep-Convolutional-Neural-Networks-9fa26dce2e4a42efa3bd9d0c1658f29f?pvs=4',
+    paperUrl: 'https://doi.org/10.1145/3065386',
   },
   {
     id: '2024-05-01-lee-iot-equipped-ai',
@@ -966,7 +1053,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'DoHyeon Lee',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.1109/access.2022.3152544',
+    reviewDocUrl: 'https://flawless-primula-128.notion.site/IoT-Equipped-and-AI-Enabled-Next-Generation-Smart-Agriculture-A-Critical-Review-Current-Challenges-f7a5011051be4dd18bd52e9dd05caa97?pvs=4',
+    paperUrl: 'https://doi.org/10.1109/access.2022.3152544',
   },
   {
     id: '2024-04-17-kim-greenhouse-cultivation-mediterranean',
@@ -977,7 +1065,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.tsep.2021.101102',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1wHgf_VcRNtLqp33vs2CrnRPJUnIqWujm/edit?usp=sharing&ouid=117786888903543433713&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.tsep.2021.101102',
   },
   {
     id: '2024-03-20-kim-deep-learning-model',
@@ -988,7 +1077,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Yoel Kim',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.1186/s13007-023-01122-x',
+    reviewDocUrl: 'https://docs.google.com/document/d/1wS9ua22O7caNoHYeFeyaTVlIcSiZhdrccczc9Ef2Xjs/edit?usp=sharing',
+    paperUrl: 'https://doi.org/10.1186/s13007-023-01122-x',
   },
   {
     id: '2023-07-27-park-edgenext-efficiently-amalgamated',
@@ -999,7 +1089,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1007/978-3-031-25082-8_1',
+    reviewDocUrl: 'https://rhetorical-flame-926.notion.site/EdgeNeXt-Efficiently-Amalgamated-CNN-Transformer-Architecture-for-Mobile-Vision-Applications-88ebb47146404a57822a5f01e99362c7?pvs=4',
+    paperUrl: 'https://doi.org/10.1007/978-3-031-25082-8_1',
   },
   {
     id: '2023-07-20-kim-deep-learning-approaches',
@@ -1010,7 +1101,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Yoel Kim',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://arxiv.org/abs/2102.09024',
+    reviewDocUrl: 'https://cloud-dinner-b1c.notion.site/Deep-Learning-Approaches-for-Forecasting-Strawberry-Yields-and-Prices-Using-Satellite-Images-and-Sta-58eb4fe5581c4c588821797b3d5a39ee?pvs=4',
+    paperUrl: 'https://arxiv.org/abs/2102.09024',
   },
   {
     id: '2023-06-29-kim-grapevine-variety-identification',
@@ -1021,7 +1113,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'Yoel Kim',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2019.104855',
+    reviewDocUrl: 'https://cloud-dinner-b1c.notion.site/Grapevine-variety-identification-using-Big-Data-collected-with-miniaturized-spectrometer-combined--cdb3f6cd8c3b4890a5f9e7ef27904a50?pvs=4',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2019.104855',
   },
   {
     id: '2023-06-08-ahn-autoformer-decomposition-transformers',
@@ -1032,7 +1125,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Ju Yeon Ahn',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://arxiv.org/abs/2106.13008',
+    reviewDocUrl: 'https://drive.google.com/file/d/1VLv7BUTOuEtn0Tb_afXYQMYlvgZ6LbQN/view?usp=drive_link',
+    paperUrl: 'https://arxiv.org/abs/2106.13008',
   },
   {
     id: '2023-06-01-park-segment-anything-is',
@@ -1043,7 +1137,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2024,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1007/s11633-023-1385-0',
+    reviewDocUrl: 'https://rhetorical-flame-926.notion.site/Segment-Anything-Is-Not-Always-Perfect-An-Investigation-of-SAM-on-Different-Real-world-Applications-d7e61604839b41e099727f9b41f9e07d',
+    paperUrl: 'https://doi.org/10.1007/s11633-023-1385-0',
   },
   {
     id: '2023-05-18-kim-hierarchical-optimization-control',
@@ -1054,7 +1149,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.compag.2020.105854',
+    reviewDocUrl: 'https://drive.google.com/file/d/1JaX4cMQ-M8IPfgBACZt3sHCNRUvxiWXA/view?usp=share_link',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2020.105854',
   },
   {
     id: '2023-05-02-ahn-are-transformers-effective',
@@ -1065,7 +1161,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2023,
     presenter: 'Ju Yeon Ahn',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.1609/aaai.v37i9.26317',
+    reviewDocUrl: 'https://drive.google.com/file/d/1u_-xieF4rTJqN7Z6-cEAtN72dZxjiFxv/view?usp=drivesdk',
+    paperUrl: 'https://doi.org/10.1609/aaai.v37i9.26317',
   },
   {
     id: '2022-09-14-kim-plant-factories-are',
@@ -1076,7 +1173,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Yoel Kim',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.3389/fpls.2020.592171',
+    reviewDocUrl: 'https://docs.google.com/presentation/d/1g8Le-OfQvFPwHfa2KTBbAXr6kRPwVchf/edit?usp=sharing&ouid=117786888903543433713&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.3389/fpls.2020.592171',
   },
   {
     id: '2022-08-24-kim-crop-yield-prediction',
@@ -1087,7 +1185,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2020,
     presenter: 'Doyeon Kim',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.1109/access.2020.2992480',
+    reviewDocUrl: 'https://brindle-nasturtium-26d.notion.site/Crop-8e172578665248b6a3725b8eb7bc6031',
+    paperUrl: 'https://doi.org/10.1109/access.2020.2992480',
   },
   {
     id: '2022-08-24-park-smart-agriculture-iot',
@@ -1098,7 +1197,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'Hyeonji Park',
     topic: 'Robotics & Control',
-    url: 'https://doi.org/10.1016/j.future.2019.04.041',
+    reviewDocUrl: 'https://docs.google.com/document/d/1N-dYtasFTrFNpM47tpGmEybMutQWGAYw/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.future.2019.04.041',
   },
   {
     id: '2022-08-24-ahn-long-short-term',
@@ -1109,7 +1209,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Ju Yeon Ahn',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1002/int.22620',
+    reviewDocUrl: 'https://drive.google.com/file/d/1qujqSc3WxAGu9HTQlrqnmxB_Kup7NSxj/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1002/int.22620',
   },
   {
     id: '2022-08-05-kim-mobilevit-light-weight',
@@ -1120,7 +1221,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Doyeon Kim',
     topic: 'Crop & Pest Vision',
-    url: 'https://arxiv.org/abs/2110.02178',
+    reviewDocUrl: 'https://velog.io/@finallazy/MobileViT-tg8h2xiy',
+    paperUrl: 'https://arxiv.org/abs/2110.02178',
   },
   {
     id: '2022-08-05-park-optimal-smart-contract',
@@ -1131,7 +1233,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Hyeonji Park',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.compag.2021.106573',
+    reviewDocUrl: 'https://docs.google.com/document/d/1zKFcbyDVsSeWUmCi5R42UfOh2xkTUskn/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2021.106573',
   },
   {
     id: '2022-08-05-ahn-time-serial-analysis',
@@ -1142,7 +1245,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2020,
     presenter: 'Ju Yeon Ahn',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.compag.2020.105402',
+    reviewDocUrl: 'https://drive.google.com/file/d/1pJzJlZVkHXW781jW2tmr6BHZQM7TjaAG/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2020.105402',
   },
   {
     id: '2022-07-06-park-accurate-imputation-greenhouse',
@@ -1153,7 +1257,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Hyeonji Park',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.3390/s21062187',
+    reviewDocUrl: 'https://docs.google.com/document/d/1ImY5bB8MS2iTyEiqED7cnslIxQghcG66/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.3390/s21062187',
   },
   {
     id: '2022-07-06-ahn-knowledge-transfer-adapting',
@@ -1164,7 +1269,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Ju Yeon Ahn',
     topic: 'Greenhouse & Energy',
-    url: 'https://doi.org/10.1016/j.compag.2021.106136',
+    reviewDocUrl: 'https://drive.google.com/file/d/1FOa8dArtkrXP47FbE5UiHAN5I9npp6R9/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2021.106136',
   },
   {
     id: '2022-06-08-park-application-status-challenges',
@@ -1175,7 +1281,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.inpa.2021.06.003',
+    reviewDocUrl: 'https://docs.google.com/document/d/1YlvSFyQTDyt6u-5R2HBQDIh9YEZ25zbo/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.inpa.2021.06.003',
   },
   {
     id: '2022-06-08-ahn-disease-detection-tomato',
@@ -1186,7 +1293,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Ju Yeon Ahn',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2020.105951',
+    reviewDocUrl: 'https://drive.google.com/file/d/17kCNb2mGYiSYb2KGJBEfqZBjFby4WnoL/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2020.105951',
   },
   {
     id: '2022-04-27-ahn-real-time-strawberry',
@@ -1197,7 +1305,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2022,
     presenter: 'Ju Yeon Ahn',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2021.106586',
+    reviewDocUrl: 'https://drive.google.com/file/d/1MWONle2Xb580HouvsgziEt820__H9z5o/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2021.106586',
   },
   {
     id: '2022-04-27-park-instance-segmentation-model',
@@ -1208,7 +1317,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.3390/s21196565',
+    reviewDocUrl: 'https://docs.google.com/document/d/1bRUnEXqQeGwqORLofQTFoddMEullIPzA/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.3390/s21196565',
   },
   {
     id: '2022-04-06-ahn-improved-vision-detection',
@@ -1219,7 +1329,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2021,
     presenter: 'Ju Yeon Ahn',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.3389/fpls.2020.559172',
+    reviewDocUrl: 'https://drive.google.com/file/d/1AG_nPCOLaC9MX1pgwV47xmhAFUs8_zXX/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.3389/fpls.2020.559172',
   },
   {
     id: '2022-04-06-park-smart-data-driven',
@@ -1230,7 +1341,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2020,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.inpa.2019.10.005',
+    reviewDocUrl: 'https://docs.google.com/document/d/1uF_Xh93PlIJGuUagwO68uWm13no7TQzF/edit?rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.inpa.2019.10.005',
   },
   {
     id: '2022-03-23-park-fruit-detection-strawberry',
@@ -1241,7 +1353,8 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'Hyeonji Park',
     topic: 'Crop & Pest Vision',
-    url: 'https://doi.org/10.1016/j.compag.2019.06.001',
+    reviewDocUrl: 'https://docs.google.com/document/d/1XzFX40ax15tMEsthG3uNvLJiNlHLXzAK/edit?usp=sharing&ouid=101278294230121759830&rtpof=true&sd=true',
+    paperUrl: 'https://doi.org/10.1016/j.compag.2019.06.001',
   },
   {
     id: '2022-03-23-ahn-strawberry-yield-prediction',
@@ -1252,6 +1365,7 @@ export const paperReviews: PaperReviewItem[] = [
     paperYear: 2019,
     presenter: 'Ju Yeon Ahn',
     topic: 'Time-Series & Smart Farming',
-    url: 'https://doi.org/10.3390/rs11131584',
+    reviewDocUrl: 'https://drive.google.com/file/d/1V3AOJw8Gr2-OePhRQCR5iygy4Qrpzqzh/view?usp=sharing',
+    paperUrl: 'https://doi.org/10.3390/rs11131584',
   },
 ];
