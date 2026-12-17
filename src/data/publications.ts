@@ -2,7 +2,7 @@ import type { Publication } from '../types/content';
 
 export const publications: Publication[] = [
   // ============================================================================
-  // 2026 (21 Publications)
+  // 2026 (22 Publications)
   // ============================================================================
   {
     id: 'lee-2026-plant-phenomics-fireblight',
@@ -484,6 +484,7 @@ export const publications: Publication[] = [
     venueDetail: 'Poster P4-1 · p. 203 · Jeju, May 2026',
     indexing: 'KCI / Domestic',
     domains: ['Computer Vision', 'Robotics & Harvesting'],
+    award: 'Best Presentation Award',
     projectId: 'chamdog-ondevice-gbares-2026',
     bibtex: `@inproceedings{shin2026pseudodepth,
   title={An Empirical Study on Class-Wise Effects of Pseudo-Depth Fusion in Greenhouse Navigation Segmentation},
@@ -513,6 +514,30 @@ export const publications: Publication[] = [
   author={Kim, Yoel and Lee, Dongkyu and Park, Hyeongjin and Suh, Hyun Kwon},
   booktitle={Proceedings of the Korean Society for Agricultural Machinery Spring Conference},
   pages={222},
+  year={2026}
+}`,
+  },
+  {
+    id: 'suh-2026-kspis-plenary-diffusion',
+    year: 2026,
+    type: 'conf-dom',
+    format: 'oral',
+    title:
+      'A New Eye for Plant Imaging: Possibilities Opened by Diffusion Models for Plant Disease Diagnosis',
+    authors: ['Hyun Kwon Suh'],
+    labAuthors: ['Hyun Kwon Suh'],
+    correspondingAuthors: ['Hyun Kwon Suh'],
+    venue: '2026 Conference of the Korean Society for Plant Image Science (KSPIS)',
+    venueDetail: 'Invited Plenary Lecture · Byeonsan, Mar 2026',
+    indexing: 'KCI / Domestic',
+    domains: ['Computer Vision', 'Sensing & AI'],
+    projectId: 'unmanned-pest-control-ipet',
+    bibtex: `@inproceedings{suh2026kspis,
+  title={A New Eye for Plant Imaging: Possibilities Opened by {Diffusion Models} for Plant Disease Diagnosis},
+  author={Suh, Hyun Kwon},
+  booktitle={Proceedings of the Korean Society for Plant Image Science ({KSPIS}) Conference},
+  note={Invited Plenary Lecture},
+  address={Buan, Republic of Korea},
   year={2026}
 }`,
   },
@@ -826,7 +851,7 @@ export const publications: Publication[] = [
     labAuthors: ['DoHyeon Lee', 'DongSeok Shin', 'SoonDuk Kwon', 'SeungUn Ha', 'Hyun Kwon Suh'],
     correspondingAuthors: ['Hyun Kwon Suh'],
     venue: '2025 ASABE Annual International Meeting',
-    venueDetail: 'Paper No. 2500882',
+    venueDetail: 'Poster No. 12 · Paper No. 2500882 · Toronto, Jul 2025',
     indexing: 'ASABE',
     domains: ['Computer Vision', 'Robotics & Harvesting'],
     doi: 'https://doi.org/10.13031/aim.202500882',
@@ -862,7 +887,7 @@ export const publications: Publication[] = [
     labAuthors: ['Hyeonji Park', 'EunGyu Lee', 'SoonDuk Kwon', 'DongSeok Shin', 'Hyun Kwon Suh'],
     correspondingAuthors: ['Hyun Kwon Suh'],
     venue: '2025 ASABE Annual International Meeting',
-    venueDetail: 'Paper No. 2501218',
+    venueDetail: 'Oral Presentation · Paper No. 2501218 · Toronto, Jul 2025',
     indexing: 'ASABE',
     domains: ['Robotics & Harvesting'],
     doi: 'https://doi.org/10.13031/aim.202501218',
@@ -1084,7 +1109,7 @@ export const publications: Publication[] = [
     labAuthors: ['DoHyeon Lee', 'DongSeok Shin', 'Yoel Kim', 'Hyun Kwon Suh'],
     correspondingAuthors: ['Hyun Kwon Suh'],
     venue: '2024 3rd International Conference on Automation, Robotics and Computer Engineering (ICARCE)',
-    venueDetail: 'IEEE · pp. 99–102',
+    venueDetail: 'IEEE Proceedings · pp. 99–102 · Dec 2024',
     indexing: 'IEEE',
     domains: ['Computer Vision', 'Robotics & Harvesting'],
     doi: 'https://doi.org/10.1109/ICARCE63054.2024.00026',

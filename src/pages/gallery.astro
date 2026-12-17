@@ -2,15 +2,25 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { milestones } from '@/data/achievements';
+import { paperReviews } from '@/data/paperReviews';
 import { getPublicImageDimensions } from '@/utils/imageMeta';
-import type { MilestoneCategory, MilestoneItem } from '@/types/content';
+import type {
+  GalleryPhoto,
+  MilestoneCategory,
+  MilestoneItem,
+} from '@/types/content';
 
 const sortedMilestones = [...milestones].sort((a, b) =>
   b.date.localeCompare(a.date)
 );
 
+const reviewYears = [...new Set(paperReviews.map((r) => r.year))].sort(
+  (a, b) => b - a
+);
+
 type FilterTabId =
   | 'all'
+  | 'paper-review'
   | 'field'
   | 'intl-conference'
   | 'domestic-conference'
@@ -19,7 +29,7 @@ type FilterTabId =
 
 function getFilterGroup(
   category: MilestoneCategory
-): Exclude<FilterTabId, 'all'> {
+): Exclude<FilterTabId, 'all' | 'paper-review'> {
   switch (category) {
     case 'Field & Robotics':
       return 'field';
@@ -35,34 +45,45 @@ function getFilterGroup(
   }
 }
 
-const visualMilestones = sortedMilestones.filter((m) => Boolean(m.image));
+function getPhotos(item: MilestoneItem): GalleryPhoto[] {
+  if (item.images && item.images.length > 0) return item.images;
+  if (item.image) {
+    return [{ src: item.image, caption: item.description || item.title }];
+  }
+  return [];
+}
+
+const visualMilestones = sortedMilestones.filter(
+  (m) => (m.images && m.images.length > 0) || Boolean(m.image)
+);
 const honorMilestones = sortedMilestones.filter(
   (m) =>
+    !m.images?.length &&
     !m.image &&
     (m.category === 'Award & Honor' || m.category === 'Scholarship')
 );
 const patentMilestones = sortedMilestones.filter(
-  (m) => !m.image && m.category === 'Patent & Tech Transfer'
+  (m) =>
+    !m.images?.length &&
+    !m.image &&
+    m.category === 'Patent & Tech Transfer'
 );
 
 const ledgerSections: {
   id: string;
   sectionKey: string;
-  eyebrow: string;
   heading: string;
   items: MilestoneItem[];
 }[] = [
   {
     id: 'gallery-honors-section',
     sectionKey: 'honors',
-    eyebrow: 'Honors & Scholarships',
     heading: 'Awards & Scholarships',
     items: honorMilestones,
   },
   {
     id: 'gallery-patents-section',
     sectionKey: 'patents',
-    eyebrow: 'Intellectual Property',
     heading: 'Patents & Tech Transfer',
     items: patentMilestones,
   },
@@ -72,7 +93,12 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
   {
     id: 'all',
     label: 'All',
-    count: sortedMilestones.length,
+    count: paperReviews.length + sortedMilestones.length,
+  },
+  {
+    id: 'paper-review',
+    label: 'Paper Reviews',
+    count: paperReviews.length,
   },
   {
     id: 'field',
@@ -116,11 +142,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
   description="Photographic archive of field robotics trials, international conferences, and domestic conferences, alongside academic honors, scholarships, patents, and technology transfers at AgTech Research Lab, Sejong University."
   currentPath="/gallery/"
 >
-  <PageHeader
-    badge="Gallery & Archive"
-    title="Field Chronicles & Academic Ledger"
-    subtitle="Photographic documentation from greenhouse robotics deployments and international and domestic conferences, paired with separate records of honors, scholarships, and intellectual property."
-  />
+  <PageHeader title="Gallery" />
 
   {/* Flat Underline Category Filter Bar */}
   <div id="gallery-controls" class="no-print border-b border-ink-200 bg-white">
@@ -154,136 +176,347 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
     </div>
   </div>
 
-  {/* Three-Section Editorial Archive */}
+  {/* Four-Section Editorial Archive */}
   <div class="bg-white py-14 lg:py-20">
     <div class="mx-auto max-w-6xl px-6 lg:px-8 space-y-20">
-      {/* Section 01: Field & Conference Visual Archive (items with photographs) */}
-      <section id="gallery-visual-section" data-gallery-section="visual">
-        <div class="mb-8 flex items-baseline justify-between border-b border-ink-200 pb-3">
-          <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
-              Visual Chronicle
-            </p>
-            <h2 class="mt-1 text-xl font-semibold tracking-tight text-ink-950">
-              Field &amp; Conference Visual Archive
-            </h2>
-          </div>
+      {/* Section 00: Weekly Paper Reviews */}
+      <section
+        id="gallery-paper-reviews-section"
+        data-gallery-section="paper-reviews"
+      >
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-950">
+            Weekly Paper Reviews
+          </h2>
           <span
-            data-section-count
-            data-singular="photograph"
-            data-plural="photographs"
+            id="pr-visible-count"
             aria-live="polite"
             aria-atomic="true"
-            class="font-mono text-xs tabular-nums text-ink-500"
+            class="font-mono text-xs tabular-nums text-ink-500 shrink-0"
           >
-            {visualMilestones.length}{' '}
-            {visualMilestones.length === 1 ? 'photograph' : 'photographs'}
+            {paperReviews.length} {paperReviews.length === 1 ? 'paper' : 'papers'}
           </span>
         </div>
 
-        <div class="columns-1 md:columns-2 lg:columns-3 gap-x-7 print:grid print:grid-cols-2 print:gap-6">
+        <div class="no-print mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            class="flex flex-wrap items-center gap-1"
+            role="group"
+            aria-label="Filter paper reviews by year"
+          >
+            <button
+              type="button"
+              data-pr-year="all"
+              aria-pressed="true"
+              class="inline-flex min-h-[32px] items-center px-1.5 text-xs font-mono font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer"
+            >
+              All
+            </button>
+            {
+              reviewYears.map((year) => (
+                <button
+                  type="button"
+                  data-pr-year={String(year)}
+                  aria-pressed="false"
+                  class="inline-flex min-h-[32px] items-center px-1.5 text-xs font-mono text-ink-500 hover:text-ink-900 transition-colors cursor-pointer"
+                >
+                  {year}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <div class="relative flex-1 sm:flex-initial sm:w-64">
+              <label for="pr-search" class="sr-only">
+                Filter paper reviews by title, venue, presenter, or topic
+              </label>
+              <input
+                id="pr-search"
+                type="search"
+                placeholder="Filter by title, venue, presenter..."
+                autocomplete="off"
+                class="min-h-[32px] w-full sm:w-64 border-b border-ink-300 bg-transparent py-1 pr-7 text-base sm:text-xs text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
+              />
+              <button
+                id="pr-search-clear"
+                type="button"
+                aria-label="Clear search"
+                class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center font-mono text-sm text-ink-500 hover:text-ink-950 cursor-pointer"
+              >
+                &times;
+              </button>
+            </div>
+            <button
+              id="pr-expand-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="pr-scroll-box"
+              class="inline-flex min-h-[32px] items-center font-mono text-xs text-brand-700 hover:text-ink-950 cursor-pointer shrink-0"
+            >
+              Expand all
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="pr-scroll-box"
+          class="max-h-[420px] overflow-y-auto border-t border-ink-900 border-b border-b-ink-200 divide-y divide-ink-200 print:max-h-none print:overflow-visible"
+        >
           {
-            visualMilestones.map((item) => {
-              const dims = item.image
-                ? getPublicImageDimensions(item.image)
-                : undefined;
-              const photoContext = item.organization
-                ? `${item.organization}, ${item.date}`
-                : `${item.category}, ${item.date}`;
-              const photoAlt = `${item.title} (${photoContext})`;
+            paperReviews.map((review) => {
+              const searchIndex = [
+                review.date,
+                String(review.year),
+                review.title,
+                review.venue,
+                review.paperYear ? String(review.paperYear) : '',
+                review.topic,
+                review.presenter,
+              ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
 
               return (
-                <figure
+                <article
+                  id={review.id}
+                  data-pr-row
+                  data-pr-year={String(review.year)}
+                  data-pr-search={searchIndex}
+                  class="print-avoid-break grid grid-cols-1 md:grid-cols-[100px_1fr_140px] gap-1 md:gap-5 py-3 px-1 items-baseline"
+                >
+                  <span class="font-mono text-xs tabular-nums text-ink-500">
+                    {review.date}
+                  </span>
+
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-medium leading-snug text-ink-950">
+                      {review.url ? (
+                        <a
+                          href={review.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                        >
+                          {review.title}
+                        </a>
+                      ) : (
+                        review.title
+                      )}
+                    </h3>
+                    {(review.venue || review.paperYear || review.topic) && (
+                      <p class="mt-0.5 text-xs text-ink-500">
+                        {review.venue && (
+                          <em class="italic text-ink-700">{review.venue}</em>
+                        )}
+                        {review.paperYear
+                          ? `${review.venue ? ' ' : ''}(${review.paperYear})`
+                          : ''}
+                        {review.topic ? (
+                          <>
+                            {(review.venue || review.paperYear) && (
+                              <span aria-hidden="true"> &middot; </span>
+                            )}
+                            <span>{review.topic}</span>
+                          </>
+                        ) : null}
+                      </p>
+                    )}
+                  </div>
+
+                  <span class="text-xs font-medium text-ink-700 md:text-right">
+                    {review.presenter}
+                  </span>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <div
+          id="pr-empty"
+          role="status"
+          aria-live="polite"
+          class="hidden border-t border-ink-900 border-b border-b-ink-200 py-10 text-center"
+        >
+          <p class="text-sm font-medium text-ink-900">
+            No reviewed papers match the search query.
+          </p>
+        </div>
+      </section>
+
+      {/* Section 01: Conferences & Field Activities (event-grouped horizontal filmstrips) */}
+      <section id="gallery-visual-section" data-gallery-section="visual">
+        <div class="mb-5 flex items-baseline justify-between gap-4">
+          <h2 class="text-xl font-semibold tracking-tight text-ink-950">
+            Conferences &amp; Field Activities
+          </h2>
+          <span
+            data-section-count
+            data-singular="event"
+            data-plural="events"
+            aria-live="polite"
+            aria-atomic="true"
+            class="font-mono text-xs tabular-nums text-ink-500 shrink-0"
+          >
+            {visualMilestones.length}{' '}
+            {visualMilestones.length === 1 ? 'event' : 'events'}
+          </span>
+        </div>
+
+        <div class="divide-y divide-ink-200 border-t border-ink-200">
+          {
+            visualMilestones.map((item) => {
+              const photos = getPhotos(item);
+
+              return (
+                <article
                   id={item.id}
                   data-milestone-item
                   data-filter-group={getFilterGroup(item.category)}
-                  class="print-avoid-break mb-9 break-inside-avoid print:mb-0"
+                  class="print-avoid-break py-7 first:pt-6"
                 >
-                  <button
-                    type="button"
-                    data-lb-trigger
-                    data-lb-image={item.image}
-                    data-lb-title={item.title}
-                    data-lb-alt={photoAlt}
-                    data-lb-date={item.date}
-                    data-lb-category={item.category}
-                    data-lb-org={item.organization || ''}
-                    data-lb-description={item.description}
-                    data-lb-people={item.people ? item.people.join(', ') : ''}
-                    class="group block w-full text-left cursor-pointer"
-                    aria-label={`Open photograph: ${item.title} (${item.date})`}
-                  >
-                    <div class="overflow-hidden rounded-sm bg-ink-100">
-                      <img
-                        src={item.image}
-                        alt={photoAlt}
-                        width={dims?.width}
-                        height={dims?.height}
-                        loading="lazy"
-                        decoding="async"
-                        class="h-auto w-full rounded-sm bg-ink-100 transition-opacity duration-200 group-hover:opacity-90"
-                      />
-                    </div>
-                  </button>
+                  {item.legacyIds?.map((legacyId) => (
+                    <span
+                      id={legacyId}
+                      class="sr-only"
+                      aria-hidden="true"
+                    ></span>
+                  ))}
 
-                  <figcaption class="mt-3">
-                    <p class="font-mono text-[11px] tabular-nums text-brand-700">
-                      {item.date} <span aria-hidden="true">&middot;</span> {item.category}
-                    </p>
-                    <h3 class="mt-1 text-[15px] font-semibold leading-snug text-ink-950">
-                      {item.title}
-                    </h3>
-                    <p class="mt-1 text-xs leading-relaxed text-ink-600">
-                      {item.description}
-                    </p>
-                    {item.people && item.people.length > 0 && (
-                      <p class="mt-1.5 text-[11px] text-ink-500">
-                        {item.people.join(', ')}
+                  <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                    <div class="min-w-0">
+                      <p class="font-mono text-xs tabular-nums text-ink-500">
+                        <span class="font-medium text-brand-700">
+                          {item.date}
+                        </span>{' '}
+                        <span aria-hidden="true">&middot;</span> {item.category}
+                        {item.location && (
+                          <>
+                            {' '}
+                            <span aria-hidden="true">&middot;</span>{' '}
+                            {item.location}
+                          </>
+                        )}
                       </p>
-                    )}
-                    {item.linkUrl && (
-                      <p class="mt-1.5">
-                        <a
-                          href={item.linkUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="font-mono text-xs text-brand-700 hover:underline underline-offset-4"
+                      <div class="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h3 class="text-base sm:text-[17px] font-semibold tracking-tight text-ink-950">
+                          {item.title}
+                        </h3>
+                        {item.linkUrl && (
+                          <a
+                            href={item.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono text-xs text-brand-700 hover:underline underline-offset-4 shrink-0"
+                          >
+                            {item.linkLabel || 'Source'} &nearr;
+                          </a>
+                        )}
+                      </div>
+                    </div>
+
+                    {photos.length > 1 && (
+                      <div class="no-print flex items-center gap-2.5 shrink-0">
+                        <span class="font-mono text-xs tabular-nums text-ink-500">
+                          {photos.length} photos
+                        </span>
+                        <div
+                          data-strip-controls
+                          class="flex items-center gap-1"
                         >
-                          {item.linkLabel || 'Source'} &nearr;
-                        </a>
-                      </p>
+                          <button
+                            type="button"
+                            data-strip-prev
+                            aria-label={`Scroll ${item.title} photographs left`}
+                            class="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-ink-200 text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                          >
+                            <span aria-hidden="true">&larr;</span>
+                          </button>
+                          <button
+                            type="button"
+                            data-strip-next
+                            aria-label={`Scroll ${item.title} photographs right`}
+                            class="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-ink-200 text-ink-600 transition-colors hover:border-ink-950 hover:text-ink-950 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                          >
+                            <span aria-hidden="true">&rarr;</span>
+                          </button>
+                        </div>
+                      </div>
                     )}
-                  </figcaption>
-                </figure>
+                  </div>
+
+                  <div
+                    data-photo-strip
+                    class="mt-3.5 flex items-start gap-3.5 overflow-x-auto pb-2 scroll-smooth snap-x snap-mandatory print:flex-wrap print:overflow-visible"
+                  >
+                    {photos.map((photo) => {
+                      const dims = getPublicImageDimensions(photo.src);
+                      const photoAlt =
+                        photo.alt ||
+                        `${item.title} — ${photo.caption} (${item.date}${
+                          item.location ? `, ${item.location}` : ''
+                        })`;
+
+                      return (
+                        <figure class="inline-flex flex-col shrink-0 snap-start">
+                          <button
+                            type="button"
+                            data-lb-trigger
+                            data-lb-image={photo.src}
+                            data-lb-title={item.title}
+                            data-lb-alt={photoAlt}
+                            data-lb-date={item.date}
+                            data-lb-category={item.category}
+                            data-lb-org={item.location || ''}
+                            data-lb-description={photo.caption}
+                            data-lb-people=""
+                            class="group block shrink-0 text-left cursor-zoom-in rounded-sm focus-visible:outline-offset-[-2px]"
+                            aria-label={`Open photograph: ${photo.caption} (${item.title}, ${item.date})`}
+                          >
+                            <img
+                              src={photo.src}
+                              alt={photoAlt}
+                              width={dims?.width}
+                              height={dims?.height}
+                              loading="lazy"
+                              decoding="async"
+                              class="h-48 sm:h-56 md:h-64 w-auto max-w-none block rounded-sm border border-ink-200/80 bg-ink-50 object-contain transition-opacity duration-200 group-hover:opacity-90 print:h-36"
+                            />
+                          </button>
+                          <figcaption class="mt-1.5 w-0 min-w-full text-[11px] leading-snug text-ink-600">
+                            {photo.caption}
+                          </figcaption>
+                        </figure>
+                      );
+                    })}
+                  </div>
+                </article>
               );
             })
           }
         </div>
       </section>
 
-      {/* Section 02 (Honors & Scholarships) & Section 03 (Patents & Tech Transfer) */}
+      {/* Section 02 (Awards & Scholarships) & Section 03 (Patents & Tech Transfer) */}
       {
         ledgerSections.map((section) => (
           <section
             id={section.id}
             data-gallery-section={section.sectionKey}
           >
-            <div class="mb-6 flex items-baseline justify-between">
-              <div>
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
-                  {section.eyebrow}
-                </p>
-                <h2 class="mt-1 text-xl font-semibold tracking-tight text-ink-950">
-                  {section.heading}
-                </h2>
-              </div>
+            <div class="mb-6 flex items-baseline justify-between gap-4">
+              <h2 class="text-xl font-semibold tracking-tight text-ink-950">
+                {section.heading}
+              </h2>
               <span
                 data-section-count
                 data-singular="record"
                 data-plural="records"
                 aria-live="polite"
                 aria-atomic="true"
-                class="font-mono text-xs tabular-nums text-ink-500"
+                class="font-mono text-xs tabular-nums text-ink-500 shrink-0"
               >
                 {section.items.length}{' '}
                 {section.items.length === 1 ? 'record' : 'records'}
@@ -313,9 +546,11 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
                     <h3 class="text-[15px] font-semibold leading-snug text-ink-950">
                       {item.title}
                     </h3>
-                    <p class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-600">
-                      {item.description}
-                    </p>
+                    {item.description && (
+                      <p class="mt-1 text-xs sm:text-sm leading-relaxed text-ink-600">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
 
                   {/* Right: Organization, Participants & Optional Link */}
@@ -483,6 +718,10 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         Array.from(tabButtons).map((btn) => btn.dataset.galleryTab || '')
       );
       const catAliases: Record<string, string> = {
+        reviews: 'paper-review',
+        'paper-reviews': 'paper-review',
+        review: 'paper-review',
+        seminar: 'paper-review',
         'intl-conf': 'intl-conference',
         international: 'intl-conference',
         'dom-conf': 'domestic-conference',
@@ -494,7 +733,90 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         ip: 'patent',
       };
 
+      const prSection = document.getElementById('gallery-paper-reviews-section');
+      const prVisibleCount = document.getElementById('pr-visible-count');
+      const prYearButtons =
+        document.querySelectorAll<HTMLButtonElement>('[data-pr-year]');
+      const prSearchInput = document.getElementById(
+        'pr-search'
+      ) as HTMLInputElement | null;
+      const prSearchClear = document.getElementById(
+        'pr-search-clear'
+      ) as HTMLButtonElement | null;
+      const prExpandBtn = document.getElementById(
+        'pr-expand-btn'
+      ) as HTMLButtonElement | null;
+      const prScrollBox = document.getElementById('pr-scroll-box');
+      const prEmpty = document.getElementById('pr-empty');
+      const prRows = document.querySelectorAll<HTMLElement>('[data-pr-row]');
+
       let activeTab = 'all';
+      let activePrYear = 'all';
+      let prSearchQuery = prSearchInput?.value || '';
+      let isPrExpanded = false;
+
+      // Horizontal strip scroll controls
+      const stripEntries = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-photo-strip]')
+      ).map((strip) => {
+        const article = strip.closest<HTMLElement>('[data-milestone-item]');
+        return {
+          article,
+          strip,
+          controlsWrap: article?.querySelector<HTMLElement>(
+            '[data-strip-controls]'
+          ),
+          prevBtn:
+            article?.querySelector<HTMLButtonElement>('[data-strip-prev]') ||
+            null,
+          nextBtn:
+            article?.querySelector<HTMLButtonElement>('[data-strip-next]') ||
+            null,
+        };
+      });
+
+      function updateStripEntry(entry: (typeof stripEntries)[number]) {
+        const { article, strip, controlsWrap, prevBtn, nextBtn } = entry;
+        if (!prevBtn || !nextBtn) return;
+        if (article?.classList.contains('hidden') || strip.clientWidth === 0) {
+          return;
+        }
+        const maxScroll = strip.scrollWidth - strip.clientWidth;
+        const hasOverflow = maxScroll > 2;
+        controlsWrap?.classList.toggle('hidden', !hasOverflow);
+        prevBtn.disabled = !hasOverflow || strip.scrollLeft <= 2;
+        nextBtn.disabled = !hasOverflow || strip.scrollLeft >= maxScroll - 2;
+      }
+
+      function updateAllStrips() {
+        stripEntries.forEach(updateStripEntry);
+      }
+
+      stripEntries.forEach((entry) => {
+        const { strip, prevBtn, nextBtn } = entry;
+        if (!prevBtn || !nextBtn) return;
+
+        const scrollStrip = (direction: -1 | 1) => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          const step = Math.max(260, Math.round(strip.clientWidth * 0.72));
+          strip.scrollBy({
+            left: direction * step,
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        };
+
+        prevBtn.addEventListener('click', () => scrollStrip(-1));
+        nextBtn.addEventListener('click', () => scrollStrip(1));
+        strip.addEventListener('scroll', () => updateStripEntry(entry), {
+          passive: true,
+        });
+      });
+
+      window.addEventListener('resize', updateAllStrips, {
+        signal: galleryGlobalAbort.signal,
+      });
 
       function updateTabStyles() {
         tabButtons.forEach((b) => {
@@ -521,10 +843,91 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         }
       }
 
+      function updatePrYearStyles() {
+        prYearButtons.forEach((btn) => {
+          const selected = btn.dataset.prYear === activePrYear;
+          btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          btn.className = selected
+            ? 'inline-flex min-h-[32px] items-center px-1.5 text-xs font-mono font-medium text-ink-950 underline underline-offset-4 transition-colors cursor-pointer'
+            : 'inline-flex min-h-[32px] items-center px-1.5 text-xs font-mono text-ink-500 hover:text-ink-900 transition-colors cursor-pointer';
+        });
+      }
+
+      function updatePrExpandState() {
+        if (!prScrollBox || !prExpandBtn) return;
+        const isPaperReviewTab = activeTab === 'paper-review';
+        const shouldExpand = isPaperReviewTab || isPrExpanded;
+
+        prExpandBtn.classList.toggle('hidden', isPaperReviewTab);
+        prExpandBtn.setAttribute(
+          'aria-expanded',
+          shouldExpand ? 'true' : 'false'
+        );
+        prExpandBtn.textContent = isPrExpanded ? 'Compact view' : 'Expand all';
+
+        prScrollBox.classList.toggle('max-h-[420px]', !shouldExpand);
+        prScrollBox.classList.toggle('overflow-y-auto', !shouldExpand);
+      }
+
+      function applyPaperReviewFilters() {
+        const normalizedQuery = prSearchQuery.trim().toLowerCase();
+        const tokens = normalizedQuery
+          .replace(/[,;]+/g, ' ')
+          .split(/\s+/)
+          .filter(Boolean);
+        let visibleCount = 0;
+
+        prRows.forEach((row) => {
+          const rowYear = row.dataset.prYear || '';
+          const rowSearch = row.dataset.prSearch || '';
+
+          const matchYear =
+            activePrYear === 'all' || rowYear === activePrYear;
+          const matchSearch =
+            tokens.length === 0 ||
+            tokens.every((tok) => rowSearch.includes(tok));
+
+          const visible = matchYear && matchSearch;
+          row.hidden = !visible;
+          row.classList.toggle('hidden', !visible);
+          if (visible) visibleCount += 1;
+        });
+
+        if (prVisibleCount) {
+          const nextText = `${visibleCount} ${
+            visibleCount === 1 ? 'paper' : 'papers'
+          }`;
+          if (prVisibleCount.textContent?.trim() !== nextText) {
+            prVisibleCount.textContent = nextText;
+          }
+        }
+
+        if (prScrollBox) {
+          prScrollBox.hidden = visibleCount === 0;
+          prScrollBox.classList.toggle('hidden', visibleCount === 0);
+        }
+        if (prEmpty) {
+          prEmpty.hidden = visibleCount > 0;
+          prEmpty.classList.toggle('hidden', visibleCount > 0);
+        }
+        prSearchClear?.classList.toggle('hidden', prSearchQuery.length === 0);
+      }
+
       function applyFilter(syncUrl = false) {
         let totalVisible = 0;
 
         sections.forEach((section) => {
+          if (section.dataset.gallerySection === 'paper-reviews') {
+            const showPaperReviews =
+              activeTab === 'all' || activeTab === 'paper-review';
+            section.hidden = !showPaperReviews;
+            section.classList.toggle('hidden', !showPaperReviews);
+            if (showPaperReviews) {
+              totalVisible += 1;
+            }
+            return;
+          }
+
           const items =
             section.querySelectorAll<HTMLElement>('[data-milestone-item]');
           let sectionVisible = 0;
@@ -532,6 +935,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           items.forEach((item) => {
             const group = item.dataset.filterGroup || '';
             const visible = activeTab === 'all' || group === activeTab;
+            item.hidden = !visible;
             item.classList.toggle('hidden', !visible);
             if (visible) {
               sectionVisible += 1;
@@ -539,6 +943,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
             }
           });
 
+          section.hidden = sectionVisible === 0;
           section.classList.toggle('hidden', sectionVisible === 0);
 
           const countEl =
@@ -555,7 +960,13 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           }
         });
 
-        emptyState?.classList.toggle('hidden', totalVisible > 0);
+        updatePrExpandState();
+
+        if (emptyState) {
+          emptyState.hidden = totalVisible > 0;
+          emptyState.classList.toggle('hidden', totalVisible > 0);
+        }
+        window.requestAnimationFrame(updateAllStrips);
 
         if (syncUrl) {
           syncUrlQuery();
@@ -569,7 +980,21 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
         activeTab = normalizedCat;
       }
       updateTabStyles();
+      updatePrYearStyles();
+      applyPaperReviewFilters();
       applyFilter(true);
+
+      function scrollElementIntoView(el: HTMLElement, isInitialLoad: boolean) {
+        window.requestAnimationFrame(() => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          el.scrollIntoView({
+            behavior: isInitialLoad || prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      }
 
       function revealHashTarget(isInitialLoad = false) {
         const rawHash = window.location.hash.slice(1);
@@ -581,9 +1006,46 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           targetId = rawHash;
         }
         const targetEl = document.getElementById(targetId);
-        const milestoneEl = targetEl?.matches('[data-milestone-item]')
+        if (!targetEl) return;
+
+        const prRowEl = targetEl.matches('[data-pr-row]')
           ? targetEl
-          : targetEl?.closest<HTMLElement>('[data-milestone-item]');
+          : targetEl.closest<HTMLElement>('[data-pr-row]');
+        if (prRowEl) {
+          const sectionHidden = Boolean(
+            prSection?.classList.contains('hidden')
+          );
+          const rowHidden = prRowEl.classList.contains('hidden');
+
+          if (rowHidden) {
+            activePrYear = 'all';
+            prSearchQuery = '';
+            if (prSearchInput) prSearchInput.value = '';
+            updatePrYearStyles();
+            applyPaperReviewFilters();
+          }
+          if (sectionHidden) {
+            activeTab = 'paper-review';
+            updateTabStyles();
+            applyFilter(true);
+          }
+          scrollElementIntoView(prRowEl, isInitialLoad);
+          return;
+        }
+
+        if (targetEl === prSection) {
+          if (prSection.classList.contains('hidden')) {
+            activeTab = 'paper-review';
+            updateTabStyles();
+            applyFilter(true);
+          }
+          scrollElementIntoView(prSection, isInitialLoad);
+          return;
+        }
+
+        const milestoneEl = targetEl.matches('[data-milestone-item]')
+          ? targetEl
+          : targetEl.closest<HTMLElement>('[data-milestone-item]');
         if (!milestoneEl) return;
 
         const isHidden =
@@ -601,15 +1063,7 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           applyFilter(true);
         }
 
-        window.requestAnimationFrame(() => {
-          const prefersReducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-          ).matches;
-          milestoneEl.scrollIntoView({
-            behavior: isInitialLoad || prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'start',
-          });
-        });
+        scrollElementIntoView(milestoneEl, isInitialLoad);
       }
 
       revealHashTarget(true);
@@ -623,6 +1077,45 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           updateTabStyles();
           applyFilter(true);
         });
+      });
+
+      prYearButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePrYear = btn.dataset.prYear || 'all';
+          updatePrYearStyles();
+          applyPaperReviewFilters();
+        });
+      });
+
+      prSearchInput?.addEventListener('input', () => {
+        prSearchQuery = prSearchInput.value;
+        applyPaperReviewFilters();
+      });
+
+      prSearchInput?.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Escape' &&
+          (prSearchInput.value.length > 0 || prSearchQuery.length > 0)
+        ) {
+          e.preventDefault();
+          prSearchInput.value = '';
+          prSearchQuery = '';
+          applyPaperReviewFilters();
+          prSearchInput.focus();
+        }
+      });
+
+      prSearchClear?.addEventListener('click', () => {
+        if (!prSearchInput) return;
+        prSearchInput.value = '';
+        prSearchQuery = '';
+        applyPaperReviewFilters();
+        prSearchInput.focus();
+      });
+
+      prExpandBtn?.addEventListener('click', () => {
+        isPrExpanded = !isPrExpanded;
+        updatePrExpandState();
       });
 
       // Lightbox
@@ -737,48 +1230,52 @@ const filterTabs: { id: FilterTabId; label: string; count: number }[] = [
           closeLightbox();
         }
       });
-      document.addEventListener('keydown', (e) => {
-        if (!lightbox || lightbox.classList.contains('hidden')) return;
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          e.stopPropagation();
-          closeLightbox();
-          return;
-        }
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          e.stopPropagation();
-          renderLightbox(getVisibleTriggers(), currentIdx - 1);
-          return;
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          e.stopPropagation();
-          renderLightbox(getVisibleTriggers(), currentIdx + 1);
-          return;
-        }
-        if (e.key === 'Tab') {
-          const focusableControls = [lbClose, lbPrev, lbNext].filter(
-            (el): el is HTMLButtonElement =>
-              Boolean(el) && !el.classList.contains('hidden')
-          );
-          if (focusableControls.length === 0) return;
-          e.preventDefault();
-          const currentFocusIdx = focusableControls.indexOf(
-            document.activeElement as HTMLButtonElement
-          );
-          const nextIdx =
-            currentFocusIdx === -1
-              ? e.shiftKey
-                ? focusableControls.length - 1
-                : 0
-              : (currentFocusIdx +
-                  (e.shiftKey ? -1 : 1) +
-                  focusableControls.length) %
-                focusableControls.length;
-          focusableControls[nextIdx].focus();
-        }
-      }, { signal: galleryGlobalAbort.signal });
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (!lightbox || lightbox.classList.contains('hidden')) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeLightbox();
+            return;
+          }
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            e.stopPropagation();
+            renderLightbox(getVisibleTriggers(), currentIdx - 1);
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            e.stopPropagation();
+            renderLightbox(getVisibleTriggers(), currentIdx + 1);
+            return;
+          }
+          if (e.key === 'Tab') {
+            const focusableControls = [lbClose, lbPrev, lbNext].filter(
+              (el): el is HTMLButtonElement =>
+                Boolean(el) && !el.classList.contains('hidden')
+            );
+            if (focusableControls.length === 0) return;
+            e.preventDefault();
+            const currentFocusIdx = focusableControls.indexOf(
+              document.activeElement as HTMLButtonElement
+            );
+            const nextIdx =
+              currentFocusIdx === -1
+                ? e.shiftKey
+                  ? focusableControls.length - 1
+                  : 0
+                : (currentFocusIdx +
+                    (e.shiftKey ? -1 : 1) +
+                    focusableControls.length) %
+                  focusableControls.length;
+            focusableControls[nextIdx].focus();
+          }
+        },
+        { signal: galleryGlobalAbort.signal }
+      );
 
       window.addEventListener(
         'pagehide',

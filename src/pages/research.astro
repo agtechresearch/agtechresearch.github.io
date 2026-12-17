@@ -22,11 +22,7 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
   description="Core research themes, system architecture figures, field robotics hardware, simulation frameworks, and sponsored R&D grants at AgTech Research Lab, Sejong University."
   currentPath="/research/"
 >
-  <PageHeader
-    badge="Research"
-    title="Research Areas & Platforms"
-    subtitle="Core research themes, system architectures, field robotics hardware, simulation frameworks, and sponsored R&D grants."
-  />
+  <PageHeader title="Research" />
 
   {/* 1. RESEARCH AREAS (3 : 9 ASYMMETRIC GRID WITH ACADEMIC FIGURES) */}
   <section id="areas" class="py-16 lg:py-20 border-b border-ink-200 bg-white">
@@ -37,9 +33,6 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
               Research Areas
             </h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-500">
-              Four interconnected research directions spanning field robotics, agricultural computer vision, greenhouse physics, and off-grid sensing.
-            </p>
 
             <nav
               id="research-toc"
@@ -147,9 +140,6 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
               Platforms &amp; Simulation
             </h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-500">
-              Experimental robots and off-grid sensing hardware validated in commercial crop facilities alongside physics and thermodynamic simulators.
-            </p>
           </div>
         </div>
 
@@ -319,9 +309,6 @@ const completedProjects = projects.filter((p) => p.status === 'completed');
             <h2 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink-950">
               Sponsored Grants
             </h2>
-            <p class="mt-2 text-sm leading-relaxed text-ink-500">
-              National, regional, and collaborative R&amp;D programs supporting our research.
-            </p>
           </div>
         </div>
 

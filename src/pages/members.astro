@@ -123,11 +123,7 @@ function getMemberLinkEntries(links?: Member['links']): {
   description="Faculty, Ph.D. and M.S. students, undergraduate research interns, staff, and alumni of the AgTech Research Lab at Sejong University."
   currentPath="/members/"
 >
-  <PageHeader
-    badge="People"
-    title="People"
-    subtitle="Faculty, graduate researchers, undergraduate interns, staff, and alumni advancing agricultural robotics, crop computer vision, and greenhouse modeling at Sejong University."
-  />
+  <PageHeader title="People" />
 
   {/* Flat Underline Anchor Bar */}
   <nav
@@ -276,13 +272,9 @@ function getMemberLinkEntries(links?: Member['links']): {
             </div>
           </div>
 
-          {/* Right Column: Bio, Research Interests, Education & Appointments */}
+          {/* Right Column: Research Interests, Education & Appointments */}
           <div>
-            <p class="text-[15px] leading-relaxed text-ink-700">
-              {piProfile.bio}
-            </p>
-
-            <div class="mt-6">
+            <div>
               <h4 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-500">
                 Research Interests
               </h4>
