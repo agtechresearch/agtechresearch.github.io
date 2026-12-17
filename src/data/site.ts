@@ -280,3 +280,140 @@ export const siteConfig: SiteConfig = {
     ],
   },
 };
+
+export interface ResearchFigure {
+  id?: string;
+  src: string;
+  title: string;
+  caption: string;
+  objectPosition?: string;
+}
+
+export interface ResearchTheme {
+  id: string;
+  title: string;
+  jumpLabel: string;
+  subtitle: string;
+  paragraphs: string[];
+  figure: ResearchFigure;
+  gallery?: ResearchFigure[];
+  galleryWrapperId?: string;
+  galleryLayout?: 'two-col-cover' | 'stacked-contained';
+}
+
+export const researchThemes: ResearchTheme[] = [
+  {
+    id: 'quadruped-harvesting-robotics',
+    title: 'Field & Greenhouse Robotics',
+    jumpLabel: 'Field & Greenhouse Robotics',
+    subtitle:
+      'Legged mobile manipulation, reinforcement-learning locomotion, and GPS-denied indoor aerial scouting',
+    paragraphs: [
+      'Our Korean melon harvesting robot, ChamDog, integrates a Ghost Robotics Vision 60 quadruped base with a 6-DoF Kinova manipulator, a compliant three-finger peduncle cutter-gripper, onboard Jetson AGX Orin compute, and a rear fruit collection box for vertical greenhouse cultivation. A perception-triggered behavior tree coordinates greenhouse aisle traversal, fruit approach, stem cutting, and placement into the carrier. Before field deployment, we train parallel reinforcement-learning locomotion policies in NVIDIA Isaac Sim so the quadruped steps cleanly over greenhouse floor rails and maintains posture balance under manipulator payloads, while companion ROS 2 Gazebo, MuJoCo, and Bullet Physics environments evaluate trellis reachability and fruit transport safety.',
+      'In multi-tier indoor vertical farms without GPS reception, our custom quadrotors conduct automated strawberry crop scouting along tight 75 cm cultivation corridors. Fusing visual-inertial odometry (VIO), optical-flow stabilization, and AprilTag visual servoing, the drone aligns with stacked shelves and acquires tier-by-tier crop imagery. To validate corridor navigation and controller robustness against ventilation turbulence, we run closed-loop Gazebo Sim and PX4 software-in-the-loop (SITL) simulations of a seven-tier vertical farm and train surrogate PPO policies that compensate for HVAC crosswind disturbances.',
+    ],
+    figure: {
+      src: '/images/figures/area-01-chamdog-system.jpg',
+      title: 'ChamDog Hardware & Subsystem Architecture',
+      caption:
+        'ChamDog hardware configuration across greenhouse trials, indoor calibration testbed, and labeled subsystems (Vision 60 base, Kinova 6-DoF arm, cutter-gripper, front and leg cameras, Jetson AGX Orin housing, and fruit collection box).',
+    },
+    galleryWrapperId: 'platforms',
+    galleryLayout: 'two-col-cover',
+    gallery: [
+      {
+        id: 'chamdog-legged-manipulator',
+        src: '/images/home/chamdog-harvesting-field.jpg',
+        title: 'ChamDog Quadruped Harvesting Robot',
+        caption:
+          'ChamDog conducting autonomous Korean melon harvesting trials in a vertical-trellis greenhouse.',
+        objectPosition: 'object-[center_38%]',
+      },
+      {
+        id: 'chamdog-isaac-gazebo-sim',
+        src: '/images/simulations/chamdog-isaac-sim.jpg',
+        title: 'Quadruped Locomotion Training in NVIDIA Isaac Sim',
+        caption:
+          'Parallel step-obstacle locomotion policy training for the quadruped platform in NVIDIA Isaac Sim.',
+        objectPosition: 'object-center',
+      },
+      {
+        id: 'greenhouse-uav-edge-rail',
+        src: '/images/home/nexton-smartfarm-uav.jpg',
+        title: 'Autonomous Indoor Scouting UAV',
+        caption:
+          'Autonomous indoor quadrotor navigating narrow stacked strawberry beds under LED lighting.',
+        objectPosition: 'object-[center_85%]',
+      },
+      {
+        id: 'uav-gazebo-px4-sim',
+        src: '/images/simulations/uav-vertical-farm-sim.jpg',
+        title: 'Indoor Vertical-Farm UAV Simulation',
+        caption:
+          'Gazebo Sim and PX4 SITL indoor flight simulation along 75 cm multi-tier vertical-farm corridors.',
+        objectPosition: 'object-center',
+      },
+    ],
+  },
+  {
+    id: '3d-deep-crop-vision',
+    title: 'Agricultural Computer Vision',
+    jumpLabel: 'Agricultural Computer Vision',
+    subtitle:
+      'Multi-camera BEV geometry, embedded edge perception, and generative vision-language crop diagnostics',
+    paragraphs: [
+      'For mobile navigation through cluttered greenhouse rows, we fuse synchronized left, front, and right fisheye camera streams (288 × 512) through a shared ResNet-101 encoder and parameter-free Double-Sphere geometric projection across multiple height planes (z = 0, 0.5, 1.0, 1.5 m) to predict 120 × 120 bird’s-eye-view (BEV) free-space maps at 5 cm/cell resolution. Alongside BEV occupancy, we investigate class-wise pseudo-depth fusion in semantic segmentation and multi-task depth–segmentation architectures, deploying YOLOv11 instance segmentation and INT8-quantized pipelines onto NVIDIA Jetson AGX Orin Deep Learning Accelerators (DLAs) for real-time onboard inference.',
+      'For crop pathology and phenotyping under scarce or imbalanced field annotations, we formulate pathology-informed vision-language prompts that enable cross-crop fire blight detection without target-crop supervision. We further develop in-backbone latent diffusion and Stable Diffusion data augmentation to mitigate severe class imbalance in strawberry powdery mildew classification, feedback-guided diffusion for greenhouse tomato growth forecasting under sensor resolution mismatch, and 3D partial point-cloud deep learning (PointRAFT) for non-destructive potato tuber weight estimation.',
+    ],
+    figure: {
+      src: '/images/figures/area-02-multicam-bev.jpg',
+      title: 'Multi-Camera Fisheye BEV Free-Space Pipeline',
+      caption:
+        'Three-camera fisheye (288 × 512) ResNet-101 encoder, Double-Sphere multi-height sampling (z = 0 to 1.5 m), height compression, and ResNet-18 BEV decoder predicting a 120 × 120 free-space grid at 5 cm/cell.',
+    },
+  },
+  {
+    id: 'smart-greenhouse-energy-simulation',
+    title: 'Greenhouse Modeling & Control',
+    jumpLabel: 'Greenhouse Modeling & Control',
+    subtitle:
+      'Bidirectional crop–EnergyPlus co-simulation, Venlo thermal zoning, and microclimate forecasting',
+    paragraphs: [
+      'Because actively transpiring crops reshape indoor greenhouse thermodynamics, static building energy models misestimate heating and cooling loads. We establish a bidirectional co-simulation through the EnergyPlus Python API that links a 3D multi-span Venlo glasshouse thermal zoning model (partitioned into lower cultivation and upper roof zones) with physiological crop models—exchanging air temperature, humidity, and transmitted solar radiation against sensible heat, latent transpiration, longwave radiation, and leaf temperature at every timestep. Combined with GreenLight crop-yield and energy-efficiency analyses, this framework evaluates setpoint violations, heating demand, and ventilation strategies across seasonal cultivation scenarios.',
+      'To support predictive climate regulation, we train and benchmark Transformer, LSTM/RNN, Prophet, and gradient-boosted time-series models that forecast greenhouse temperature, relative humidity, CO2 concentration, and crop growth indicators across varying horizons. These coupled physical and data-driven models guide multi-objective environmental control architectures that balance crop productivity with energy cost.',
+    ],
+    figure: {
+      src: '/images/figures/area-03-energyplus-cosim.png',
+      title: 'Bidirectional Crop–EnergyPlus Co-Simulation Loop',
+      caption:
+        'Timestep-synchronized EnergyPlus Python API coupling exchanging indoor climate states with crop sensible, latent, and longwave heat fluxes.',
+    },
+    galleryLayout: 'stacked-contained',
+    gallery: [
+      {
+        id: 'energyplus-greenlight-digital-twin',
+        src: '/images/simulations/greenhouse-energyplus-3d.jpg',
+        title: '3D Multi-Span Venlo Glasshouse Thermal Zoning Model',
+        caption:
+          '3D thermal zoning geometry of the multi-span Venlo glasshouse partitioned into lower cultivation and upper roof zones for EnergyPlus and GreenLight energy analysis.',
+      },
+    ],
+  },
+  {
+    id: 'autonomous-sensing-digital-twins',
+    title: 'Crop & Pest Monitoring Systems',
+    jumpLabel: 'Crop & Pest Monitoring',
+    subtitle:
+      'Off-grid sticky-trap scouting, rail-camera growth tracking, and phenotype-grounded garden design',
+    paragraphs: [
+      'To automate greenhouse pest surveillance without external grid wiring, we built a solar-powered sticky-trap imaging node governed by a Witty Pi power-scheduling controller that wakes the camera at scheduled intervals to photograph insects on yellow sticky traps for automated YOLO ensemble scouting. For continuous crop tracking across cultivation benches, we also deploy rail-mounted edge camera systems paired with multi-stage deep-learning detectors that quantify strawberry flowering, fruit set, and ripening progression over time.',
+      'Extending image-based plant phenotyping into ecological horticulture, our Sprout-AI platform integrates native plant phenotype and habitat records with environment-aware generative AI to synthesize site-adapted garden designs. Complementing automated optical scouting, we also collaborate on assessing wearable plant sensors and hyperspectral imaging for early detection of crop physiological and drought stress.',
+    ],
+    figure: {
+      src: '/images/figures/area-04-pest-trap-system.jpg',
+      title: 'Off-Grid Solar Sticky-Trap Imaging Assembly',
+      caption:
+        'CAD assembly of the off-grid solar sticky-trap imaging unit: (a) dual solar panels, camera enclosure, and sticky-trap mount; (b) cutaway view of the internal Witty Pi power-scheduling and camera module.',
+    },
+  },
+];

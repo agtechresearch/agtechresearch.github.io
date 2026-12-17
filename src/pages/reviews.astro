@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import { paperReviews } from '@/data/paperReviews';
+import { paperReviews, type PaperReviewCategory } from '@/data/paperReviews';
 
 const sortedReviews = [...paperReviews].sort((a, b) =>
   b.date.localeCompare(a.date)
@@ -16,9 +16,15 @@ const topics = [
   ...new Set(
     sortedReviews
       .map((r) => r.topic)
-      .filter((t): t is string => Boolean(t))
+      .filter((t): t is NonNullable<typeof t> => Boolean(t))
   ),
 ].sort((a, b) => a.localeCompare(b));
+
+const paperCount = sortedReviews.filter((r) => r.category === 'paper').length;
+const thesisCount = sortedReviews.filter((r) => r.category === 'thesis').length;
+const seminarCount = sortedReviews.filter(
+  (r) => r.category === 'seminar'
+).length;
 
 const reviewsByYear = years.map((year) => {
   const items = sortedReviews.filter((r) => r.year === year);
@@ -37,83 +43,145 @@ const yearTabs: { id: string; label: string; count: number }[] = [
     count: total,
   })),
 ];
+
+const categoryOptions: {
+  id: 'all' | PaperReviewCategory;
+  label: string;
+  count: number;
+}[] = [
+  { id: 'all', label: 'All', count: totalCount },
+  { id: 'paper', label: 'Papers', count: paperCount },
+  { id: 'thesis', label: 'Theses', count: thesisCount },
+  { id: 'seminar', label: 'Seminars & Courses', count: seminarCount },
+];
+
+function normalizeSearchText(value: string): string {
+  return value
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .toLowerCase();
+}
 ---
 
 <BaseLayout
   title="Paper Reviews"
-  description="Weekly paper review archive of the AgTech Research Lab at Sejong University."
+  description="Weekly paper review, M.S. thesis defense, and research seminar archive of the AgTech Research Lab at Sejong University."
   currentPath="/reviews/"
 >
   <PageHeader title="Paper Reviews" />
 
-  {/* Compact Seminar Filter Bar: Year Tabs + Topic Dropdown + Search */}
+  {/* Compact Seminar Filter Bar: Year Tabs + Type Filter + Topic Dropdown + Search */}
   <div id="reviews-controls" class="no-print bg-white">
     <div class="mx-auto max-w-5xl px-6 sm:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-ink-200">
-        {/* Left: Year Tabs */}
-        <div
-          class="flex flex-wrap items-center gap-x-3 gap-y-1"
-          role="group"
-          aria-label="Filter paper reviews by year"
-        >
-          {
-            yearTabs.map((tab, idx) => (
-              <button
-                type="button"
-                aria-pressed={idx === 0 ? 'true' : 'false'}
-                data-year-btn={tab.id}
-                class:list={[
-                  'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 px-1 py-1.5 text-[13.5px] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
-                  idx === 0
-                    ? 'border-brand-700 font-semibold text-ink-950'
-                    : 'border-transparent text-ink-500 hover:text-ink-900',
-                ]}
+      <div class="pb-3.5 border-b border-ink-200">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          {/* Left: Year Tabs */}
+          <div
+            class="flex flex-wrap items-center gap-x-3 gap-y-1"
+            role="group"
+            aria-label="Filter archive entries by year"
+          >
+            {
+              yearTabs.map((tab, idx) => (
+                <button
+                  type="button"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-year-btn={tab.id}
+                  class:list={[
+                    'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 px-1 py-1.5 text-[13.5px] transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                    idx === 0
+                      ? 'border-brand-700 font-semibold text-ink-950'
+                      : 'border-transparent text-ink-500 hover:text-ink-900',
+                  ]}
+                >
+                  <span>{tab.label}</span>
+                  <span class="tabular-nums text-[11.5px] text-ink-500">
+                    {tab.count}
+                  </span>
+                </button>
+              ))
+            }
+          </div>
+
+          {/* Right: Topic Dropdown + Compact Search */}
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto sm:justify-end">
+            <div class="shrink-0">
+              <label for="review-topic-filter" class="sr-only">
+                Filter archive entries by topic
+              </label>
+              <select
+                id="review-topic-filter"
+                aria-label="Filter archive entries by topic"
+                class="h-9 border border-ink-300 bg-white px-2.5 text-base sm:text-[13px] text-ink-800 focus:border-brand-700 cursor-pointer"
               >
-                <span>{tab.label}</span>
-                <span class="tabular-nums text-[11.5px] text-ink-500">
-                  {tab.count}
-                </span>
+                <option value="all">All Topics</option>
+                {topics.map((topic) => <option value={topic}>{topic}</option>)}
+              </select>
+            </div>
+
+            <div class="relative flex-1 min-w-[240px] sm:flex-initial sm:w-72">
+              <label for="review-search" class="sr-only">
+                Search archive by title, presenter, venue, category, or topic
+              </label>
+              <input
+                id="review-search"
+                type="search"
+                placeholder="Search title, presenter, or venue..."
+                autocomplete="off"
+                class="h-9 w-full border border-ink-300 bg-white px-2.5 pr-7 text-base sm:text-[13px] text-ink-950 placeholder:text-ink-500 focus:border-brand-700"
+              />
+              <button
+                id="review-search-clear"
+                type="button"
+                aria-label="Clear search"
+                class="hidden absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center font-sans text-base text-ink-500 hover:text-ink-950 cursor-pointer"
+              >
+                &times;
               </button>
-            ))
-          }
+            </div>
+          </div>
         </div>
 
-        {/* Right: Topic Dropdown + Compact Search */}
-        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto sm:justify-end">
-          <div class="shrink-0">
-            <label for="review-topic-filter" class="sr-only">
-              Filter paper reviews by topic
-            </label>
-            <select
-              id="review-topic-filter"
-              aria-label="Filter paper reviews by topic"
-              class="h-9 border border-ink-300 bg-white px-2.5 text-base sm:text-[13px] text-ink-800 focus:border-brand-700 cursor-pointer"
-            >
-              <option value="all">All Topics</option>
-              {topics.map((topic) => <option value={topic}>{topic}</option>)}
-            </select>
+        {/* Secondary Lightweight Category Filter Strip */}
+        <div class="mt-2.5 pt-2.5 border-t border-ink-100 flex flex-wrap items-center justify-between gap-2 text-[12.5px] text-ink-500">
+          <div
+            class="flex flex-wrap items-center gap-x-1 gap-y-1"
+            role="group"
+            aria-label="Filter archive entries by category"
+          >
+            <span class="mr-1 text-ink-500">Type:</span>
+            {
+              categoryOptions.map((opt, idx) => (
+                <>
+                  {idx > 0 && (
+                    <span class="text-ink-300 select-none" aria-hidden="true">
+                      /
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    data-category-btn={opt.id}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                    class:list={[
+                      'inline-flex items-baseline gap-1 px-1 py-0.5 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                      idx === 0
+                        ? 'font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4'
+                        : 'text-ink-500 hover:text-ink-950',
+                    ]}
+                  >
+                    <span>{opt.label}</span>
+                    <span class="tabular-nums text-[11px] text-ink-500">
+                      {opt.count}
+                    </span>
+                  </button>
+                </>
+              ))
+            }
           </div>
 
-          <div class="relative flex-1 min-w-[240px] sm:flex-initial sm:w-72">
-            <label for="review-search" class="sr-only">
-              Search paper reviews by title, presenter, venue, or topic
-            </label>
-            <input
-              id="review-search"
-              type="search"
-              placeholder="Search title, presenter, or venue..."
-              autocomplete="off"
-              class="h-9 w-full border border-ink-300 bg-white px-2.5 pr-7 text-base sm:text-[13px] text-ink-950 placeholder:text-ink-500 focus:border-brand-700"
-            />
-            <button
-              id="review-search-clear"
-              type="button"
-              aria-label="Clear search"
-              class="hidden absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center font-sans text-base text-ink-500 hover:text-ink-950 cursor-pointer"
-            >
-              &times;
-            </button>
-          </div>
+          <p class="tabular-nums text-ink-500">
+            <span id="review-visible-summary">{`${totalCount} entries`}</span>
+          </p>
         </div>
       </div>
     </div>
@@ -129,7 +197,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
         aria-atomic="true"
         class="sr-only"
       >
-        {totalCount} of {totalCount} paper reviews shown
+        {totalCount} of {totalCount} archive entries shown
       </p>
 
       {/* Empty Filter State */}
@@ -138,10 +206,10 @@ const yearTabs: { id: string; label: string; count: number }[] = [
         class="hidden border-y border-ink-200 py-14 text-center"
       >
         <p class="text-base font-medium text-ink-900">
-          No paper reviews found.
+          No matching entries found.
         </p>
         <p class="mt-1 text-sm text-ink-500">
-          Try selecting another year, topic, or clearing the search query.
+          Try selecting another year, category, topic, or clearing the search query.
         </p>
         <button
           id="review-empty-reset"
@@ -169,7 +237,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                 <p class="text-[13px] tabular-nums text-ink-500">
                   <span data-year-count>{total}</span>{' '}
                   <span data-year-label>
-                    {total === 1 ? 'review' : 'reviews'}
+                    {total === 1 ? 'entry' : 'entries'}
                   </span>
                 </p>
               </div>
@@ -177,10 +245,10 @@ const yearTabs: { id: string; label: string; count: number }[] = [
               {/* Desktop Seminar Table Column Header */}
               <div
                 aria-hidden="true"
-                class="hidden md:grid md:grid-cols-[92px_1fr_132px_116px] gap-x-4 py-1.5 border-b border-ink-200 text-[11px] font-semibold uppercase tracking-wider text-ink-500"
+                class="hidden md:grid md:grid-cols-[92px_1fr_144px_116px] gap-x-4 py-1.5 border-b border-ink-200 text-[11px] font-semibold uppercase tracking-wider text-ink-500"
               >
                 <div>Date</div>
-                <div>Paper &amp; Venue</div>
+                <div>Paper / Topic &amp; Venue</div>
                 <div>Presenter</div>
                 <div class="text-right">Materials</div>
               </div>
@@ -188,27 +256,38 @@ const yearTabs: { id: string; label: string; count: number }[] = [
               {/* Seminar Rows */}
               <div>
                 {items.map((review) => {
-                  const searchableText = [
-                    review.date,
-                    String(review.year),
-                    review.title,
-                    review.venue || '',
-                    review.paperYear ? String(review.paperYear) : '',
-                    review.presenter,
-                    review.topic || '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')
-                    .toLowerCase();
+                  const categorySearchTokens =
+                    review.category === 'thesis'
+                      ? 'thesis m.s. thesis defense'
+                      : review.category === 'seminar'
+                        ? 'seminar course workshop'
+                        : 'paper review';
+
+                  const searchableText = normalizeSearchText(
+                    [
+                      review.date,
+                      String(review.year),
+                      review.category,
+                      categorySearchTokens,
+                      review.title,
+                      review.venue || '',
+                      review.paperYear ? String(review.paperYear) : '',
+                      review.presenter,
+                      review.topic || '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')
+                  );
 
                   return (
                     <article
                       id={review.id}
                       data-review-item
                       data-year={String(review.year)}
+                      data-category={review.category}
                       data-topic={review.topic || ''}
                       data-search={searchableText}
-                      class="print-avoid-break grid grid-cols-1 md:grid-cols-[92px_1fr_132px_116px] gap-x-4 gap-y-1 py-2.5 border-b border-ink-100 items-baseline text-[14px]"
+                      class="print-avoid-break grid grid-cols-1 md:grid-cols-[92px_1fr_144px_116px] gap-x-4 gap-y-1 py-2.5 border-b border-ink-100 items-baseline text-[14px]"
                     >
                       <div class="tabular-nums text-[13px] text-ink-500">
                         {review.date}
@@ -223,6 +302,16 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                         >
                           {review.title}
                         </a>
+                        {review.category === 'thesis' && (
+                          <span class="ml-1.5 inline-flex items-center border border-brand-200 bg-brand-50 px-1.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide leading-none text-brand-700 align-baseline">
+                            M.S. Thesis
+                          </span>
+                        )}
+                        {review.category === 'seminar' && (
+                          <span class="ml-1.5 inline-flex items-center border border-ink-200 bg-surface-muted px-1.5 py-0.5 text-[10.5px] font-medium uppercase tracking-wide leading-none text-sejong-slate align-baseline">
+                            Seminar
+                          </span>
+                        )}
                         {review.venue && (
                           <span class="ml-1.5 font-serif italic text-[13.5px] text-ink-600">
                             {review.venue}
@@ -239,7 +328,12 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                           href={review.reviewDocUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Presentation slides for ${review.title}`}
+                          aria-label={
+                            review.category === 'thesis' &&
+                            review.reviewDocUrl === review.paperUrl
+                              ? `Thesis slides or document for ${review.title}`
+                              : `Presentation slides for ${review.title}`
+                          }
                           class="inline-flex items-center border border-ink-300 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-700 transition-colors hover:border-brand-700 hover:text-brand-700"
                         >
                           Slides
@@ -249,10 +343,14 @@ const yearTabs: { id: string; label: string; count: number }[] = [
                             href={review.paperUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Original paper for ${review.title}`}
+                            aria-label={
+                              review.category === 'thesis'
+                                ? `Full thesis manuscript for ${review.title}`
+                                : `Original paper for ${review.title}`
+                            }
                             class="inline-flex items-center border border-ink-300 px-1.5 py-0.5 text-[11.5px] font-medium text-ink-700 transition-colors hover:border-brand-700 hover:text-brand-700"
                           >
-                            Paper
+                            {review.category === 'thesis' ? 'Thesis' : 'Paper'}
                           </a>
                         )}
                       </div>
@@ -280,6 +378,8 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 
       const yearButtons =
         root.querySelectorAll<HTMLButtonElement>('[data-year-btn]');
+      const categoryButtons =
+        root.querySelectorAll<HTMLButtonElement>('[data-category-btn]');
       const topicSelect = document.querySelector<HTMLSelectElement>(
         '#review-topic-filter'
       );
@@ -293,6 +393,9 @@ const yearTabs: { id: string; label: string; count: number }[] = [
       );
       const emptyStateEl =
         document.querySelector<HTMLElement>('#review-empty-state');
+      const visibleSummaryEl = document.querySelector<HTMLElement>(
+        '#review-visible-summary'
+      );
       const filterStatusEl = document.querySelector<HTMLElement>(
         '#review-filter-status'
       );
@@ -306,18 +409,37 @@ const yearTabs: { id: string; label: string; count: number }[] = [
       const validYears = new Set(
         Array.from(yearButtons).map((btn) => btn.dataset.yearBtn || '')
       );
+      const validCategories = new Set(
+        Array.from(categoryButtons).map((btn) => btn.dataset.categoryBtn || '')
+      );
       const validTopics = new Set(
         Array.from(topicSelect?.options || []).map((opt) => opt.value)
       );
 
       let activeYear = 'all';
+      let activeCategory = 'all';
       let activeTopic = 'all';
       let searchQuery = '';
+
+      function normalizeQuery(raw: string): string {
+        return raw
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .trim()
+          .toLowerCase();
+      }
 
       function readUrlState() {
         const params = new URLSearchParams(window.location.search);
         const rawYear = (params.get('year') || '').trim();
         activeYear = validYears.has(rawYear) ? rawYear : 'all';
+
+        const rawCategory = (
+          params.get('category') ||
+          params.get('type') ||
+          ''
+        ).trim();
+        activeCategory = validCategories.has(rawCategory) ? rawCategory : 'all';
 
         const rawTopic = (params.get('topic') || '').trim();
         activeTopic = validTopics.has(rawTopic) ? rawTopic : 'all';
@@ -338,6 +460,13 @@ const yearTabs: { id: string; label: string; count: number }[] = [
           params.set('year', activeYear);
         } else {
           params.delete('year');
+        }
+
+        params.delete('type');
+        if (activeCategory && activeCategory !== 'all') {
+          params.set('category', activeCategory);
+        } else {
+          params.delete('category');
         }
 
         if (activeTopic && activeTopic !== 'all') {
@@ -369,10 +498,18 @@ const yearTabs: { id: string; label: string; count: number }[] = [
             ? 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 border-brand-700 px-1 py-1.5 text-[13.5px] font-semibold text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
             : 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1 border-b-2 border-transparent px-1 py-1.5 text-[13.5px] text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
         });
+
+        categoryButtons.forEach((btn) => {
+          const isSelected = btn.dataset.categoryBtn === activeCategory;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'inline-flex items-baseline gap-1 px-1 py-0.5 font-semibold text-ink-950 underline decoration-brand-700 underline-offset-4 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
+            : 'inline-flex items-baseline gap-1 px-1 py-0.5 text-ink-500 hover:text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]';
+        });
       }
 
       function applyFilters(syncUrl = false) {
-        const normalizedQuery = searchQuery.trim().toLowerCase();
+        const normalizedQuery = normalizeQuery(searchQuery);
         const tokens = normalizedQuery
           .replace(/[,;]+/g, ' ')
           .split(/\s+/)
@@ -386,18 +523,22 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 
           sectionRows.forEach((row) => {
             const rowYear = row.dataset.year || '';
+            const rowCategory = row.dataset.category || '';
             const rowTopic = row.dataset.topic || '';
             const rowSearch = row.dataset.search || '';
 
             const matchYear =
               activeYear === 'all' || rowYear === activeYear;
+            const matchCategory =
+              activeCategory === 'all' || rowCategory === activeCategory;
             const matchTopic =
               activeTopic === 'all' || rowTopic === activeTopic;
             const matchSearch =
               tokens.length === 0 ||
               tokens.every((tok) => rowSearch.includes(tok));
 
-            const isVisible = matchYear && matchTopic && matchSearch;
+            const isVisible =
+              matchYear && matchCategory && matchTopic && matchSearch;
             row.hidden = !isVisible;
             row.classList.toggle('hidden', !isVisible);
 
@@ -417,7 +558,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
             section.querySelector<HTMLElement>('[data-year-label]');
           if (countEl) countEl.textContent = String(yearVisible);
           if (labelEl) {
-            labelEl.textContent = yearVisible === 1 ? 'review' : 'reviews';
+            labelEl.textContent = yearVisible === 1 ? 'entry' : 'entries';
           }
         });
 
@@ -427,11 +568,18 @@ const yearTabs: { id: string; label: string; count: number }[] = [
           emptyStateEl.classList.toggle('hidden', totalVisible > 0);
         }
 
+        if (visibleSummaryEl) {
+          visibleSummaryEl.textContent =
+            totalVisible === rows.length
+              ? `${totalVisible} ${totalVisible === 1 ? 'entry' : 'entries'}`
+              : `${totalVisible} of ${rows.length} entries`;
+        }
+
         if (filterStatusEl) {
           const nextStatus =
             totalVisible === 0
-              ? `No paper reviews match the current filter criteria (0 of ${rows.length} paper reviews shown)`
-              : `${totalVisible} of ${rows.length} paper ${rows.length === 1 ? 'review' : 'reviews'} shown`;
+              ? `No archive entries match the current filter criteria (0 of ${rows.length} entries shown)`
+              : `${totalVisible} of ${rows.length} archive ${rows.length === 1 ? 'entry' : 'entries'} shown`;
           if (filterStatusEl.textContent?.trim() !== nextStatus) {
             filterStatusEl.textContent = nextStatus;
           }
@@ -464,6 +612,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 
         if (isHidden) {
           activeYear = 'all';
+          activeCategory = 'all';
           activeTopic = 'all';
           searchQuery = '';
           if (topicSelect) topicSelect.value = 'all';
@@ -495,6 +644,14 @@ const yearTabs: { id: string; label: string; count: number }[] = [
       yearButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           activeYear = btn.dataset.yearBtn || 'all';
+          updateControlStyles();
+          applyFilters(true);
+        });
+      });
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.categoryBtn || 'all';
           updateControlStyles();
           applyFilters(true);
         });
@@ -533,6 +690,7 @@ const yearTabs: { id: string; label: string; count: number }[] = [
 
       emptyResetBtn?.addEventListener('click', () => {
         activeYear = 'all';
+        activeCategory = 'all';
         activeTopic = 'all';
         searchQuery = '';
         if (topicSelect) topicSelect.value = 'all';
