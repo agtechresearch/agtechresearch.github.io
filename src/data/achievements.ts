@@ -109,7 +109,7 @@ export const milestones: MilestoneItem[] = [
     ],
     badge: '6 Domestic Papers',
     description:
-      'Seven lab researchers (left to right: Hangyeol Lee, Hyeongjin Park, Yoel Kim, DongSeok Shin, DoHyeon Lee, SeungUn Ha, and Hyeonji Park) presented six poster papers in Muan covering ChamDog manipulation, Gazebo simulation, Sprout-AI garden design, automated pest scouting, and indoor UAV monitoring.',
+      'Seven lab researchers (left to right: Hangyeol Lee, Hyeongjin Park, Yoel Kim, DongSeok Shin, DoHyeon Lee, SeungUn Ha, and Hyeonji Park) presented six poster papers in Muan covering ChamDog harvesting robotics, Gazebo simulation, Sprout-AI garden design, automated pest scouting, and indoor UAV monitoring.',
     image: '/images/gallery/ksbec-2026-muan-group.jpg',
     featured: true,
   },
@@ -221,7 +221,7 @@ export const milestones: MilestoneItem[] = [
     ],
     badge: 'IEEE ICRA 2026 Workshop',
     description:
-      'Presented the 4-page peer-reviewed ChamDog workshop paper and poster pitch on June 1, 2026 at the IEEE ICRA 2026 Workshop on Agricultural Robotics in Vienna, covering legged mobile manipulation (Ghost Robotics Vision 60 with a 6-DoF arm and 3-finger cutter-gripper) for autonomous Korean melon harvesting in vertical cultivation.',
+      'Presented the 4-page peer-reviewed ChamDog workshop paper and poster pitch on June 1, 2026 at the IEEE ICRA 2026 Workshop on Agricultural Robotics in Vienna, detailing the ChamDog quadruped harvesting robot equipped with a 6-DoF robotic arm and 3-finger cutter-gripper for vertical Korean melon cultivation.',
     image: '/images/gallery/icra-2026-vienna.jpg',
     linkUrl: 'https://agrifoodroboticsworkshop.wordpress.com/icra2026/',
     linkLabel: 'ICRA Workshop',
@@ -289,13 +289,13 @@ export const milestones: MilestoneItem[] = [
     year: 2026,
     date: '2026.06',
     category: 'Field & Robotics',
-    title: 'ChamDog Quadruped Manipulator Demonstrated at 2026 Agricultural Technology Expo',
+    title: 'ChamDog Quadruped Harvesting Robot Demonstrated at 2026 Agricultural Technology Expo',
     subtitle: 'Live Hardware & Multi-Camera Harvesting Platform Exhibition',
     organization: '2026 Agricultural Technology Expo · Cheongju, Korea',
     people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'SeungUn Ha', 'DoHyeon Lee', 'Hyeongjin Park'],
     badge: 'Public Expo Demo',
     description:
-      'Prof. Hyun Kwon Suh and lab researchers demonstrating the ChamDog quadruped mobile manipulator equipped with a 6-DoF Kinova arm, custom 3-finger cutter-gripper, and multi-camera perception suite at the 2026 Agricultural Technology Expo in Cheongju.',
+      'Prof. Hyun Kwon Suh and lab researchers demonstrating the ChamDog quadruped harvesting robot equipped with a 6-DoF Kinova arm, custom 3-finger cutter-gripper, and multi-camera perception suite at the 2026 Agricultural Technology Expo in Cheongju.',
     image: '/images/gallery/agtech-expo-2026-cheongju-chamdog-suh.jpg',
   },
   {
@@ -303,13 +303,13 @@ export const milestones: MilestoneItem[] = [
     year: 2026,
     date: '2026.05',
     category: 'Field & Robotics',
-    title: 'Autonomous Indoor UAV Field Trials at NextOn Vertical Smart Farm',
+    title: 'Autonomous Indoor UAV Field Trials in Multi-Tier Vertical Smart Farm',
     subtitle: 'Vision-Based Quadrotor Scouting Across Multi-Tier Strawberry Cultivation Aisles',
-    organization: 'NextOn Vertical Smart Farm (Taebaek & Seoul)',
+    organization: 'Commercial Vertical Strawberry Smart Farm, Korea',
     people: ['SeungUn Ha', 'Hyeongseo Jeon', 'Prof. Hyun Kwon Suh'],
     badge: 'Smart Farm UAV Trial',
     description:
-      'Conducted field validation trials of a vision-based autonomous quadrotor UAV inside NextOn’s commercial multi-tier vertical strawberry farm, evaluating marker-assisted corridor alignment and onboard strawberry growth monitoring in GPS-denied indoor aisles.',
+      'Conducted field validation trials of a vision-based autonomous quadrotor UAV inside a commercial multi-tier vertical strawberry farm, evaluating marker-assisted corridor alignment and onboard strawberry growth monitoring in GPS-denied indoor aisles.',
     image: '/images/home/nexton-smartfarm-uav.jpg',
   },
   {
@@ -583,14 +583,14 @@ export const milestones: MilestoneItem[] = [
     year: 2025,
     date: '2025.06',
     category: 'Field & Robotics',
-    title: 'ChamDog Quadruped Manipulator Exhibited at Gyeongju Agricultural Exhibition',
+    title: 'ChamDog Quadruped Harvesting Robot Exhibited at Gyeongju Agricultural Exhibition',
     subtitle: 'Joint GBARES Agricultural Robotics Booth & Real-Time Melon Detection Showcase',
     organization:
       'Gyeongsangbuk-do Agricultural Research & Extension Services (GBARES) Booth · Gyeongju, Korea',
     people: ['AgTech Research Lab', 'GBARES Collaborators'],
     badge: 'Robotics Exhibition',
     description:
-      'Exhibited the ChamDog quadruped mobile manipulator equipped with a 6-DoF Kinova arm, wrist RGB-D camera, and live Korean melon detection display at the Gyeongsangbuk-do Agricultural Research & Extension Services (GBARES) booth in Gyeongju.',
+      'Exhibited the ChamDog quadruped harvesting robot equipped with a 6-DoF Kinova arm, wrist RGB-D camera, and live Korean melon detection display at the Gyeongsangbuk-do Agricultural Research & Extension Services (GBARES) booth in Gyeongju.',
     image: '/images/gallery/sejong-festival.jpg',
   },
   {

@@ -133,8 +133,8 @@ const ipHighlights: HighlightEntry[] = milestones
   <section class="py-12 lg:py-16 border-b border-ink-200 bg-white">
     <div class="mx-auto max-w-6xl px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Left 5 Columns: Identity, Summary, Actions & Dynamic Metrics Ledger */}
-        <div class="lg:col-span-5 lg:pt-2">
+        {/* Left 5 Columns: Identity, Summary & Primary Navigation */}
+        <div class="lg:col-span-5 lg:pt-4">
           <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-brand-700">
             SEJONG UNIVERSITY &middot; SEOUL, KOREA
           </p>
@@ -171,26 +171,6 @@ const ipHighlights: HighlightEntry[] = milestones
               People
             </a>
           </div>
-
-          <dl class="mt-9 border-t border-ink-200 pt-6 grid grid-cols-2 items-start gap-x-6 gap-y-5">
-            {
-              siteConfig.metrics.map((metric) => (
-                <div class="flex flex-col-reverse justify-end">
-                  <dt class="mt-0.5">
-                    <span class="block text-xs font-semibold text-ink-800">
-                      {metric.label}
-                    </span>
-                    <span class="mt-0.5 block text-[11px] leading-snug text-ink-500">
-                      {metric.sublabel}
-                    </span>
-                  </dt>
-                  <dd class="font-mono text-2xl font-semibold tracking-[-0.02em] text-ink-950">
-                    {metric.value}
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
         </div>
 
         {/* Right 7 Columns: 2x2 Representative Editorial Photo Grid (Zero-Crop Equal-Height Pairs) */}
