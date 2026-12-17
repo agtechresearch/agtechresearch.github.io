@@ -85,7 +85,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-01-chamdog-system.jpg',
       figureCaption:
-        'Fig. 1. ChamDog quadruped harvesting robot in vertical Korean melon cultivation and onboard hardware schematic (IEEE ICRA 2026 Workshop).',
+        'Fig. 1. ChamDog quadruped harvesting robot and onboard system overview.',
     },
     {
       id: '3d-deep-crop-vision',
@@ -102,7 +102,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-02-multicam-bev.jpg',
       figureCaption:
-        'Fig. 2. Three-camera fisheye Double-Sphere geometric projection and BEV free-space segmentation architecture for greenhouse navigation.',
+        'Fig. 2. Multi-camera fisheye BEV free-space perception architecture.',
     },
     {
       id: 'smart-greenhouse-energy-simulation',
@@ -119,7 +119,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-03-energyplus-cosim.png',
       figureCaption:
-        'Fig. 3. Bidirectional Crop–EnergyPlus thermodynamic co-simulation coupling sensible and latent heat exchange at each timestep (CIGR 2026).',
+        'Fig. 3. Bidirectional Crop–EnergyPlus thermodynamic co-simulation.',
     },
     {
       id: 'autonomous-sensing-digital-twins',
@@ -136,7 +136,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-04-pest-trap-system.jpg',
       figureCaption:
-        'Fig. 4. Solar-powered off-grid sticky-trap pest monitoring unit: (a) 3D CAD assembly and (b) scheduled power and edge-compute cutaway (KSBEC 2026).',
+        'Fig. 4. Solar-powered off-grid sticky-trap pest monitoring unit.',
     },
   ],
   platforms: [
