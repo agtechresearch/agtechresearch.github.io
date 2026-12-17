@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { siteConfig } from '@/data/site';
 import { piProfile, members, alumni } from '@/data/members';
+import { milestones } from '@/data/achievements';
 import { getPublicImageDimensions } from '@/utils/imageMeta';
 import type { Member, MemberGroup } from '@/types/content';
 
@@ -38,6 +39,10 @@ const groupedMembers = groupConfigs.map((cfg) => ({
   items: members.filter((m) => m.group === cfg.id),
 }));
 
+const honorMilestones = milestones
+  .filter((m) => m.category === 'Award & Honor' || m.category === 'Scholarship')
+  .sort((a, b) => b.date.localeCompare(a.date));
+
 const navItems = [
   { href: '#pi', id: 'pi', label: 'Faculty', count: 1 },
   ...groupedMembers.map((g) => ({
@@ -47,6 +52,12 @@ const navItems = [
     count: g.items.length,
   })),
   { href: '#alumni', id: 'alumni', label: 'Alumni', count: alumni.length },
+  {
+    href: '#honors',
+    id: 'honors',
+    label: 'Awards & Scholarships',
+    count: honorMilestones.length,
+  },
 ];
 
 const piScholarUrl =
@@ -585,7 +596,79 @@ function getMemberLinkEntries(links?: Member['links']): {
         </div>
       </section>
 
-      {/* 4. Prospective Students — 3-Line Editorial Note */}
+      {/* 4. Awards & Scholarships (#honors) */}
+      <section
+        id="honors"
+        data-member-section="honors"
+        class="scroll-mt-24"
+      >
+        <div class="mb-6 flex items-baseline justify-between border-b border-ink-200 pb-3">
+          <h2 class="text-lg font-semibold tracking-tight text-ink-950">
+            Awards &amp; Scholarships
+          </h2>
+          <span class="font-mono text-xs tabular-nums text-ink-500">
+            {honorMilestones.length}
+          </span>
+        </div>
+
+        <div class="divide-y divide-ink-200 border-b border-ink-200">
+          {
+            honorMilestones.map((item) => (
+              <article
+                id={item.id}
+                class="print-avoid-break scroll-mt-24 grid grid-cols-1 md:grid-cols-[120px_1fr_240px] gap-2 md:gap-6 py-4"
+              >
+                <div>
+                  <span class="block font-mono text-xs font-medium tabular-nums text-ink-800">
+                    {item.date}
+                  </span>
+                  <span class="mt-0.5 block font-mono text-[11px] text-brand-700">
+                    {item.category === 'Award & Honor' ? 'Award' : 'Scholarship'}
+                  </span>
+                </div>
+
+                <div class="min-w-0">
+                  <h3 class="text-[15px] font-semibold leading-snug text-ink-950">
+                    {item.title}
+                  </h3>
+                  {item.people && item.people.length > 0 && (
+                    <p class="mt-1 text-xs font-medium text-ink-800">
+                      {item.people.join(', ')}
+                    </p>
+                  )}
+                  {item.description && (
+                    <p class="mt-0.5 text-xs leading-relaxed text-ink-600">
+                      {item.description}
+                    </p>
+                  )}
+                </div>
+
+                <div class="md:text-right">
+                  {item.organization && (
+                    <p class="text-xs font-medium leading-snug text-ink-700">
+                      {item.organization}
+                    </p>
+                  )}
+                  {item.linkUrl && (
+                    <p class="mt-1">
+                      <a
+                        href={item.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-mono text-xs text-brand-700 hover:underline underline-offset-4"
+                      >
+                        {item.linkLabel || 'Source'} &nearr;
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      {/* 5. Prospective Students — 3-Line Editorial Note */}
       <section class="print-avoid-break border-t border-ink-200 pt-10">
         <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
           Prospective Students

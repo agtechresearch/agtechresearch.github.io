@@ -16,9 +16,10 @@ const activePath = normalizePath(currentPath);
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Research', href: '/research/' },
-  { label: 'Publications', href: '/publications/' },
   { label: 'People', href: '/members/' },
+  { label: 'Publications', href: '/publications/' },
   { label: 'Gallery', href: '/gallery/' },
+  { label: 'Paper Reviews', href: '/reviews/' },
 ];
 
 const isCurrent = (href: string): boolean => {
@@ -57,7 +58,7 @@ const isCurrent = (href: string): boolean => {
       </a>
 
       {/* Desktop Navigation */}
-      <nav class="hidden md:flex h-16 items-center gap-5 lg:gap-7" aria-label="Main navigation">
+      <nav class="hidden md:flex h-16 items-center md:gap-4 lg:gap-7 whitespace-nowrap" aria-label="Main navigation">
         {
           navItems.map((item) => {
             const active = isCurrent(item.href);
@@ -66,7 +67,7 @@ const isCurrent = (href: string): boolean => {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'relative inline-flex h-full items-center text-sm transition-colors',
+                  'relative inline-flex h-full items-center text-[13px] lg:text-sm whitespace-nowrap transition-colors',
                   active
                     ? 'text-ink-950 font-medium'
                     : 'text-ink-600 hover:text-ink-950',

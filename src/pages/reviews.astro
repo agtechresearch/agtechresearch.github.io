@@ -1,0 +1,540 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { paperReviews } from '@/data/paperReviews';
+
+const sortedReviews = [...paperReviews].sort((a, b) =>
+  b.date.localeCompare(a.date)
+);
+
+const totalCount = sortedReviews.length;
+const years = [...new Set(sortedReviews.map((r) => r.year))].sort(
+  (a, b) => b - a
+);
+const minYear = years.length > 0 ? years[years.length - 1] : 2022;
+const maxYear = years.length > 0 ? years[0] : 2026;
+
+const reviewsByYear = years.map((year) => {
+  const items = sortedReviews.filter((r) => r.year === year);
+  return {
+    year,
+    total: items.length,
+    items,
+  };
+});
+
+const yearTabs: { id: string; label: string; count: number }[] = [
+  { id: 'all', label: 'All', count: totalCount },
+  ...reviewsByYear.map(({ year, total }) => ({
+    id: String(year),
+    label: String(year),
+    count: total,
+  })),
+];
+---
+
+<BaseLayout
+  title="Paper Reviews"
+  description="Weekly paper review archive of the AgTech Research Lab at Sejong University."
+  currentPath="/reviews/"
+>
+  <PageHeader title="Paper Reviews" />
+
+  {/* Single-Line Plain Monospace Summary */}
+  <div class="border-b border-ink-200 bg-ink-50/60">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <p class="font-mono text-xs tabular-nums text-ink-600">
+        {totalCount} {totalCount === 1 ? 'paper review' : 'paper reviews'} ({minYear}–{maxYear})
+      </p>
+    </div>
+  </div>
+
+  {/* Non-Sticky Slim Underline Year Filter & Search Control Bar */}
+  <div id="reviews-controls" class="no-print border-b border-ink-200 bg-white">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="flex flex-col gap-3 pt-2 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
+        {/* Left: Underline Year Tabs */}
+        <div
+          class="flex items-center gap-4 overflow-x-auto"
+          role="group"
+          aria-label="Filter paper reviews by year"
+        >
+          {
+            yearTabs.map((tab, idx) => (
+              <button
+                type="button"
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                data-year-btn={tab.id}
+                class:list={[
+                  'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 py-3 text-xs transition-colors cursor-pointer focus-visible:outline-offset-[-2px]',
+                  idx === 0
+                    ? 'border-ink-950 font-medium text-ink-950'
+                    : 'border-transparent text-ink-500 hover:text-ink-900',
+                ]}
+              >
+                <span>{tab.label}</span>
+                <span class="font-mono text-xs tabular-nums text-ink-500">
+                  {tab.count}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        {/* Right: Minimal Bottom-Border Search */}
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-2 lg:justify-end">
+          <div class="relative w-full sm:w-64">
+            <label for="review-search" class="sr-only">
+              Filter paper reviews by title, venue, presenter, or topic
+            </label>
+            <input
+              id="review-search"
+              type="search"
+              placeholder="Filter by title, venue, presenter..."
+              autocomplete="off"
+              class="min-h-[34px] w-full border-b border-ink-300 bg-transparent py-1.5 pr-8 text-base sm:text-sm text-ink-950 placeholder:text-ink-500 focus:border-ink-950"
+            />
+            <button
+              id="review-search-clear"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute right-0 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 min-h-[32px] min-w-[32px] items-center justify-center font-mono text-sm text-ink-500 hover:text-ink-950 cursor-pointer"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {/* Year-Grouped Editorial Paper Review Archive */}
+  <section class="bg-white py-12 lg:py-16">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <p
+        id="review-filter-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="sr-only"
+      >
+        {totalCount} of {totalCount} paper reviews shown
+      </p>
+
+      {/* Empty Filter State */}
+      <div
+        id="review-empty-state"
+        class="hidden border-y border-ink-200 py-14 text-center"
+      >
+        <p class="text-sm font-medium text-ink-900">
+          No paper reviews match the current filter criteria.
+        </p>
+        <p class="mt-1 text-xs text-ink-500">
+          Try selecting another year tab or clearing the search query.
+        </p>
+        <button
+          id="review-empty-reset"
+          type="button"
+          class="mt-4 inline-flex min-h-[34px] items-center rounded-sm border border-ink-300 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-900 transition-colors hover:border-ink-950 cursor-pointer"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      {/* Year Sections */}
+      <div id="review-year-groups" class="space-y-16">
+        {
+          reviewsByYear.map(({ year, total, items }, yearIdx) => (
+            <section
+              id={`year-${year}`}
+              data-year-section={year}
+              class:list={[
+                'scroll-mt-24 border-ink-200',
+                yearIdx === 0 ? 'border-t-0 pt-0 mt-0' : 'border-t pt-10',
+              ]}
+            >
+              <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
+                {/* Left Sticky Year Column */}
+                <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
+                  <h2 class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
+                    {year}
+                  </h2>
+                  <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
+                    <span data-year-count>{total}</span>{' '}
+                    <span data-year-label>
+                      {total === 1 ? 'review' : 'reviews'}
+                    </span>
+                  </p>
+                </div>
+
+                {/* Right Review Entries */}
+                <div class="flex-1 min-w-0">
+                  <div class="divide-y divide-ink-200/80 border-t border-ink-200">
+                    {items.map((review) => {
+                      const searchableText = [
+                        review.date,
+                        String(review.year),
+                        review.title,
+                        review.venue || '',
+                        review.paperYear ? String(review.paperYear) : '',
+                        review.presenter,
+                        review.topic || '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')
+                        .toLowerCase();
+
+                      return (
+                        <article
+                          id={review.id}
+                          data-review-card
+                          data-year={String(review.year)}
+                          data-search={searchableText}
+                          class="print-avoid-break py-4 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                        >
+                          {/* Left 96px Review Date Column */}
+                          <div class="sm:pt-0.5">
+                            <span class="font-mono text-xs tabular-nums text-ink-500">
+                              {review.date}
+                            </span>
+                          </div>
+
+                          {/* Right Review Entry Column */}
+                          <div class="min-w-0">
+                            <h3 class="text-[15.5px] font-medium leading-snug text-ink-950">
+                              <a
+                                href={review.reviewDocUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                              >
+                                {review.title}
+                              </a>
+                            </h3>
+
+                            <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                              <span class="font-medium text-ink-950">
+                                {review.presenter}
+                              </span>
+                              {review.venue ? (
+                                <>
+                                  <span class="text-ink-400"> &middot; </span>
+                                  <em class="italic text-ink-700">
+                                    {review.venue}
+                                  </em>
+                                  {review.paperYear
+                                    ? ` (${review.paperYear})`
+                                    : ''}
+                                </>
+                              ) : review.paperYear ? (
+                                <>
+                                  <span class="text-ink-400"> &middot; </span>
+                                  <span>({review.paperYear})</span>
+                                </>
+                              ) : null}
+                              {review.topic ? (
+                                <>
+                                  {' '}
+                                  <span class="text-ink-400">&middot;</span>{' '}
+                                  <span class="text-ink-500">
+                                    {review.topic}
+                                  </span>
+                                </>
+                              ) : (
+                                ''
+                              )}
+                            </p>
+
+                            <div class="mt-1 -ml-1.5 flex flex-wrap items-center gap-x-2 font-mono text-xs text-ink-500 print:hidden">
+                              <a
+                                href={review.reviewDocUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex min-h-[30px] items-center px-1.5 py-0.5 font-medium text-brand-700 transition-colors hover:text-ink-950 hover:underline underline-offset-4"
+                              >
+                                Review Slides &#8599;
+                              </a>
+                              {review.paperUrl && (
+                                <a
+                                  href={review.paperUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  class="inline-flex min-h-[30px] items-center px-1.5 py-0.5 text-ink-500 transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                                >
+                                  Paper &#8599;
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let reviewsGlobalAbort: AbortController | null = null;
+
+    function initReviewsPage() {
+      const root = document.getElementById('reviews-controls');
+      if (!root || root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      reviewsGlobalAbort?.abort();
+      reviewsGlobalAbort = new AbortController();
+
+      const yearButtons =
+        root.querySelectorAll<HTMLButtonElement>('[data-year-btn]');
+      const searchInput =
+        document.querySelector<HTMLInputElement>('#review-search');
+      const clearSearchBtn = document.querySelector<HTMLButtonElement>(
+        '#review-search-clear'
+      );
+      const emptyResetBtn = document.querySelector<HTMLButtonElement>(
+        '#review-empty-reset'
+      );
+      const emptyStateEl =
+        document.querySelector<HTMLElement>('#review-empty-state');
+      const filterStatusEl = document.querySelector<HTMLElement>(
+        '#review-filter-status'
+      );
+      const yearSections =
+        document.querySelectorAll<HTMLElement>('[data-year-section]');
+      const cards =
+        document.querySelectorAll<HTMLElement>('[data-review-card]');
+
+      if (!cards.length) return;
+
+      const validYears = new Set(
+        Array.from(yearButtons).map((btn) => btn.dataset.yearBtn || '')
+      );
+
+      let activeYear = 'all';
+      let searchQuery = '';
+
+      function readUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        const rawYear = (params.get('year') || '').trim();
+        activeYear = validYears.has(rawYear) ? rawYear : 'all';
+
+        const rawQuery = params.get('q') || '';
+        searchQuery = rawQuery;
+        if (searchInput) {
+          searchInput.value = rawQuery;
+        }
+      }
+
+      function syncUrlQuery() {
+        const params = new URLSearchParams(window.location.search);
+        if (activeYear && activeYear !== 'all') {
+          params.set('year', activeYear);
+        } else {
+          params.delete('year');
+        }
+
+        const trimmedQ = searchQuery.trim();
+        if (trimmedQ.length > 0) {
+          params.set('q', trimmedQ);
+        } else {
+          params.delete('q');
+        }
+
+        const qs = params.toString();
+        const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        if (nextUrl !== currentUrl) {
+          window.history.replaceState(null, '', nextUrl);
+        }
+      }
+
+      function updateControlStyles() {
+        yearButtons.forEach((btn) => {
+          const isSelected = btn.dataset.yearBtn === activeYear;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-ink-950 py-3 text-xs font-medium text-ink-950 transition-colors cursor-pointer focus-visible:outline-offset-[-2px]'
+            : 'inline-flex min-h-[36px] shrink-0 items-baseline gap-1.5 border-b-2 border-transparent py-3 text-xs text-ink-500 transition-colors hover:text-ink-900 cursor-pointer focus-visible:outline-offset-[-2px]';
+        });
+      }
+
+      function applyFilters(syncUrl = false) {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+        const tokens = normalizedQuery
+          .replace(/[,;]+/g, ' ')
+          .split(/\s+/)
+          .filter(Boolean);
+        let totalVisible = 0;
+        let visibleYearIndex = 0;
+
+        yearSections.forEach((section) => {
+          let yearVisible = 0;
+          const sectionCards =
+            section.querySelectorAll<HTMLElement>('[data-review-card]');
+
+          sectionCards.forEach((card) => {
+            const cardYear = card.dataset.year || '';
+            const cardSearch = card.dataset.search || '';
+
+            const matchYear =
+              activeYear === 'all' || cardYear === activeYear;
+            const matchSearch =
+              tokens.length === 0 ||
+              tokens.every((tok) => cardSearch.includes(tok));
+
+            const isVisible = matchYear && matchSearch;
+            card.hidden = !isVisible;
+            card.classList.toggle('hidden', !isVisible);
+
+            if (isVisible) {
+              yearVisible += 1;
+              totalVisible += 1;
+            }
+          });
+
+          const hasVisibleInYear = yearVisible > 0;
+          section.hidden = !hasVisibleInYear;
+          section.classList.toggle('hidden', !hasVisibleInYear);
+
+          if (hasVisibleInYear) {
+            const isFirstVisible = visibleYearIndex === 0;
+            section.classList.toggle('border-t-0', isFirstVisible);
+            section.classList.toggle('pt-0', isFirstVisible);
+            section.classList.toggle('mt-0', isFirstVisible);
+            section.classList.toggle('border-t', !isFirstVisible);
+            section.classList.toggle('pt-10', !isFirstVisible);
+            visibleYearIndex += 1;
+          }
+
+          const countEl =
+            section.querySelector<HTMLElement>('[data-year-count]');
+          const labelEl =
+            section.querySelector<HTMLElement>('[data-year-label]');
+          if (countEl) countEl.textContent = String(yearVisible);
+          if (labelEl) {
+            labelEl.textContent = yearVisible === 1 ? 'review' : 'reviews';
+          }
+        });
+
+        clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
+        if (emptyStateEl) {
+          emptyStateEl.hidden = totalVisible > 0;
+          emptyStateEl.classList.toggle('hidden', totalVisible > 0);
+        }
+
+        if (filterStatusEl) {
+          const nextStatus =
+            totalVisible === 0
+              ? `No paper reviews match the current filter criteria (0 of ${cards.length} paper reviews shown)`
+              : `${totalVisible} of ${cards.length} paper ${totalVisible === 1 ? 'review' : 'reviews'} shown`;
+          if (filterStatusEl.textContent?.trim() !== nextStatus) {
+            filterStatusEl.textContent = nextStatus;
+          }
+        }
+
+        if (syncUrl) {
+          syncUrlQuery();
+        }
+      }
+
+      function revealHashTarget(isInitialLoad = false) {
+        const rawHash = window.location.hash.slice(1);
+        if (!rawHash) return;
+        let targetId = rawHash;
+        try {
+          targetId = decodeURIComponent(rawHash);
+        } catch {
+          targetId = rawHash;
+        }
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        const isHidden =
+          targetEl.classList.contains('hidden') ||
+          Boolean(
+            targetEl
+              .closest('[data-year-section]')
+              ?.classList.contains('hidden')
+          );
+
+        if (isHidden) {
+          activeYear = 'all';
+          searchQuery = '';
+          if (searchInput) searchInput.value = '';
+          updateControlStyles();
+          applyFilters(true);
+        }
+
+        window.requestAnimationFrame(() => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          targetEl.scrollIntoView({
+            behavior: isInitialLoad || prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      }
+
+      readUrlState();
+      updateControlStyles();
+      applyFilters(true);
+      revealHashTarget(true);
+
+      window.addEventListener('hashchange', () => revealHashTarget(false), {
+        signal: reviewsGlobalAbort.signal,
+      });
+
+      yearButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeYear = btn.dataset.yearBtn || 'all';
+          updateControlStyles();
+          applyFilters(true);
+        });
+      });
+
+      searchInput?.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        applyFilters(true);
+      });
+
+      searchInput?.addEventListener('keydown', (e) => {
+        if (
+          e.key === 'Escape' &&
+          (searchInput.value.length > 0 || searchQuery.length > 0)
+        ) {
+          e.preventDefault();
+          searchInput.value = '';
+          searchQuery = '';
+          applyFilters(true);
+          searchInput.focus();
+        }
+      });
+
+      clearSearchBtn?.addEventListener('click', () => {
+        if (!searchInput) return;
+        searchInput.value = '';
+        searchQuery = '';
+        searchInput.focus();
+        applyFilters(true);
+      });
+
+      emptyResetBtn?.addEventListener('click', () => {
+        activeYear = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        updateControlStyles();
+        applyFilters(true);
+      });
+    }
+
+    initReviewsPage();
+    document.addEventListener('astro:after-swap', initReviewsPage);
+  </script>
+</BaseLayout>

@@ -56,11 +56,6 @@ export const piProfile: PIProfile = {
       organization: 'Department of Applied Bioscience, Dong-A University',
     },
     {
-      period: '2019 – 2020',
-      role: 'Director',
-      organization: 'A-Net Technology',
-    },
-    {
       period: '2018.08 – 2019.09',
       role: 'Research Professor',
       organization: 'Department of Biosystems Machinery Engineering, Chungnam National University',

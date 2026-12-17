@@ -3,7 +3,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import { publications } from '@/data/publications';
 import { projects } from '@/data/projects';
-import type { PresentationFormat, Publication } from '@/types/content';
+import { milestones } from '@/data/achievements';
+import type {
+  MilestoneItem,
+  PresentationFormat,
+  Publication,
+} from '@/types/content';
 
 const sortedPublications = [...publications].sort((a, b) => b.year - a.year);
 
@@ -41,6 +46,20 @@ const posterCount = sortedPublications.filter(
 ).length;
 const conferenceCount =
   workshopCount + proceedingsCount + oralCount + posterCount;
+
+const patentMilestones = milestones
+  .filter((m) => m.category === 'Patent & Tech Transfer')
+  .sort((a, b) => b.date.localeCompare(a.date));
+const patentCount = patentMilestones.length;
+const allOutputsCount = totalCount + patentCount;
+
+function isTechTransfer(item: MilestoneItem): boolean {
+  return (
+    Boolean(item.badge?.toLowerCase().includes('transfer')) ||
+    item.id.includes('tech-transfer') ||
+    item.title.toLowerCase().includes('technology transfer')
+  );
+}
 
 const years = [...new Set(sortedPublications.map((p) => p.year))].sort(
   (a, b) => b - a
@@ -91,7 +110,7 @@ const publicationsByYear = years.map((year) => {
 const projectMap = new Map(projects.map((project) => [project.id, project]));
 
 const formatTabs: { id: string; label: string; count: number }[] = [
-  { id: 'all', label: 'All', count: totalCount },
+  { id: 'all', label: 'All', count: allOutputsCount },
   { id: 'journal', label: 'Journals', count: journalCount },
   { id: 'conference', label: 'Conferences', count: conferenceCount },
   { id: 'workshop', label: 'Workshops', count: workshopCount },
@@ -99,6 +118,7 @@ const formatTabs: { id: string; label: string; count: number }[] = [
   { id: 'oral', label: 'Oral', count: oralCount },
   { id: 'poster', label: 'Poster', count: posterCount },
   { id: 'preprint', label: 'Preprints', count: preprintCount },
+  { id: 'patent', label: 'Patents & Transfers', count: patentCount },
 ];
 
 const scopeOptions: { id: string; label: string }[] = [
@@ -220,7 +240,7 @@ function buildBibtex(pub: Publication): string {
   <div class="border-b border-ink-200 bg-ink-50/60">
     <div class="mx-auto max-w-6xl px-6 lg:px-8 py-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
       <p class="font-mono text-xs tabular-nums text-ink-600">
-        {totalCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} proceedings papers &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations
+        {allOutputsCount} outputs ({minYear}–{maxYear}) — {journalCount} journal articles &middot; {workshopCount} {workshopCount === 1 ? 'workshop paper' : 'workshop papers'} &middot; {proceedingsCount} proceedings papers &middot; {preprintCount} {preprintCount === 1 ? 'preprint' : 'preprints'} &middot; {oralCount} oral &middot; {posterCount} poster presentations &middot; {patentCount} {patentCount === 1 ? 'patent & tech transfer' : 'patents & tech transfers'}
       </p>
       <p class="font-mono text-[11px] text-ink-500">
         * Corresponding author
@@ -327,7 +347,7 @@ function buildBibtex(pub: Publication): string {
         aria-atomic="true"
         class="sr-only"
       >
-        {totalCount} of {totalCount} outputs shown
+        {allOutputsCount} of {allOutputsCount} outputs shown
       </p>
 
       {/* Empty Filter State */}
@@ -599,6 +619,122 @@ function buildBibtex(pub: Publication): string {
           ))
         }
       </div>
+
+      {/* Patents & Technology Transfers (#patents) */}
+      <section
+        id="patents"
+        data-patent-section
+        class="mt-16 scroll-mt-24 border-t border-ink-200 pt-12"
+      >
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-12">
+          {/* Left Sticky IP Column */}
+          <div class="flex items-baseline justify-between lg:sticky lg:top-24 lg:block lg:w-24 lg:shrink-0">
+            <p class="font-mono text-2xl font-semibold tabular-nums text-ink-950">
+              IP
+            </p>
+            <p class="mt-1 font-mono text-xs tabular-nums text-ink-500">
+              <span data-patent-count>{patentCount}</span>{' '}
+              <span data-patent-label>{patentCount === 1 ? 'record' : 'records'}</span>
+            </p>
+          </div>
+
+          {/* Right Patents & Transfers List */}
+          <div class="flex-1">
+            <div class="flex items-baseline justify-between border-b border-ink-300 pb-2">
+              <h2 class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">
+                Patents &amp; Technology Transfers
+              </h2>
+              <span
+                data-patent-subcount
+                class="font-mono text-[11px] tabular-nums text-ink-500"
+              >
+                {patentCount}
+              </span>
+            </div>
+
+            <div>
+              {
+                patentMilestones.map((item) => {
+                  const transfer = isTechTransfer(item);
+                  const microLabel = transfer ? 'TRANSFER' : 'PATENT';
+                  const searchableText = [
+                    item.title,
+                    item.subtitle || '',
+                    item.organization || '',
+                    ...(item.people || []),
+                    item.description || '',
+                    item.category,
+                    item.date,
+                    String(item.year),
+                    microLabel,
+                    'domestic',
+                  ]
+                    .join(' ')
+                    .toLowerCase();
+
+                  return (
+                    <article
+                      id={item.id}
+                      data-patent-card
+                      data-scope="domestic"
+                      data-search={searchableText}
+                      class="print-avoid-break scroll-mt-24 py-4 border-b border-ink-200/80 grid grid-cols-1 sm:grid-cols-[96px_1fr] gap-x-5 gap-y-1"
+                    >
+                      <div class="flex items-baseline gap-2 sm:block sm:pt-0.5">
+                        <span
+                          class:list={[
+                            'block font-mono text-[11px] font-semibold uppercase tracking-wider',
+                            transfer ? 'text-brand-700' : 'text-ink-600',
+                          ]}
+                        >
+                          {microLabel}
+                        </span>
+                        <span class="block font-mono text-[10px] leading-tight text-ink-500 sm:mt-0.5 tabular-nums">
+                          {item.date}
+                        </span>
+                      </div>
+
+                      <div class="min-w-0">
+                        <h3 class="text-[15.5px] font-medium leading-snug text-ink-950">
+                          {item.linkUrl ? (
+                            <a
+                              href={item.linkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="transition-colors hover:text-brand-700 hover:underline underline-offset-4"
+                            >
+                              {item.title}
+                            </a>
+                          ) : (
+                            item.title
+                          )}
+                        </h3>
+
+                        {item.people && item.people.length > 0 && (
+                          <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                            {item.people.join(', ')}
+                          </p>
+                        )}
+
+                        {(item.organization || item.subtitle) && (
+                          <p class="mt-0.5 text-sm leading-relaxed text-ink-500">
+                            {item.organization && (
+                              <em class="italic text-ink-700">{item.organization}</em>
+                            )}
+                            {item.organization && item.subtitle
+                              ? `, ${item.subtitle}`
+                              : item.subtitle || ''}
+                          </p>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -613,10 +749,15 @@ function buildBibtex(pub: Publication): string {
   </div>
 
   <script>
+    let pubGlobalAbort: AbortController | null = null;
+
     function initPublicationsPage() {
       const root = document.getElementById('pub-controls');
       if (!root || root.dataset.bound === 'true') return;
       root.dataset.bound = 'true';
+
+      pubGlobalAbort?.abort();
+      pubGlobalAbort = new AbortController();
 
       const formatButtons =
         document.querySelectorAll<HTMLButtonElement>('[data-format-btn]');
@@ -635,9 +776,21 @@ function buildBibtex(pub: Publication): string {
       const yearSections =
         document.querySelectorAll<HTMLElement>('[data-year-section]');
       const cards = document.querySelectorAll<HTMLElement>('[data-pub-card]');
+      const patentSection =
+        document.querySelector<HTMLElement>('[data-patent-section]');
+      const patentCards =
+        document.querySelectorAll<HTMLElement>('[data-patent-card]');
+      const patentCountEl =
+        patentSection?.querySelector<HTMLElement>('[data-patent-count]');
+      const patentLabelEl =
+        patentSection?.querySelector<HTMLElement>('[data-patent-label]');
+      const patentSubCountEl =
+        patentSection?.querySelector<HTMLElement>('[data-patent-subcount]');
       const toast = document.querySelector<HTMLElement>('#bibtex-toast');
 
-      if (!cards.length) return;
+      if (!cards.length && !patentCards.length) return;
+
+      const totalRecordsCount = cards.length + patentCards.length;
 
       const validFormats = new Set(
         Array.from(formatButtons).map((btn) => btn.dataset.formatBtn || '')
@@ -650,6 +803,9 @@ function buildBibtex(pub: Publication): string {
         preprints: 'preprint',
         posters: 'poster',
         orals: 'oral',
+        patents: 'patent',
+        ip: 'patent',
+        'tech-transfer': 'patent',
       };
 
       const validScopes = new Set(['all', 'international', 'domestic']);
@@ -806,14 +962,61 @@ function buildBibtex(pub: Publication): string {
             labelEl.textContent = yearVisible === 1 ? 'output' : 'outputs';
         });
 
+        const allowPatentFormat =
+          activeFormat === 'all' || activeFormat === 'patent';
+        let patentVisible = 0;
+
+        patentCards.forEach((card) => {
+          const cardScope = card.dataset.scope || 'domestic';
+          const cardSearch = card.dataset.search || '';
+          const matchScope =
+            activeScope === 'all' || cardScope === activeScope;
+          const matchSearch =
+            tokens.length === 0 ||
+            tokens.every((tok) => cardSearch.includes(tok));
+          const isVisible = allowPatentFormat && matchScope && matchSearch;
+
+          card.hidden = !isVisible;
+          card.classList.toggle('hidden', !isVisible);
+          if (isVisible) {
+            patentVisible += 1;
+            totalVisible += 1;
+          }
+        });
+
+        if (patentSection) {
+          const hasVisiblePatent = patentVisible > 0;
+          patentSection.hidden = !hasVisiblePatent;
+          patentSection.classList.toggle('hidden', !hasVisiblePatent);
+
+          if (hasVisiblePatent) {
+            const isFirstVisible = visibleYearIndex === 0;
+            patentSection.classList.toggle('mt-0', isFirstVisible);
+            patentSection.classList.toggle('border-t-0', isFirstVisible);
+            patentSection.classList.toggle('pt-0', isFirstVisible);
+            patentSection.classList.toggle('mt-16', !isFirstVisible);
+            patentSection.classList.toggle('border-t', !isFirstVisible);
+            patentSection.classList.toggle('pt-12', !isFirstVisible);
+          }
+
+          if (patentCountEl) patentCountEl.textContent = String(patentVisible);
+          if (patentLabelEl) {
+            patentLabelEl.textContent =
+              patentVisible === 1 ? 'record' : 'records';
+          }
+          if (patentSubCountEl) {
+            patentSubCountEl.textContent = String(patentVisible);
+          }
+        }
+
         clearSearchBtn?.classList.toggle('hidden', normalizedQuery.length === 0);
         emptyStateEl?.classList.toggle('hidden', totalVisible > 0);
 
         if (filterStatusEl) {
           const nextStatus =
             totalVisible === 0
-              ? `No entries match the current filter criteria (0 of ${cards.length} outputs shown)`
-              : `${totalVisible} of ${cards.length} ${totalVisible === 1 ? 'output' : 'outputs'} shown`;
+              ? `No entries match the current filter criteria (0 of ${totalRecordsCount} outputs shown)`
+              : `${totalVisible} of ${totalRecordsCount} ${totalVisible === 1 ? 'output' : 'outputs'} shown`;
           if (filterStatusEl.textContent?.trim() !== nextStatus) {
             filterStatusEl.textContent = nextStatus;
           }
@@ -827,6 +1030,83 @@ function buildBibtex(pub: Publication): string {
       readUrlState();
       updateControlStyles();
       applyFilters(true);
+
+      function scrollElementIntoView(el: HTMLElement, isInitialLoad: boolean) {
+        window.requestAnimationFrame(() => {
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          el.scrollIntoView({
+            behavior: isInitialLoad || prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      }
+
+      function revealHashTarget(isInitialLoad = false) {
+        const rawHash = window.location.hash.slice(1);
+        if (!rawHash) return;
+        let targetId = rawHash;
+        try {
+          targetId = decodeURIComponent(rawHash);
+        } catch {
+          targetId = rawHash;
+        }
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        const isPatentTarget =
+          targetEl === patentSection ||
+          Boolean(patentSection?.contains(targetEl));
+        const pubCardEl = targetEl.matches('[data-pub-card]')
+          ? targetEl
+          : targetEl.closest<HTMLElement>('[data-pub-card]');
+        const yearSectionEl = targetEl.matches('[data-year-section]')
+          ? targetEl
+          : targetEl.closest<HTMLElement>('[data-year-section]');
+
+        if (!isPatentTarget && !pubCardEl && !yearSectionEl) return;
+
+        let isHidden = false;
+        if (isPatentTarget) {
+          isHidden =
+            targetEl.classList.contains('hidden') ||
+            Boolean(patentSection?.classList.contains('hidden'));
+        } else if (pubCardEl) {
+          isHidden =
+            pubCardEl.classList.contains('hidden') ||
+            Boolean(yearSectionEl?.classList.contains('hidden'));
+        } else if (yearSectionEl) {
+          isHidden = yearSectionEl.classList.contains('hidden');
+        }
+
+        if (isHidden) {
+          if (isPatentTarget) {
+            if (activeFormat !== 'all' && activeFormat !== 'patent') {
+              activeFormat = 'all';
+            }
+            if (activeScope !== 'all' && activeScope !== 'domestic') {
+              activeScope = 'all';
+            }
+          } else {
+            activeFormat = 'all';
+            activeScope = 'all';
+          }
+          if (searchQuery.trim().length > 0) {
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+          }
+          updateControlStyles();
+          applyFilters(true);
+        }
+
+        scrollElementIntoView(targetEl, isInitialLoad);
+      }
+
+      revealHashTarget(true);
+      window.addEventListener('hashchange', () => revealHashTarget(false), {
+        signal: pubGlobalAbort.signal,
+      });
 
       formatButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
