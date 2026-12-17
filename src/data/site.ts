@@ -77,7 +77,7 @@ export const siteConfig: SiteConfig = {
       subtitle: 'Quadruped Harvesting Robots & Autonomous Indoor UAVs',
       domain: 'Robotics & Harvesting',
       description:
-        'We develop the ChamDog quadruped harvesting robot, onboard robotic arm and compliant peduncle cutter-gripper modules, reinforcement learning locomotion and posture controllers, and vision-guided indoor UAVs for protected crop environments.',
+        'Autonomous quadruped harvesting robots (ChamDog), compliant peduncle cutter-grippers, RL locomotion controllers, and vision-guided indoor UAVs.',
       keywords: [
         'Quadruped Harvesting Robotics',
         'RL Locomotion & Sim-to-Real',
@@ -91,10 +91,10 @@ export const siteConfig: SiteConfig = {
       id: '3d-deep-crop-vision',
       code: '02',
       title: 'Agricultural Computer Vision',
-      subtitle: 'Multi-Camera BEV Scene Perception, Edge AI & Generative Models',
+      subtitle: 'Multi-Camera BEV Perception, On-Device AI & Generative Vision',
       domain: 'Computer Vision',
       description:
-        'Our perception research covers multi-camera fisheye Bird’s-Eye-View (BEV) free-space mapping, pseudo-depth semantic segmentation, Jetson DLA INT8 on-device inference, and diffusion-based crop synthesis.',
+        'Multi-camera fisheye BEV free-space mapping, pseudo-depth segmentation, Jetson DLA INT8 inference, and diffusion crop synthesis.',
       keywords: [
         'Multi-Camera BEV & Pseudo-Depth',
         'Jetson DLA On-Device Inference',
@@ -111,7 +111,7 @@ export const siteConfig: SiteConfig = {
       subtitle: 'Crop–EnergyPlus Co-Simulation & Microclimate Forecasting',
       domain: 'Greenhouse & Energy',
       description:
-        'We couple EnergyPlus and GreenLight thermodynamic models with physiological crop heat and transpiration exchange via Python API, alongside deep time-series climate and yield forecasters.',
+        'Bidirectional EnergyPlus and GreenLight thermodynamic co-simulation coupled with crop transpiration feedback and deep climate forecasting.',
       keywords: [
         'Crop–EnergyPlus Co-Simulation',
         'GreenLight Yield–Energy Modeling',
@@ -125,10 +125,10 @@ export const siteConfig: SiteConfig = {
       id: 'autonomous-sensing-digital-twins',
       code: '04',
       title: 'Crop & Pest Monitoring Systems',
-      subtitle: 'Off-Grid Automated Sticky-Trap Imaging & Growth Phenotyping',
+      subtitle: 'Off-Grid Sticky-Trap Imaging & Horticultural Phenotyping',
       domain: 'Sensing & AI',
       description:
-        'We engineer solar-powered off-grid yellow sticky-trap imaging systems, rail-mounted multi-stage growth trackers, and native plant phenotyping pipelines for horticulture.',
+        'Solar-powered off-grid sticky-trap pest monitors, rail-mounted growth trackers, and horticultural phenotyping pipelines.',
       keywords: [
         'Solar Off-Grid Sticky-Trap Imager',
         'Rail-Camera Growth Tracking',
@@ -143,10 +143,10 @@ export const siteConfig: SiteConfig = {
     {
       id: 'chamdog-legged-manipulator',
       name: 'ChamDog Quadruped Harvesting Robot',
-      category: 'Autonomous Quadruped Harvesting Robot',
+      category: 'Vision 60 · Kinova 6-DoF · Jetson AGX Orin',
       kind: 'hardware',
       description:
-        'A Ghost Robotics Vision 60 quadruped integrated with a Kinova 6-DoF robotic arm, custom 3-finger peduncle cutter-gripper, multi-camera vision suite, and NVIDIA Jetson AGX Orin running DLA INT8 perception and Behavior Tree harvesting control in vertical Korean melon greenhouses.',
+        'Integrated quadruped platform with a 6-DoF arm, 3-finger peduncle cutter-gripper, multi-camera DLA perception, and Behavior Tree harvesting control.',
       specs: [
         'Ghost Robotics Vision 60 + Kinova 6-DoF Arm + 3-Finger Cutter-Gripper',
         'Jetson AGX Orin DLA INT8 Multi-Camera Perception',
@@ -154,15 +154,15 @@ export const siteConfig: SiteConfig = {
       ],
       image: '/images/home/chamdog-harvesting-field.jpg',
       imageCaption:
-        'ChamDog quadruped harvesting robot operating inside a vertical Korean melon greenhouse.',
+        'ChamDog quadruped harvesting robot in vertical Korean melon cultivation.',
     },
     {
       id: 'greenhouse-uav-edge-rail',
-      name: 'Autonomous Indoor UAV & Off-Grid Pest Imager',
-      category: 'Aerial & Off-Grid Sensing Hardware',
+      name: 'Autonomous Indoor Scouting UAV',
+      category: 'VIO · Optical Flow · AprilTag Visual Servoing',
       kind: 'hardware',
       description:
-        'Indoor scouting quadrotor UAVs equipped with VIO, optical-flow stabilization, and AprilTag visual servoing validated in commercial multi-tier strawberry vertical farms, paired with solar off-grid yellow sticky-trap imagers (Witty Pi scheduled power and YOLO11 ensemble) and rail-mounted strawberry growth trackers.',
+        'GPS-denied quadrotor UAV for autonomous narrow-aisle alignment and multi-tier strawberry growth scouting in vertical farms.',
       specs: [
         'VIO / Optical-Flow & AprilTag Visual Servoing Quadrotor UAVs (Multi-Tier Vertical Smart Farm Trials)',
         'Solar Off-Grid Yellow Sticky-Trap Imager (Witty Pi + YOLO11 Ensemble)',
@@ -170,7 +170,7 @@ export const siteConfig: SiteConfig = {
       ],
       image: '/images/home/nexton-smartfarm-uav.jpg',
       imageCaption:
-        'Autonomous quadrotor UAV conducting GPS-denied aisle navigation inside a multi-tier vertical strawberry farm.',
+        'Autonomous quadrotor UAV navigating a multi-tier vertical strawberry aisle.',
     },
     {
       id: 'chamdog-isaac-gazebo-sim',
@@ -179,9 +179,9 @@ export const siteConfig: SiteConfig = {
       kind: 'simulation',
       image: '/images/simulations/chamdog-isaac-sim.jpg',
       imageCaption:
-        'Parallel quadruped step-obstacle traversal training across multi-world environments in NVIDIA Isaac Sim.',
+        'Parallel quadruped step-obstacle traversal training in NVIDIA Isaac Sim.',
       description:
-        'Multi-physics simulation suite combining NVIDIA Isaac Sim parallel reinforcement learning for step-obstacle locomotion and posture control, ROS 2 Gazebo greenhouse digital twins, and MuJoCo/Bullet Physics peduncle cutting and transport dynamics.',
+        'Parallel RL training for step-obstacle traversal and posture balance alongside greenhouse digital twins and peduncle cutting workspaces.',
       specs: [
         'NVIDIA Isaac Sim Parallel RL Training',
         'ROS 2 Gazebo Vertical Greenhouse Digital Twin',
@@ -195,9 +195,9 @@ export const siteConfig: SiteConfig = {
       kind: 'simulation',
       image: '/images/simulations/uav-vertical-farm-sim.jpg',
       imageCaption:
-        'Autonomous Starling 2 quadrotor navigating 75 cm multi-tier vertical strawberry aisles in Gazebo Sim + PX4 SITL.',
+        'Autonomous quadrotor navigating 75 cm vertical farm aisles in Gazebo Sim + PX4 SITL.',
       description:
-        'Software-in-the-loop indoor flight simulator coupling Gazebo Sim 7-tier vertical farm geometry with PX4 SITL, VIO pose estimation, and surrogate-accelerated PPO crosswind compensation policies prior to field deployment.',
+        'Software-in-the-loop 7-tier narrow-aisle flight simulator with VIO pose estimation and surrogate PPO crosswind compensation.',
       specs: [
         'Gazebo Sim + PX4 SITL',
         '7-Tier Narrow-Aisle (75 cm) VIO Navigation',
@@ -211,9 +211,9 @@ export const siteConfig: SiteConfig = {
       kind: 'simulation',
       image: '/images/simulations/greenhouse-energyplus-3d.jpg',
       imageCaption:
-        'Multi-span Venlo glasshouse 3D thermodynamic zoning model coupled with physiological crop heat exchange.',
+        'Multi-span Venlo glasshouse 3D thermodynamic zoning model.',
       description:
-        'Dynamic greenhouse simulation coupling multi-zone EnergyPlus building energy models and GreenLight climate equations with physiological crop transpiration feedback via the EnergyPlus Python API.',
+        'Multi-span Venlo glasshouse 3D zoning model bidirectionally coupled with physiological crop heat and transpiration exchange.',
       specs: [
         'EnergyPlus Python API Bidirectional Coupling',
         'Multi-Span 3D Microclimate Zoning',

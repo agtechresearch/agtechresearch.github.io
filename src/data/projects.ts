@@ -1,7 +1,7 @@
 import type { Project } from '../types/content';
 
 export const projects: Project[] = [
-  // Ongoing Grants (5)
+  // Ongoing Grants (4)
   {
     id: 'sprout-ai-duh-anchor',
     title:
@@ -34,17 +34,6 @@ export const projects: Project[] = [
     funder: 'MAFRA / MSIT / RDA (IPET · KoSFarm)',
     grantNo: 'RS-2025-02307287',
     period: '2025.04 – 2027.12',
-  },
-  {
-    id: 'iitp-ican-ai-robotics',
-    title:
-      'Development and Operation of AI Robot Research and Education Program (IITP-ICAN Agricultural Robotics Track)',
-    shortTitle: 'IITP-ICAN AI Robotics (RS-2024-00436528)',
-    status: 'ongoing',
-    domain: 'Robotics & Harvesting',
-    funder: 'MSIT / IITP',
-    grantNo: 'RS-2024-00436528',
-    period: '2024.07 – 2028.12',
   },
   {
     id: 'vertical-farming-ipet',
