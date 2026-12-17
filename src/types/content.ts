@@ -40,7 +40,7 @@ export interface ResearchPillar {
 export interface HeroShowcasePhoto {
   src: string;
   alt: string;
-  caption: string;
+  caption?: string;
 }
 
 export interface RoboticPlatform {

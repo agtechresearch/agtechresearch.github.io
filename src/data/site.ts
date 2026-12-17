@@ -30,27 +30,21 @@ export const siteConfig: SiteConfig = {
   heroPhotos: [
     {
       src: '/images/home/chamdog-hero-cutout.jpg',
-      alt: 'ChamDog autonomous quadruped mobile manipulator with 6-DoF arm and 3-finger peduncle cutter-gripper',
-      caption:
-        'ChamDog integrated legged mobile manipulator combining a Ghost Robotics Vision 60 base, a Kinova 6-DoF arm, tri-fisheye and wrist stereo vision, and a custom 3-finger cutter-gripper.',
+      alt: 'ChamDog autonomous quadruped harvesting robot',
+      caption: 'ChamDog quadruped mobile manipulator',
     },
     {
       src: '/images/home/nexton-smartfarm-uav.jpg',
-      alt: 'Autonomous scouting UAV flying along multi-tier strawberry beds at NextOn vertical smart farm',
-      caption:
-        'Autonomous indoor quadrotor UAV conducting crop scouting along multi-tier hydroponic strawberry aisles at NextOn vertical smart farm (Taebaek).',
+      alt: 'Autonomous indoor UAV at NextOn vertical smart farm',
+      caption: 'Autonomous indoor UAV at NextOn vertical farm',
     },
     {
       src: '/images/home/seongju-greenhouse-group.jpg',
-      alt: 'Field trial with Prof. Hyun Kwon Suh, lab researchers, a GBARES collaborator, and Vision 60 quadruped at Seongju Korean Melon & Vegetable Research Institute',
-      caption:
-        'Field trial at the GBARES Seongju Korean Melon & Vegetable Research Institute with PI Prof. Hyun Kwon Suh, lab researchers, a GBARES collaborating researcher, and the Vision 60 platform.',
+      alt: 'Field trial at Seongju Korean Melon & Vegetable Research Institute',
     },
     {
       src: '/images/home/lab-members-group.jpg',
       alt: 'Researchers of the AgTech Research Lab, Sejong University',
-      caption:
-        'Researchers of the AgTech Research Lab, Sejong University.',
     },
   ],
   metrics: [
