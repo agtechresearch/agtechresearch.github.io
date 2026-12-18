@@ -240,20 +240,6 @@ export const milestones: MilestoneItem[] = [
     ],
   },
   {
-    id: 'milestone-vertical-farm-uav-2026',
-    year: 2026,
-    date: '2026.05',
-    category: 'Field & Robotics',
-    location: 'Korea',
-    title: 'Indoor Vertical Farm Autonomous UAV Trials',
-    images: [
-      {
-        src: '/images/home/nexton-smartfarm-uav.jpg',
-        caption: 'Autonomous indoor drone flying along stacked rows of strawberries',
-      },
-    ],
-  },
-  {
     id: 'milestone-ksam-2026-best-presentation',
     year: 2026,
     date: '2026.05',
@@ -319,21 +305,6 @@ export const milestones: MilestoneItem[] = [
         src: '/images/gallery/kroc-2026-pyeongchang-poster-ha-seungun.jpg',
         caption:
           'Poster FP1-7 (Indoor UAV & strawberry detection) — SeungUn Ha',
-      },
-    ],
-  },
-  {
-    id: 'milestone-roscon-kr-2026',
-    year: 2026,
-    date: '2026.01',
-    category: 'Domestic Conference',
-    location: 'Pangyo, Korea',
-    title: 'ROSCon KR 2026',
-    images: [
-      {
-        src: '/images/gallery/roscon-kr-2026-pangyo-workshop.jpg',
-        caption:
-          'Leader–follower arm teleoperation workshop — DongSeok Shin & SeungUn Ha',
       },
     ],
   },
@@ -605,24 +576,6 @@ export const milestones: MilestoneItem[] = [
   // 2024
   // ============================================================================
   {
-    id: 'milestone-kros-icros-2024-daejeon',
-    year: 2024,
-    date: '2024.12',
-    category: 'Domestic Conference',
-    location: 'Daejeon, Korea',
-    title: '11th KRoS AI & Robotics Winter School & ICROS Chapter Conference',
-    images: [
-      {
-        src: '/images/gallery/kros-2024-winter-school.jpg',
-        caption: '11th KRoS AI & Robotics Winter School at KAIST',
-      },
-      {
-        src: '/images/gallery/icros-2024-daejeon.jpg',
-        caption: '2024 ICROS Daejeon–Chungcheong Chapter Conference',
-      },
-    ],
-  },
-  {
     id: 'milestone-agc-2024-wageningen',
     year: 2024,
     date: '2024.06',
@@ -706,24 +659,6 @@ export const milestones: MilestoneItem[] = [
     ],
   },
   {
-    id: 'milestone-icra-2024-yokohama',
-    year: 2024,
-    date: '2024.05',
-    category: 'International Conference',
-    location: 'Yokohama, Japan',
-    title: 'IEEE ICRA 2024',
-    images: [
-      {
-        src: '/images/gallery/icra-2024-yokohama-1.jpg',
-        caption: 'Semantic segmentation poster session at IEEE ICRA 2024',
-      },
-      {
-        src: '/images/gallery/icra-2024-yokohama-2.jpg',
-        caption: 'Aerial robotics poster & hardware demonstration',
-      },
-    ],
-  },
-  {
     id: 'milestone-utokyo-2024-symposium',
     year: 2024,
     date: '2024.01',
@@ -775,53 +710,6 @@ export const milestones: MilestoneItem[] = [
       {
         src: '/images/gallery/alarad-2023-italy-2.jpg',
         caption: 'Research discussion with ALARAD collaborators in Italy',
-      },
-    ],
-  },
-  {
-    id: 'milestone-kshs-2023-daejeon',
-    year: 2023,
-    date: '2023.05',
-    category: 'Domestic Conference',
-    location: 'Daejeon, Korea',
-    title: '2023 KSHS Spring Conference',
-    images: [
-      {
-        src: '/images/gallery/kshs-2023-daejeon-posters.jpg',
-        caption:
-          'Posters P-298 & P-299 on strawberry detection and climate forecasting',
-      },
-    ],
-  },
-  {
-    id: 'milestone-ksbec-2023-buyeo',
-    year: 2023,
-    date: '2023.04',
-    category: 'Domestic Conference',
-    location: 'Buyeo, Korea',
-    title: '2023 KSBEC Spring Conference',
-    images: [
-      {
-        src: '/images/gallery/ksbec-2023-buyeo-2.jpg',
-        caption: 'Main conference hall at 2023 KSBEC Spring Conference',
-      },
-      {
-        src: '/images/gallery/ksbec-2023-buyeo-1.jpg',
-        caption: 'Smart greenhouse technical tour in Buyeo',
-      },
-    ],
-  },
-  {
-    id: 'milestone-kspis-2023-jeonju',
-    year: 2023,
-    date: '2023.03',
-    category: 'Domestic Conference',
-    location: 'Jeonju, Korea',
-    title: '2023 KSPIS Spring Workshop',
-    images: [
-      {
-        src: '/images/gallery/kspis-2023-jeonju.jpg',
-        caption: 'Plenary session at NIHHS auditorium in Jeonju',
       },
     ],
   },
