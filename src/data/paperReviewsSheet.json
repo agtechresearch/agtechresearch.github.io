@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "2026-12-11-kim-investigation-answer-three",
+    "date": "2026.12.11",
+    "year": 2026,
+    "category": "paper",
+    "title": "Investigation to answer three key questions concerning plant pest identification and development of a practical identification framework",
+    "presenter": "Yoel Kim",
+    "reviewDocUrl": "https://drive.google.com/file/d/1ZP2aFj306LQKSO1rdR37Q3_0PkU81mfm/view?usp=drive_link",
+    "venue": "Computers and Electronics in Agriculture",
+    "paperYear": 2024,
+    "topic": "Crop & Pest Vision",
+    "paperUrl": "https://doi.org/10.1016/j.compag.2024.109021"
+  }
+]
