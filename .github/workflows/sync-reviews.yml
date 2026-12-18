@@ -1,0 +1,73 @@
+name: Sync Lab-Meeting Reviews from Google Sheet
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # 매일 06:00 KST — 시트에 새 행이 있을 때만 반영
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: sync-reviews
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    if: ${{ vars.REVIEWS_CSV_URLS != '' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Fetch sheet and regenerate data
+        env:
+          REVIEWS_CSV_URLS: ${{ vars.REVIEWS_CSV_URLS }}
+        run: node scripts/sync-reviews.mjs
+
+      - name: Detect changes
+        id: diff
+        run: |
+          if git diff --quiet -- src/data/paperReviewsSheet.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm ci
+          npx astro sync && npx tsc --noEmit
+          npm run build
+
+      - name: Open PR, merge, and deploy
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="chore/sync-reviews-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/data/paperReviewsSheet.json
+          git commit -m "chore(reviews): sync weekly lab-meeting reviews from Google Sheet"
+          git push -u origin "$branch"
+          {
+            echo "구글 시트의 주간 랩미팅 발표 목록을 자동 반영합니다."
+            if [ -f .sync-warnings.md ]; then echo; echo "### 확인 필요"; cat .sync-warnings.md; fi
+          } > /tmp/pr-body.md
+          gh pr create --base main --head "$branch" \
+            --title "chore(reviews): sync lab-meeting reviews ($(date -u +%Y-%m-%d))" \
+            --body-file /tmp/pr-body.md
+          gh pr merge "$branch" --merge --delete-branch
+          # GITHUB_TOKEN 으로 머지한 push 는 deploy.yml 을 트리거하지 않으므로 직접 실행
+          gh workflow run deploy.yml --ref main
