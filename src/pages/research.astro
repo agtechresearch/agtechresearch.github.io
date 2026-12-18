@@ -57,8 +57,28 @@ const projectGroups = [
   <div id="areas" class="scroll-mt-24">
     {
       researchThemes.map((theme, themeIdx) => {
-        const figDims = getPublicImageDimensions(theme.figure.src);
-        const isGridCover = theme.galleryLayout === 'two-col-cover';
+        const hasSubtracks = Boolean(theme.subtracks?.length);
+        const blocks = theme.subtracks?.length
+          ? theme.subtracks.map((sub) => ({
+              id: sub.id,
+              heading: sub.heading,
+              paragraphs: [sub.description],
+              figure: sub.figure,
+              gallery: sub.gallery,
+              galleryWrapperId: sub.galleryWrapperId,
+              galleryLayout: sub.galleryLayout,
+            }))
+          : [
+              {
+                id: undefined,
+                heading: undefined,
+                paragraphs: theme.paragraphs ?? [],
+                figure: theme.figure,
+                gallery: theme.gallery,
+                galleryWrapperId: theme.galleryWrapperId,
+                galleryLayout: theme.galleryLayout,
+              },
+            ];
 
         return (
           <section
@@ -76,101 +96,138 @@ const projectGroups = [
                 {theme.subtitle}
               </p>
 
-              <div class="mt-4 max-w-4xl space-y-3.5 text-[15.5px] leading-[1.75] text-ink-800">
-                {theme.paragraphs.map((paragraph) => (
-                  <p>{paragraph}</p>
-                ))}
-              </div>
+              {blocks.map((block, blockIdx) => {
+                const figDims = block.figure
+                  ? getPublicImageDimensions(block.figure.src)
+                  : undefined;
+                const isGridCover = block.galleryLayout === 'two-col-cover';
+                const lightboxLabel = block.heading || theme.title;
 
-              <figure
-                id={theme.figure.id}
-                class="print-avoid-break mt-7 scroll-mt-24"
-              >
-                <button
-                  type="button"
-                  data-fig-trigger
-                  data-fig-src={theme.figure.src}
-                  data-fig-alt={theme.figure.caption}
-                  data-fig-label={theme.title}
-                  data-fig-title={theme.figure.title}
-                  data-fig-caption={theme.figure.caption}
-                  aria-label={`View larger figure: ${theme.figure.title}`}
-                  class="cursor-zoom-in block w-full py-2 transition-opacity hover:opacity-90"
-                >
-                  <img
-                    src={theme.figure.src}
-                    alt=""
-                    width={figDims?.width}
-                    height={figDims?.height}
-                    class="w-full max-h-[440px] h-auto object-contain mx-auto block"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-                <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
-                  {theme.figure.caption}
-                </figcaption>
-              </figure>
+                return (
+                  <div
+                    id={block.id}
+                    class:list={[
+                      hasSubtracks && 'scroll-mt-24',
+                      hasSubtracks && blockIdx === 0 && 'mt-7',
+                      hasSubtracks &&
+                        blockIdx > 0 &&
+                        'mt-10 pt-8 border-t border-ink-100',
+                    ]}
+                  >
+                    {block.heading && (
+                      <h3 class="text-[17.5px] font-semibold tracking-[-0.01em] text-ink-950">
+                        {block.heading}
+                      </h3>
+                    )}
 
-              {theme.gallery && theme.gallery.length > 0 && (
-                <div
-                  id={theme.galleryWrapperId}
-                  class:list={[
-                    'mt-8 scroll-mt-24',
-                    isGridCover
-                      ? 'grid grid-cols-1 sm:grid-cols-2 gap-6'
-                      : 'space-y-8',
-                  ]}
-                >
-                  {theme.gallery.map((item) => {
-                    const itemDims = getPublicImageDimensions(item.src);
+                    {block.paragraphs.length > 0 && (
+                      <div
+                        class:list={[
+                          'max-w-4xl space-y-3.5 text-[15.5px] leading-[1.75] text-ink-800',
+                          block.heading ? 'mt-2.5' : 'mt-4',
+                        ]}
+                      >
+                        {block.paragraphs.map((paragraph) => (
+                          <p>{paragraph}</p>
+                        ))}
+                      </div>
+                    )}
 
-                    return (
+                    {block.figure && (
                       <figure
-                        id={item.id}
-                        class="print-avoid-break scroll-mt-24"
+                        id={block.figure.id}
+                        class="print-avoid-break mt-7 scroll-mt-24"
                       >
                         <button
                           type="button"
                           data-fig-trigger
-                          data-fig-src={item.src}
-                          data-fig-alt={item.caption}
-                          data-fig-label={theme.title}
-                          data-fig-title={item.title}
-                          data-fig-caption={item.caption}
-                          aria-label={`View larger figure: ${item.title}`}
-                          class:list={[
-                            'cursor-zoom-in block w-full transition-opacity hover:opacity-90',
-                            isGridCover ? 'text-left' : 'py-2',
-                          ]}
+                          data-fig-src={block.figure.src}
+                          data-fig-alt={block.figure.caption}
+                          data-fig-label={lightboxLabel}
+                          data-fig-title={block.figure.title}
+                          data-fig-caption={block.figure.caption}
+                          aria-label={`View larger figure: ${block.figure.title}`}
+                          class="cursor-zoom-in block w-full py-2 transition-opacity hover:opacity-90"
                         >
                           <img
-                            src={item.src}
+                            src={block.figure.src}
                             alt=""
-                            width={itemDims?.width}
-                            height={itemDims?.height}
-                            class:list={
-                              isGridCover
-                                ? [
-                                    'aspect-[16/10] w-full object-cover block rounded-none',
-                                    item.objectPosition || 'object-center',
-                                  ]
-                                : [
-                                    'w-full max-h-[400px] h-auto object-contain mx-auto block',
-                                  ]
-                            }
+                            width={figDims?.width}
+                            height={figDims?.height}
+                            class="w-full max-h-[440px] h-auto object-contain mx-auto block"
                             loading="lazy"
                             decoding="async"
                           />
                         </button>
-                        <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
-                          {item.caption}
+                        <figcaption class="mt-2 text-[13.5px] leading-snug text-ink-500">
+                          {block.figure.caption}
                         </figcaption>
                       </figure>
-                    );
-                  })}
-                </div>
-              )}
+                    )}
+
+                    {block.gallery && block.gallery.length > 0 && (
+                      <div
+                        id={block.galleryWrapperId}
+                        class:list={[
+                          'scroll-mt-24',
+                          block.figure ? 'mt-8' : 'mt-7',
+                          isGridCover
+                            ? 'grid grid-cols-1 sm:grid-cols-2 gap-6'
+                            : 'space-y-8',
+                        ]}
+                      >
+                        {block.gallery.map((item) => {
+                          const itemDims = getPublicImageDimensions(item.src);
+
+                          return (
+                            <figure
+                              id={item.id}
+                              class="print-avoid-break scroll-mt-24"
+                            >
+                              <button
+                                type="button"
+                                data-fig-trigger
+                                data-fig-src={item.src}
+                                data-fig-alt={item.caption}
+                                data-fig-label={lightboxLabel}
+                                data-fig-title={item.title}
+                                data-fig-caption={item.caption}
+                                aria-label={`View larger figure: ${item.title}`}
+                                class:list={[
+                                  'cursor-zoom-in block w-full transition-opacity hover:opacity-90',
+                                  isGridCover ? 'text-left' : 'py-2',
+                                ]}
+                              >
+                                <img
+                                  src={item.src}
+                                  alt=""
+                                  width={itemDims?.width}
+                                  height={itemDims?.height}
+                                  class:list={
+                                    isGridCover
+                                      ? [
+                                          'aspect-[16/10] w-full object-cover block rounded-none',
+                                          item.objectPosition || 'object-center',
+                                        ]
+                                      : [
+                                          'w-full max-h-[400px] h-auto object-contain mx-auto block',
+                                        ]
+                                  }
+                                  loading="lazy"
+                                  decoding="async"
+                                />
+                              </button>
+                              <figcaption class="mt-2 text-[13px] leading-snug text-ink-500">
+                                {item.caption}
+                              </figcaption>
+                            </figure>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
         );

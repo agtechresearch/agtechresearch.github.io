@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
   heroTitle: 'Robotics and Computer Vision for',
   heroHighlight: 'Protected Horticulture',
   heroDescription:
-    'At Sejong University, we build robots that harvest Korean melons, develop onboard computer vision to monitor crops, and model how plants and greenhouse climates interact.',
+    'At Sejong University, we build robots that harvest Korean melons (locally known as chamoe), develop onboard computer vision to monitor crops, and model how plants and greenhouse climates interact.',
   heroPhotos: [
     {
       src: '/images/home/chamdog-hero-transparent.webp',
@@ -73,11 +73,12 @@ export const siteConfig: SiteConfig = {
     {
       id: 'quadruped-harvesting-robotics',
       code: '01',
-      title: 'Field & Greenhouse Robotics',
-      subtitle: 'Robotic harvesting and indoor flight',
+      title: 'Greenhouse & Vertical-Farm Robotics',
+      subtitle:
+        'Quadruped Korean melon harvesting and indoor vertical-farm drone scouting',
       domain: 'Robotics & Harvesting',
       description:
-        'We develop ChamDog, a four-legged robot that harvests Korean melons using a robotic arm and a compliant three-finger stem cutter-gripper, alongside autonomous drones that navigate narrow aisles in vertical farms.',
+        'We develop ChamDog, a four-legged robot that harvests vertically grown Korean melons (locally known as chamoe) in greenhouses, alongside autonomous quadrotors that scout multi-tier strawberry beds in indoor vertical farms.',
       keywords: [
         'Quadruped Harvesting Robotics',
         'RL Locomotion & Sim-to-Real',
@@ -289,67 +290,93 @@ export interface ResearchFigure {
   objectPosition?: string;
 }
 
-export interface ResearchTheme {
-  id: string;
-  title: string;
-  jumpLabel: string;
-  subtitle: string;
-  paragraphs: string[];
-  figure: ResearchFigure;
+export interface ResearchSubtrack {
+  id?: string;
+  heading: string;
+  description: string;
+  figure?: ResearchFigure;
   gallery?: ResearchFigure[];
   galleryWrapperId?: string;
   galleryLayout?: 'two-col-cover' | 'stacked-contained';
 }
 
+export interface ResearchTheme {
+  id: string;
+  title: string;
+  jumpLabel: string;
+  subtitle: string;
+  paragraphs?: string[];
+  figure?: ResearchFigure;
+  gallery?: ResearchFigure[];
+  galleryWrapperId?: string;
+  galleryLayout?: 'two-col-cover' | 'stacked-contained';
+  subtracks?: ResearchSubtrack[];
+}
+
 export const researchThemes: ResearchTheme[] = [
   {
     id: 'quadruped-harvesting-robotics',
-    title: 'Field & Greenhouse Robotics',
-    jumpLabel: 'Field & Greenhouse Robotics',
-    subtitle: 'Legged melon harvesting and indoor drone scouting',
-    paragraphs: [
-      'Our ChamDog quadruped harvesting robot pairs a 6-DoF arm, a stem-cutting gripper, and onboard perception to pick vertically grown Korean melons. Before greenhouse trials, we train rail-stepping locomotion and payload balance in Isaac Sim and companion physics simulators. In GPS-denied vertical farms, custom quadrotors scout stacked strawberry beds using visual-inertial guidance validated in Gazebo and PX4 against ventilation crosswinds.',
-    ],
-    figure: {
-      src: '/images/figures/area-01-chamdog-system.jpg',
-      title: 'ChamDog Hardware & Subsystem Architecture',
-      caption:
-        'ChamDog quadruped harvesting robot across field trials and subsystem layout.',
-    },
-    galleryWrapperId: 'platforms',
-    galleryLayout: 'two-col-cover',
-    gallery: [
+    title: 'Greenhouse & Vertical-Farm Robotics',
+    jumpLabel: 'Greenhouse & Vertical-Farm Robotics',
+    subtitle:
+      'Quadruped Korean melon harvesting in greenhouses and aerial scouting in indoor vertical farms',
+    subtracks: [
       {
-        id: 'chamdog-legged-manipulator',
-        src: '/images/home/chamdog-harvesting-field.jpg',
-        title: 'ChamDog Quadruped Harvesting Robot',
-        caption:
-          'ChamDog harvesting vertically grown Korean melons in a greenhouse.',
-        objectPosition: 'object-[center_38%]',
+        id: 'chamdog-korean-melon-harvesting',
+        heading: 'Korean Melon Greenhouse Harvesting (ChamDog)',
+        description:
+          'For vertical greenhouse cultivation of Korean melons (locally known as chamoe), we develop the ChamDog quadruped harvesting robot equipped with a 6-DoF arm, a compliant three-finger stem-cutting gripper, and onboard perception. Prior to greenhouse trials, we train rail-stepping locomotion and payload posture balance in NVIDIA Isaac Sim and companion physics simulators.',
+        figure: {
+          src: '/images/figures/area-01-chamdog-system.jpg',
+          title: 'ChamDog Hardware & Subsystem Architecture',
+          caption:
+            'ChamDog quadruped harvesting robot across field trials and subsystem layout.',
+        },
+        galleryWrapperId: 'platforms',
+        galleryLayout: 'two-col-cover',
+        gallery: [
+          {
+            id: 'chamdog-legged-manipulator',
+            src: '/images/home/chamdog-harvesting-field.jpg',
+            title: 'ChamDog Quadruped Harvesting Robot',
+            caption:
+              'ChamDog harvesting vertically grown Korean melons (chamoe) in a greenhouse.',
+            objectPosition: 'object-[center_38%]',
+          },
+          {
+            id: 'chamdog-isaac-gazebo-sim',
+            src: '/images/simulations/chamdog-isaac-sim.jpg',
+            title: 'Quadruped Locomotion Training in NVIDIA Isaac Sim',
+            caption:
+              'Parallel quadruped locomotion training over step obstacles in NVIDIA Isaac Sim.',
+            objectPosition: 'object-center',
+          },
+        ],
       },
       {
-        id: 'chamdog-isaac-gazebo-sim',
-        src: '/images/simulations/chamdog-isaac-sim.jpg',
-        title: 'Quadruped Locomotion Training in NVIDIA Isaac Sim',
-        caption:
-          'Parallel quadruped locomotion training over step obstacles in Isaac Sim.',
-        objectPosition: 'object-center',
-      },
-      {
-        id: 'greenhouse-uav-edge-rail',
-        src: '/images/home/nexton-smartfarm-uav.jpg',
-        title: 'Autonomous Indoor Scouting UAV',
-        caption:
-          'Autonomous indoor quadrotor scouting multi-tier strawberry beds.',
-        objectPosition: 'object-[center_85%]',
-      },
-      {
-        id: 'uav-gazebo-px4-sim',
-        src: '/images/simulations/uav-vertical-farm-sim.jpg',
-        title: 'Indoor Vertical-Farm UAV Simulation',
-        caption:
-          'Gazebo and PX4 flight simulation inside a multi-tier vertical farm.',
-        objectPosition: 'object-center',
+        id: 'vertical-farm-strawberry-uav',
+        heading: 'Indoor Vertical-Farm Strawberry Scouting (Autonomous UAV)',
+        description:
+          'In a separate project for GPS-denied indoor vertical farms, we develop custom quadrotors that navigate narrow corridors to scout multi-tier hydroponic strawberry beds using visual-inertial odometry and AprilTag guidance. Corridor alignment and ventilation-crosswind rejection are validated in closed-loop Gazebo Sim and PX4 software-in-the-loop simulations.',
+        galleryLayout: 'two-col-cover',
+        gallery: [
+          {
+            id: 'greenhouse-uav-edge-rail',
+            src: '/images/home/nexton-smartfarm-uav.jpg',
+            title: 'Autonomous Indoor Scouting UAV',
+            caption:
+              'Autonomous indoor quadrotor scouting multi-tier strawberry beds in a vertical farm.',
+            objectPosition: 'object-[center_85%]',
+          },
+          {
+            id: 'uav-gazebo-px4-sim',
+            src: '/images/simulations/uav-vertical-farm-sim.jpg',
+            title: 'Indoor Vertical-Farm UAV Simulation',
+            caption:
+              'Gazebo and PX4 indoor flight simulation inside a multi-tier vertical farm.',
+            objectPosition: 'object-center',
+          },
+        ],
       },
     ],
   },
