@@ -1,3 +1,5 @@
+import sheetReviews from './paperReviewsSheet.json';
+
 export type PaperReviewCategory = 'paper' | 'thesis' | 'seminar';
 
 export type PaperReviewTopic =
@@ -22,7 +24,8 @@ export interface PaperReviewItem {
   paperUrl?: string; // 원문 논문 DOI/arXiv 또는 학위논문 PDF 링크
 }
 
-export const paperReviews: PaperReviewItem[] = [
+// 2022–2026.12 정리된 아카이브. 이후 주간 발표는 구글 시트 → scripts/sync-reviews.mjs 로 자동 반영된다.
+const archivedReviews: PaperReviewItem[] = [
   {
     id: '2026-12-11-kim-investigation-answer-three',
     date: '2026.12.11',
@@ -2066,3 +2069,17 @@ export const paperReviews: PaperReviewItem[] = [
     paperUrl: 'https://doi.org/10.3390/rs11131584',
   },
 ];
+
+const reviewKey = (r: PaperReviewItem) =>
+  `${r.date}|${r.presenter}|${r.title}`.replace(/\s+/g, '').toLowerCase();
+
+const archivedKeys = new Set(archivedReviews.map(reviewKey));
+const archivedDocs = new Set(archivedReviews.map((r) => r.reviewDocUrl));
+const archivedIds = new Set(archivedReviews.map((r) => r.id));
+
+// 시트 항목 중 아카이브와 겹치는 것(같은 날짜·발표자·제목 또는 같은 발표 자료)은 제외
+const syncedReviews = (sheetReviews as PaperReviewItem[])
+  .filter((r) => !archivedKeys.has(reviewKey(r)) && !archivedDocs.has(r.reviewDocUrl))
+  .map((r) => (archivedIds.has(r.id) ? { ...r, id: `${r.id}-sheet` } : r));
+
+export const paperReviews: PaperReviewItem[] = [...syncedReviews, ...archivedReviews];
