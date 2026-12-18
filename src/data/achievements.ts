@@ -313,7 +313,7 @@ export const milestones: MilestoneItem[] = [
       {
         src: '/images/gallery/kroc-2026-pyeongchang-poster-lee-dohyeon.jpg',
         caption:
-          'Poster WP2-14 (Multi-camera melon perception) — DoHyeon Lee',
+          'Poster WP2-14 (Multi-camera Korean melon perception) — DoHyeon Lee',
       },
       {
         src: '/images/gallery/kroc-2026-pyeongchang-poster-ha-seungun.jpg',
