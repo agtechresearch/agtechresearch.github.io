@@ -18,7 +18,6 @@ export const awards: AwardItem[] = [
       'Awarded to Prof. Hyun Kwon Suh by KOFST (recommended by KSAM) on September 30, 2026 for the Journal of Biosystems Engineering paper co-authored with Hyeonji Park, Nala Shin, Yoel Kim, and collaborators on multi-stage strawberry growth monitoring.',
     relatedPaperTitle:
       'Development and Evaluation of Automated Monitoring Systems for Multi-stage Strawberry Growth Detection Using Advanced Deep Learning Models',
-    relatedDoi: 'https://doi.org/10.1007/s42853-025-00282-z',
     featured: true,
   },
   {
@@ -172,8 +171,6 @@ export const milestones: MilestoneItem[] = [
     people: ['Prof. Hyun Kwon Suh'],
     description:
       'Awarded by KOFST (recommended by KSAM) for the Journal of Biosystems Engineering paper on multi-stage strawberry growth monitoring.',
-    linkUrl: 'https://doi.org/10.1007/s42853-025-00282-z',
-    linkLabel: 'Awarded Paper (DOI)',
     featured: true,
   },
   {
@@ -333,7 +330,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Patent & Tech Transfer',
     title:
       'Korean Patent Application — Posture Stabilization Control System and Method for Quadruped Robot',
-    subtitle: 'Application No. 10-2025-0195955 (Filed Dec 11, 2025)',
+    subtitle: 'Application No. 10-2025-0195955',
     organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
@@ -354,7 +351,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Patent & Tech Transfer',
     title:
       'Korean Patent Application — AI-Based Multi-Objective Integrated Control System for Controlled-Environment Agriculture',
-    subtitle: 'Application No. 10-2025-0189974 (Filed Dec 4, 2025)',
+    subtitle: 'Application No. 10-2025-0189974',
     organization: 'Sejong University IACF',
     people: ['Prof. Hyun Kwon Suh', 'Hyeonji Park', 'Yoel Kim', 'SoonDuk Kwon'],
     description:
@@ -467,7 +464,7 @@ export const milestones: MilestoneItem[] = [
     category: 'Patent & Tech Transfer',
     title:
       'Korean Patent Application — Crop Harvesting Quadruped Walking Robot Control System and Method',
-    subtitle: 'Application No. 10-2025-0121816 (Filed Aug 29, 2025)',
+    subtitle: 'Application No. 10-2025-0121816',
     organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
@@ -508,7 +505,7 @@ export const milestones: MilestoneItem[] = [
     date: '2025.07',
     category: 'Patent & Tech Transfer',
     title: 'Korean Patent Application — Intelligent Greenhouse Control System',
-    subtitle: 'Application No. 10-2025-0092921 (Filed Jul 10, 2025)',
+    subtitle: 'Application No. 10-2025-0092921',
     organization: 'Sejong University IACF & GBARES',
     people: [
       'Prof. Hyun Kwon Suh',
