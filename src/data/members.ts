@@ -119,6 +119,7 @@ export const members: Member[] = [
     group: 'phd',
     role: 'Ph.D. Student',
     period: '2025.03 – Present',
+    photo: '/images/members/ha-seungun.jpg',
     initials: 'SH',
     researchTopics: [
       'Quadruped Robot Navigation',
@@ -136,6 +137,7 @@ export const members: Member[] = [
     group: 'phd',
     role: 'Ph.D. Candidate',
     period: '2024.03 – Present',
+    photo: '/images/members/kwon-soonduk.jpg',
     initials: 'SK',
     researchTopics: [
       'Agricultural Robotics',
@@ -154,6 +156,7 @@ export const members: Member[] = [
     group: 'phd',
     role: 'Ph.D. Student',
     period: 'Starting 2027.03',
+    photo: '/images/members/lee-hangyeol.jpg',
     initials: 'HL',
     researchTopics: [
       'Robotic Manipulation',
