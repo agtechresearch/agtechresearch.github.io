@@ -29,7 +29,7 @@ export interface ResearchPillar {
   id: string;
   code: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   domain: ResearchDomain;
   description: string;
   keywords: string[];

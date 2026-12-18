@@ -74,8 +74,6 @@ export const siteConfig: SiteConfig = {
       id: 'quadruped-harvesting-robotics',
       code: '01',
       title: 'Greenhouse & Vertical-Farm Robotics',
-      subtitle:
-        'Quadruped Korean melon harvesting and indoor vertical-farm drone scouting',
       domain: 'Robotics & Harvesting',
       description:
         'We develop ChamDog, a four-legged robot that harvests vertically grown Korean melons (locally known as chamoe) in greenhouses, alongside autonomous quadrotors that scout multi-tier strawberry beds in indoor vertical farms.',
@@ -92,14 +90,13 @@ export const siteConfig: SiteConfig = {
       id: '3d-deep-crop-vision',
       code: '02',
       title: 'Agricultural Computer Vision',
-      subtitle: 'Multi-camera navigation and crop imaging',
       domain: 'Computer Vision',
       description:
-        'We combine multiple fisheye cameras for bird’s-eye-view free-space mapping, use pseudo-depth cues to improve scene segmentation on embedded Jetson accelerators, and train diffusion models to augment plant disease datasets.',
+        'We develop multi-camera 3D scene perception, depth-aware scene segmentation, and lightweight on-device vision models for autonomous robot navigation and crop perception.',
       keywords: [
-        'Multi-Camera BEV & Pseudo-Depth',
-        'Jetson DLA On-Device Inference',
-        'Diffusion Crop & Disease Synthesis',
+        'Multi-Camera 3D Scene Perception',
+        'Depth-Aware Scene Segmentation',
+        'Lightweight On-Device Vision Inference',
       ],
       figure: '/images/figures/area-02-multicam-bev.jpg',
       figureCaption:
@@ -109,31 +106,29 @@ export const siteConfig: SiteConfig = {
       id: 'smart-greenhouse-energy-simulation',
       code: '03',
       title: 'Greenhouse Modeling & Control',
-      subtitle: 'Coupled crop–climate models and energy forecasting',
       domain: 'Greenhouse & Energy',
       description:
-        'Plants release heat and water vapor as they grow, reshaping temperature and humidity inside a greenhouse. We couple physiological crop models with EnergyPlus and GreenLight to study yield and energy use, and train time-series models to forecast microclimates.',
+        'We couple physiological crop models with greenhouse climate simulations and time-series forecasting to optimize indoor microclimates and energy efficiency.',
       keywords: [
-        'Coupled Crop–EnergyPlus Simulation',
-        'GreenLight Yield–Energy Modeling',
+        'Coupled Crop–Climate Simulation',
+        'Physics-Based Energy Modeling',
         'Microclimate & Growth Forecasting',
       ],
       figure: '/images/figures/area-03-energyplus-cosim.png',
       figureCaption:
-        'Bidirectional crop and EnergyPlus simulation exchanging heat and transpiration at each timestep.',
+        'Bidirectional co-simulation coupling greenhouse microclimate and crop physiology.',
     },
     {
       id: 'autonomous-sensing-digital-twins',
       code: '04',
       title: 'Crop & Pest Monitoring Systems',
-      subtitle: 'Off-grid insect imaging and plant phenotyping',
       domain: 'Sensing & AI',
       description:
-        'We build solar-powered cameras that photograph insects on yellow sticky traps without grid power, rail-mounted cameras that track strawberry growth stages, and image-based plant phenotyping tools.',
+        'We build low-power automated imaging systems and vision pipelines for continuous pest surveillance and multi-stage crop growth monitoring in cultivation facilities.',
       keywords: [
-        'Solar Off-Grid Sticky-Trap Imager',
-        'Rail-Camera Growth Tracking',
-        'Horticultural Phenotyping (Sprout-AI)',
+        'Automated Pest Surveillance',
+        'Crop Growth Monitoring',
+        'Low-Power Field Imaging Pipelines',
       ],
       figure: '/images/figures/area-04-pest-trap-system.jpg',
       figureCaption: 'Solar-powered sticky-trap pest monitoring unit.',
@@ -304,7 +299,7 @@ export interface ResearchTheme {
   id: string;
   title: string;
   jumpLabel: string;
-  subtitle: string;
+  subtitle?: string;
   paragraphs?: string[];
   figure?: ResearchFigure;
   gallery?: ResearchFigure[];
@@ -318,8 +313,6 @@ export const researchThemes: ResearchTheme[] = [
     id: 'quadruped-harvesting-robotics',
     title: 'Greenhouse & Vertical-Farm Robotics',
     jumpLabel: 'Greenhouse & Vertical-Farm Robotics',
-    subtitle:
-      'Quadruped Korean melon harvesting in greenhouses and aerial scouting in indoor vertical farms',
     subtracks: [
       {
         id: 'chamdog-korean-melon-harvesting',
@@ -384,9 +377,8 @@ export const researchThemes: ResearchTheme[] = [
     id: '3d-deep-crop-vision',
     title: 'Agricultural Computer Vision',
     jumpLabel: 'Agricultural Computer Vision',
-    subtitle: 'Multi-camera greenhouse navigation and generative crop diagnostics',
     paragraphs: [
-      'For greenhouse navigation, we project synchronized fisheye camera streams into bird’s-eye-view free-space maps and pair pseudo-depth cues with real-time segmentation on embedded Jetson hardware. For crop diagnostics under scarce annotations, we design vision-language prompts for cross-crop disease detection and diffusion models for disease augmentation and growth forecasting. We also use 3D point-cloud learning for non-destructive potato tuber weight estimation.',
+      'We develop onboard computer vision and 3D scene perception methods that enable robots to understand complex agricultural environments in real time. Our work focuses on multi-camera bird’s-eye-view mapping, depth-aware scene segmentation, and lightweight edge inference for autonomous navigation and crop perception.',
     ],
     figure: {
       src: '/images/figures/area-02-multicam-bev.jpg',
@@ -399,24 +391,22 @@ export const researchThemes: ResearchTheme[] = [
     id: 'smart-greenhouse-energy-simulation',
     title: 'Greenhouse Modeling & Control',
     jumpLabel: 'Greenhouse Modeling & Control',
-    subtitle: 'Coupled crop–climate simulation and greenhouse energy control',
     paragraphs: [
-      'Transpiring crops continuously alter indoor heat and moisture, causing static building models to misestimate greenhouse energy loads. Through the EnergyPlus Python API, we bidirectionally link a 3D Venlo glasshouse model with physiological crop models to capture plant–climate interactions. Combined with GreenLight yield–energy analyses and time-series forecasting of microclimates and growth, this framework supports balanced, energy-efficient greenhouse control.',
+      'We model the coupled physical interactions between growing crops and indoor greenhouse environments to simulate microclimate dynamics and energy consumption. Combining physics-based simulation with data-driven time-series forecasting, we study environmental control strategies that balance crop productivity and energy efficiency.',
     ],
     figure: {
       src: '/images/figures/area-03-energyplus-cosim.png',
-      title: 'Bidirectional Crop–EnergyPlus Co-Simulation Loop',
+      title: 'Bidirectional Crop–Greenhouse Co-Simulation Loop',
       caption:
-        'Bidirectional EnergyPlus Python API loop linking greenhouse climate and crop heat exchange.',
+        'Bidirectional co-simulation coupling greenhouse microclimate and crop physiology.',
     },
     galleryLayout: 'stacked-contained',
     gallery: [
       {
         id: 'energyplus-greenlight-digital-twin',
         src: '/images/simulations/greenhouse-energyplus-3d.jpg',
-        title: '3D Multi-Span Venlo Glasshouse Thermal Zoning Model',
-        caption:
-          '3D thermal zoning model of a multi-span Venlo glasshouse for EnergyPlus analysis.',
+        title: '3D Multi-Zone Greenhouse Thermal Simulation Model',
+        caption: '3D multi-zone greenhouse thermal simulation model.',
       },
     ],
   },
@@ -424,9 +414,8 @@ export const researchThemes: ResearchTheme[] = [
     id: 'autonomous-sensing-digital-twins',
     title: 'Crop & Pest Monitoring Systems',
     jumpLabel: 'Crop & Pest Monitoring',
-    subtitle: 'Off-grid pest scouting, growth tracking, and plant phenotyping',
     paragraphs: [
-      'To monitor greenhouse pests off-grid, we built a solar-powered camera node that captures scheduled yellow sticky-trap images for automated insect detection. Rail-mounted edge cameras and vision models track strawberry flowering, fruit set, and ripening across cultivation benches. We also develop Sprout-AI, combining plant phenotype records with generative AI for site-adapted garden design, alongside wearable and hyperspectral sensing for crop stress.',
+      'We design automated imaging hardware and deep-learning sensing pipelines for continuous pest surveillance and crop growth monitoring in protected cultivation. By integrating low-power field cameras with automated visual analysis, our systems track pest populations and plant development stages with minimal manual labor.',
     ],
     figure: {
       src: '/images/figures/area-04-pest-trap-system.jpg',
