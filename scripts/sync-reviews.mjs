@@ -169,7 +169,7 @@ for (const url of urls) {
     process.exit(1);
   }
   const rows = parseCsv(text);
-  const headerAt = rows.findIndex((r) => r.some((c) => norm(c).includes('리뷰날짜')));
+  const headerAt = rows.findIndex((r) => r.some((c) => norm(c) === '리뷰날짜'));
   if (headerAt < 0) {
     console.error(`::error::'리뷰 날짜' 헤더 행을 찾지 못했습니다: ${url}`);
     process.exit(1);
