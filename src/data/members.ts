@@ -228,8 +228,8 @@ export const members: Member[] = [
 
   // Undergraduate Students (4)
   {
-    id: 'hyeongseo-jeon',
-    name: 'Hyeongseo Jeon',
+    id: 'hyungseo-jun',
+    name: 'Hyungseo Jun',
     koreanName: '전형서',
     group: 'undergrad',
     role: 'Undergraduate Student',
@@ -241,6 +241,7 @@ export const members: Member[] = [
       'Visual Servoing',
     ],
     links: {
+      website: 'https://muruk.kr/research/',
       github: 'https://github.com/erichyengseojun',
     },
   },

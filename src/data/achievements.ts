@@ -202,7 +202,7 @@ export const milestones: MilestoneItem[] = [
       },
       {
         src: '/images/gallery/cigr-2026-turin-poster-jeon-hyeongseo.jpg',
-        caption: 'Poster ID 774 (AprilTag UAV alignment) — Hyeongseo Jeon',
+        caption: 'Poster ID 774 (AprilTag UAV alignment) — Hyungseo Jun',
       },
     ],
   },
