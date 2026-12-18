@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
   heroTitle: 'Robotics and Computer Vision for',
   heroHighlight: 'Protected Horticulture',
   heroDescription:
-    'At Sejong University, we build robots that harvest Korean melons (locally known as chamoe), develop onboard computer vision to monitor crops, and model how plants and greenhouse climates interact.',
+    'At Sejong University, we research autonomous robotics, computer vision, and environmental modeling for protected horticulture. We build robots and intelligent sensing systems for greenhouses and indoor vertical farms while developing physics- and data-driven strategies for climate and energy control.',
   heroPhotos: [
     {
       src: '/images/home/chamdog-hero-transparent.webp',
@@ -76,7 +76,7 @@ export const siteConfig: SiteConfig = {
       title: 'Greenhouse & Vertical-Farm Robotics',
       domain: 'Robotics & Harvesting',
       description:
-        'We develop ChamDog, a four-legged robot that harvests vertically grown Korean melons (locally known as chamoe) in greenhouses, alongside autonomous quadrotors that scout multi-tier strawberry beds in indoor vertical farms.',
+        'In greenhouses, we develop the ChamDog quadruped robot for autonomous harvesting of vertically grown Korean melons (locally known as chamoe). In indoor vertical farms, we develop autonomous aerial robots for crop scouting across multi-tier strawberry beds, supported by physics-based locomotion and flight simulation.',
       keywords: [
         'Quadruped Harvesting Robotics',
         'RL Locomotion & Sim-to-Real',
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-01-chamdog-system.jpg',
       figureCaption:
-        'ChamDog quadruped harvesting robot and onboard sensor-arm layout.',
+        'ChamDog quadruped harvesting robot and onboard system layout.',
     },
     {
       id: '3d-deep-crop-vision',
@@ -92,15 +92,15 @@ export const siteConfig: SiteConfig = {
       title: 'Agricultural Computer Vision',
       domain: 'Computer Vision',
       description:
-        'We develop multi-camera 3D scene perception, depth-aware scene segmentation, and lightweight on-device vision models for autonomous robot navigation and crop perception.',
+        'We develop 2D and 3D computer vision models for agricultural environments, covering multi-camera scene understanding for robot navigation, visual recognition of crop growth and diseases, and real-time inference on embedded edge hardware.',
       keywords: [
         'Multi-Camera 3D Scene Perception',
-        'Depth-Aware Scene Segmentation',
+        'Crop Growth & Disease Recognition',
         'Lightweight On-Device Vision Inference',
       ],
       figure: '/images/figures/area-02-multicam-bev.jpg',
       figureCaption:
-        'Multi-camera fisheye bird’s-eye-view pipeline for greenhouse free-space mapping.',
+        'Multi-camera bird’s-eye-view perception pipeline for greenhouse navigation.',
     },
     {
       id: 'smart-greenhouse-energy-simulation',
@@ -108,7 +108,7 @@ export const siteConfig: SiteConfig = {
       title: 'Greenhouse Modeling & Control',
       domain: 'Greenhouse & Energy',
       description:
-        'We couple physiological crop models with greenhouse climate simulations and time-series forecasting to optimize indoor microclimates and energy efficiency.',
+        'We model the coupled physical interactions between crop physiology and indoor environments to simulate greenhouse microclimates, analyze energy consumption, and develop data-driven climate control strategies.',
       keywords: [
         'Coupled Crop–Climate Simulation',
         'Physics-Based Energy Modeling',
@@ -116,7 +116,7 @@ export const siteConfig: SiteConfig = {
       ],
       figure: '/images/figures/area-03-energyplus-cosim.png',
       figureCaption:
-        'Bidirectional co-simulation coupling greenhouse microclimate and crop physiology.',
+        'Coupled simulation of greenhouse microclimate and crop physiology.',
     },
     {
       id: 'autonomous-sensing-digital-twins',
@@ -124,14 +124,14 @@ export const siteConfig: SiteConfig = {
       title: 'Crop & Pest Monitoring Systems',
       domain: 'Sensing & AI',
       description:
-        'We build low-power automated imaging systems and vision pipelines for continuous pest surveillance and multi-stage crop growth monitoring in cultivation facilities.',
+        'We design low-power automated imaging hardware and vision-based sensing systems that continuously monitor pest populations and crop growth in protected cultivation with minimal manual labor.',
       keywords: [
         'Automated Pest Surveillance',
         'Crop Growth Monitoring',
         'Low-Power Field Imaging Pipelines',
       ],
       figure: '/images/figures/area-04-pest-trap-system.jpg',
-      figureCaption: 'Solar-powered sticky-trap pest monitoring unit.',
+      figureCaption: 'Off-grid solar-powered pest imaging unit.',
     },
   ],
   platforms: [
@@ -323,7 +323,7 @@ export const researchThemes: ResearchTheme[] = [
           src: '/images/figures/area-01-chamdog-system.jpg',
           title: 'ChamDog Hardware & Subsystem Architecture',
           caption:
-            'ChamDog quadruped harvesting robot across field trials and subsystem layout.',
+            'ChamDog quadruped harvesting robot and onboard system layout.',
         },
         galleryWrapperId: 'platforms',
         galleryLayout: 'two-col-cover',
@@ -378,13 +378,13 @@ export const researchThemes: ResearchTheme[] = [
     title: 'Agricultural Computer Vision',
     jumpLabel: 'Agricultural Computer Vision',
     paragraphs: [
-      'We develop onboard computer vision and 3D scene perception methods that enable robots to understand complex agricultural environments in real time. Our work focuses on multi-camera bird’s-eye-view mapping, depth-aware scene segmentation, and lightweight edge inference for autonomous navigation and crop perception.',
+      'We develop computer vision and 3D scene perception methods that enable autonomous systems to understand complex agricultural environments in real time. Our work encompasses multi-camera spatial mapping for robot navigation, visual recognition of crops, pests, and diseases, and lightweight model optimization for onboard edge deployment.',
     ],
     figure: {
       src: '/images/figures/area-02-multicam-bev.jpg',
-      title: 'Multi-Camera Fisheye BEV Free-Space Pipeline',
+      title: 'Multi-Camera Bird’s-Eye-View Perception Pipeline',
       caption:
-        'Three-camera fisheye projection pipeline for bird’s-eye-view free-space mapping.',
+        'Multi-camera bird’s-eye-view perception pipeline for greenhouse navigation.',
     },
   },
   {
@@ -392,13 +392,13 @@ export const researchThemes: ResearchTheme[] = [
     title: 'Greenhouse Modeling & Control',
     jumpLabel: 'Greenhouse Modeling & Control',
     paragraphs: [
-      'We model the coupled physical interactions between growing crops and indoor greenhouse environments to simulate microclimate dynamics and energy consumption. Combining physics-based simulation with data-driven time-series forecasting, we study environmental control strategies that balance crop productivity and energy efficiency.',
+      'We model the coupled physical interactions between crop physiology and indoor greenhouse environments to simulate microclimate dynamics and energy consumption. Combining physics-based simulation with data-driven modeling, we develop climate control strategies that balance crop productivity and energy efficiency.',
     ],
     figure: {
       src: '/images/figures/area-03-energyplus-cosim.png',
       title: 'Bidirectional Crop–Greenhouse Co-Simulation Loop',
       caption:
-        'Bidirectional co-simulation coupling greenhouse microclimate and crop physiology.',
+        'Coupled simulation of greenhouse microclimate and crop physiology.',
     },
     galleryLayout: 'stacked-contained',
     gallery: [
@@ -419,9 +419,8 @@ export const researchThemes: ResearchTheme[] = [
     ],
     figure: {
       src: '/images/figures/area-04-pest-trap-system.jpg',
-      title: 'Off-Grid Solar Sticky-Trap Imaging Assembly',
-      caption:
-        'Solar-powered off-grid sticky-trap pest imaging unit and internal camera assembly.',
+      title: 'Automated Off-Grid Pest Monitoring Unit',
+      caption: 'Off-grid solar-powered pest imaging unit.',
     },
   },
 ];
